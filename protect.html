@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保障試算</title>
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/protect-icon.png?v=1">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/protect-icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="保障試算">
+<meta name="application-name" content="保障試算">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fbeaef">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#fcf6f7;--card:#fff;--soft:#f8eef1;--ink:#2a1820;--mut:#6e5a62;--main:#a63a5b;--deep:#7a2743;--acc:#c04a6c;--sand:#f3d3dd;--line:#efdde3;--hi:#fbeaef;--gold:#b07d2c;--goldL:#f7e7c6;--ok:#eef7f1;--warn:#fff8ea}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media (min-width:700px){body{font-size:17px}}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hi);color:var(--deep);padding:22px 18px 18px;text-align:center}
+header svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+header h1{font-size:32px;font-weight:900;letter-spacing:.04em}
+@media (min-width:700px){header h1{font-size:40px}header svg{width:76px;height:76px}}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
+@media (min-width:900px){.wrap{max-width:680px}}
+.dots{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin:14px -6px 0}
+.dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 0;text-align:center;min-height:52px}
+.dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
+.dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.dots button.on{color:var(--ink);font-weight:700}
+.dots button.on i{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+@media (min-width:700px){.card{padding:28px 28px}}
+.card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+.kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
+input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;min-height:46px;cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);line-height:1.25;padding:4px 2px}
+.seg button small{display:block;font-size:12px;font-weight:500}
+.seg button.on{background:var(--main);color:#fff}
+.pick{display:grid;grid-gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:12px 6px;cursor:pointer;text-align:center;line-height:1.3}
+.pick button b{display:block;font-size:16px}
+.pick button strong{display:block;font-size:19px;font-weight:900;color:var(--main);margin-top:4px}
+.pick button span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pick button.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--sand)}
+.pick.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:18px}
+.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.big strong{display:block;font-size:34px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.row2 .big strong{font-size:26px}
+.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.parts{margin-top:10px;font-size:14px;color:var(--mut)}
+.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 2px}
+.parts div b{color:var(--ink)}
+.src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
+.src b{color:var(--deep)}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-gap:10px;margin-top:22px}
+.btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
+.step{display:none}.step.on{display:block}
+.hint{display:block;margin:8px auto 0;border:0;background:none;color:var(--acc);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;min-height:36px}
+
+.hv{margin-top:6px}
+.hv .r{padding:12px 0;border-bottom:1px solid var(--line)}
+.hv .r:last-child{border-bottom:0}
+.hv .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:baseline;align-items:baseline}
+.hv .t b{font-size:17px}
+.hv .t span{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--ok);color:#2f7a4f}
+.hv .t span.gap{background:var(--goldL);color:#8a5a10}
+.bar{position:relative;height:26px;border-radius:8px;background:repeating-linear-gradient(135deg,var(--goldL),var(--goldL) 6px,#fbf1dc 6px,#fbf1dc 12px);margin-top:8px;overflow:hidden;border:1px solid #ecd9b0}
+.bar i{position:absolute;left:0;top:0;bottom:0;background:var(--main);border-radius:7px 0 0 7px}
+.bar i.full{border-radius:7px}
+.bar em{position:absolute;right:8px;top:0;line-height:24px;font-style:normal;font-size:12px;font-weight:700;color:#8a5a10}
+.bar i+em.in{right:auto;left:8px;color:#fff}
+.hv .n{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.hv .n b{color:var(--ink)}
+.legend{display:-webkit-box;display:flex;-webkit-box-pack:center;justify-content:center;font-size:13px;color:var(--mut);margin:4px 0 0}
+.legend span{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 8px}
+.legend i{display:inline-block;width:16px;height:12px;border-radius:3px;margin-right:6px}
+.first{margin-top:18px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.first small{display:block;color:#f3cfda;font-size:14px}
+.first strong{display:block;font-size:22px;font-weight:900;margin-top:4px;line-height:1.35}
+.first p{margin:10px 0 0;font-size:20px;font-weight:900;color:#ffe3a3}
+details{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-height:28px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px;word-break:break-all}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset="1" stop-color="#df9f36"/></linearGradient></defs><path d="M32 20l16 6v11c0 10-7 17-16 21-9-4-16-11-16-21V26z" fill="url(#hg)"/><path d="M32 21v-9" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 14c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 13c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/><path d="M26 39l4 4 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <h1>保障試算</h1>
+  <p>一步一步，看看家人的保護夠不夠</p>
+</header>
+<div class="wrap">
+<div class="dots" id="dots"></div>
+
+<section class="card step" data-s="0">
+  <div class="kick">第 1 步</div>
+  <h2>先認識您</h2>
+  <div class="row2">
+    <div><label for="age">年齡</label><div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div></div>
+    <div><span class="lb">性別</span><div class="seg" id="sexSeg"><button data-v="女">女</button><button data-v="男">男</button></div></div>
+  </div>
+  <label for="inc">每月收入</label>
+  <div class="unit"><input type="number" id="inc" inputmode="numeric" data-k="inc"><span>元</span></div>
+  <label for="exp">每月家用（不含房貸）</label>
+  <div class="unit"><input type="number" id="exp" inputmode="numeric" data-k="exp"><span>元</span></div>
+  <div class="row2">
+    <div><label for="loan">房貸還剩</label><div class="unit"><input type="number" id="loan" inputmode="decimal" data-k="loan"><span>萬</span></div></div>
+    <div><label for="loanM">房貸每月繳</label><div class="unit"><input type="number" id="loanM" inputmode="numeric" data-k="loanM"><span>元</span></div></div>
+  </div>
+  <span class="lb">小孩</span>
+  <div class="seg" id="kidSeg"><button data-v="0">沒有</button><button data-v="1">1 位</button><button data-v="2">2 位</button><button data-v="3">3 位</button></div>
+  <div id="kidAgeBox"><label for="kidAge">最小的孩子幾歲</label><div class="unit"><input type="number" id="kidAge" inputmode="numeric" data-k="kidAge"><span>歲</span></div></div>
+  <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="1">
+  <div class="kick">第 2 步・壽險</div>
+  <h2>家人需要多少保障？</h2>
+  <p class="sub">如果我不在了，家人接下來要用的錢</p>
+  <label for="lifeYrs">想照顧家人幾年的生活費</label>
+  <div class="unit"><input type="number" id="lifeYrs" inputmode="numeric" data-k="lifeYrs"><span>年</span></div>
+  <button class="hint" id="yrsHint"></button>
+  <div id="eduBox"><label for="edu">每個孩子的教育費</label><div class="unit"><input type="number" id="edu" inputmode="decimal" data-k="edu"><span>萬</span></div></div>
+  <label for="debt">其他借款（車貸、信貸…）</label>
+  <div class="unit"><input type="number" id="debt" inputmode="decimal" data-k="debt"><span>萬</span></div>
+  <div class="big"><small>家人需要的壽險保障</small><strong id="o_life"></strong></div>
+  <div class="parts" id="p_life"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步・重大傷病／癌症</div>
+  <h2>生大病時，一次要準備多少？</h2>
+  <p class="sub">治療自費 ＋ 休養期間的收入</p>
+  <span class="lb">自費治療的準備（以一年計）</span>
+  <div class="pick" id="ciPick">
+    <button data-v="36"><b>基本</b><strong>36 萬</strong><span>每月約 3 萬</span></button>
+    <button data-v="60"><b>常見</b><strong>60 萬</strong><span>每月約 5 萬</span></button>
+    <button data-v="120"><b>充足</b><strong>120 萬</strong><span>每月約 10 萬</span></button>
+  </div>
+  <label for="ciMon">休養幾個月沒收入</label>
+  <div class="unit"><input type="number" id="ciMon" inputmode="numeric" data-k="ciMon"><span>個月</span></div>
+  <div class="big"><small>建議的一次金</small><strong id="o_ci"></strong></div>
+  <div class="parts" id="p_ci"></div>
+  <div class="src"><b>參考資料：</b>台灣癌症基金會 2026 年調查，仍在自費用藥的病友中，近 8 成每月藥費超過 3 萬元、逾半數超過 5 萬元、近 2 成超過 10 萬元。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步・失能</div>
+  <h2>不能工作時，每月還要多少？</h2>
+  <p class="sub">收入停了，家用和房貸還是要繳</p>
+  <label for="disNeed">每月需要</label>
+  <div class="unit"><input type="number" id="disNeed" inputmode="numeric" data-k="disNeed"><span>元</span></div>
+  <button class="hint" id="disHint"></button>
+  <label for="disOther">其他收入（家人收入、租金…）</label>
+  <div class="unit"><input type="number" id="disOther" inputmode="numeric" data-k="disOther"><span>元</span></div>
+  <div class="big"><small>每月收入缺口</small><strong id="o_dis"></strong><em>需要靠保險補上的每月金額</em></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步・長照</div>
+  <h2>需要人照顧時，每月花多少？</h2>
+  <span class="lb">選一種照顧方式</span>
+  <div class="pick" id="ltcPick">
+    <button data-v="30000"><b>請外籍看護</b><strong>約 3 萬</strong><span>每月</span></button>
+    <button data-v="40000"><b>住長照機構</b><strong>約 4 萬</strong><span>每月</span></button>
+    <button data-v="c"><b>自己填</b><strong id="ltcCus">—</strong><span>每月</span></button>
+  </div>
+  <div id="ltcBox"><label for="ltcM">每月照顧費用</label><div class="unit"><input type="number" id="ltcM" inputmode="numeric" data-k="ltcM"><span>元</span></div></div>
+  <div class="big"><small>每月需要的長照費用</small><strong id="o_ltc"></strong><em id="o_ltcT"></em></div>
+  <div class="src"><b>參考資料：</b>
+    外籍看護：薪資每月不得低於 2 萬元，加上就業安定費 2,000 元、健保 1,384 元、職災保險 54 元，基本支出約 2.6 萬元，加班費另計（自由時報 2025/9/8，依就業服務法及勞動部規定整理）；勞動部 2025 年調查，外籍家庭看護平均另有加班費約 2,800 元。<br>
+    住宿機構：每月平均約 3～5 萬元（公視新聞，衛福部說明）。2026 年起中重度失能者住機構，政府每月最高補助 1.5 萬元（衛福部）。<br>
+    照顧時間：國人一生平均長照需求約 7.3 年（衛福部推估）。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步・醫療</div>
+  <h2>住院、開刀，自己要付多少？</h2>
+  <span class="lb">住院時想住</span>
+  <div class="seg" id="roomSeg"><button data-v="0">健保房<small>不用補</small></button><button data-v="1500">雙人房<small>約 1,500</small></button><button data-v="4000">單人房<small>約 4,000</small></button></div>
+  <span class="lb">住院時請看護</span>
+  <div class="seg" id="carSeg"><button data-v="0">家人照顧</button><button data-v="2600">請看護<small>約 2,600／天</small></button></div>
+  <span class="lb">一次手術的自費</span>
+  <div class="pick" id="surPick">
+    <button data-v="10"><b>一般</b><strong>10 萬</strong><span>自費醫材</span></button>
+    <button data-v="25"><b>微創</b><strong>25 萬</strong><span>如達文西</span></button>
+    <button data-v="40"><b>較高</b><strong>40 萬</strong><span>複雜手術</span></button>
+  </div>
+  <div class="row2">
+    <div class="big"><small>住院每天要付</small><strong id="o_day"></strong></div>
+    <div class="big"><small>手術自費準備</small><strong id="o_sur"></strong></div>
+  </div>
+  <div class="src"><b>參考資料：</b>
+    病房差額由各醫院自訂，此處以常見價位估算，實際以醫院公告為準。<br>
+    看護：醫學中心看護一天約 2,400～2,600 元（報導者「全台醫學中心看護大調查」，2018 年）。<br>
+    手術：達文西手術加住院等費用約 20～30 萬元（股感知識庫整理，2023）；自費醫材各院價格可查健保署「自費醫材比價網」。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="6">
+  <div class="kick">第 7 步</div>
+  <h2>您現在已經有的保障</h2>
+  <p class="sub">看保單或保單整理表填，沒有就填 0</p>
+  <div class="row2">
+    <div><label for="hLife">壽險</label><div class="unit"><input type="number" id="hLife" inputmode="decimal" data-k="hLife"><span>萬</span></div></div>
+    <div><label for="hCi">重大傷病／癌症一次金</label><div class="unit"><input type="number" id="hCi" inputmode="decimal" data-k="hCi"><span>萬</span></div></div>
+  </div>
+  <div class="row2">
+    <div><label for="hDis">失能每月給付</label><div class="unit"><input type="number" id="hDis" inputmode="numeric" data-k="hDis"><span>元</span></div></div>
+    <div><label for="hLtc">長照每月給付</label><div class="unit"><input type="number" id="hLtc" inputmode="numeric" data-k="hLtc"><span>元</span></div></div>
+  </div>
+  <div class="row2">
+    <div><label for="hDay">住院每日給付</label><div class="unit"><input type="number" id="hDay" inputmode="numeric" data-k="hDay"><span>元</span></div></div>
+    <div><label for="hSur">實支實付（手術）</label><div class="unit"><input type="number" id="hSur" inputmode="decimal" data-k="hSur"><span>萬</span></div></div>
+  </div>
+  <div class="note">公司團保離職後可能就沒有了，建議只填自己的保單。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
+</section>
+
+<section class="card step" data-s="7">
+  <div class="kick">第 8 步・總結</div>
+  <h2>現有 vs 建議</h2>
+  <div class="legend"><span><i style="background:var(--main)"></i>已經有</span><span><i style="background:repeating-linear-gradient(135deg,#f7e7c6,#f7e7c6 3px,#fbf1dc 3px,#fbf1dc 6px);border:1px solid #ecd9b0"></i>還不夠</span></div>
+  <div class="hv" id="hv"></div>
+  <div class="first" id="first"></div>
+  <details>
+    <summary>資料出處</summary>
+    <ol>
+      <li>台灣癌症基金會「癌症藥品健保給付分析與病友治療負擔調查」，2026/11 發布（康健雜誌、TVBS 報導）：commonhealth.com.tw/article/94901</li>
+      <li>楊志新院長（台大癌醫中心分院）解析癌症治療費用，標靶治療每月 5～20 萬元不等（TVBS 健康 2026/5/19）：health.tvbs.com.tw/nutrition/356492</li>
+      <li>外籍看護基本月支出約 2.6 萬元（自由時報 2025/9/8）：ec.ltn.com.tw/article/breakingnews/5170773</li>
+      <li>勞動部「2025 年移工管理及運用調查」：外籍家庭看護經常性薪資平均 2.1 萬元、加班費約 2,800 元（公視新聞）：news.pts.org.tw/article/790371</li>
+      <li>住宿式機構每月平均 3～5 萬元（公視新聞，衛福部說明）：news.pts.org.tw/article/445943</li>
+      <li>衛福部：住宿式機構中重度失能者補助每月最高 1.5 萬元（2026/9/10 新聞稿）：mohw.gov.tw/cp-16-87895-1.html</li>
+      <li>國人一生長照需求平均約 7.3 年（衛福部推估）</li>
+      <li>醫學中心看護費用（報導者，2018）：twreporter.org/a/nursing-aide-crisis-of-taking-care-survey</li>
+      <li>達文西手術費用整理（股感知識庫，2023）；健保署「自費醫材比價網」可查各院自費醫材價格</li>
+    </ol>
+    <p style="margin:8px 0 0">以上為公開資料的平均或常見區間，實際費用依醫院、病情與個人選擇而不同。</p>
+  </details>
+  <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
+</section>
+
+<footer>本試算僅供說明參考，實際保障內容以保單條款為準<br>Chinski 汝卿團隊</footer>
+</div>
+
+<script>
+(function(){
+var DEF={step:0,age:35,sex:'女',inc:50000,exp:35000,loan:600,loanM:25000,kids:1,kidAge:3,
+ lifeYrs:19,yrsAuto:1,edu:100,debt:0,ci:60,ciMon:12,disNeed:60000,disAuto:1,disOther:0,
+ ltc:'30000',ltcM:30000,room:1500,car:2600,sur:25,hLife:0,hCi:0,hDis:0,hLtc:0,hDay:0,hSur:0};
+var KEY='protectV1';
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(DEF);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function num(v){v=+v;return isFinite(v)&&v>0?v:0}
+function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function wan(v){var w=v/1e4;if(w>=100)return fmt(w)+' 萬';return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬'}
+function yuan(v){return fmt(v)+' 元'}
+var NAMES=['基本','壽險','重疾','失能','長照','醫療','現有','總結'];
+var steps=document.querySelectorAll('.step');
+
+function calc(){
+ var kids=+S.kids,R={};
+ R.lifeLiving=num(S.exp)*12*num(S.lifeYrs);
+ R.lifeLoan=num(S.loan)*1e4;
+ R.lifeEdu=kids*num(S.edu)*1e4;
+ R.lifeDebt=num(S.debt)*1e4;
+ R.life=R.lifeLiving+R.lifeLoan+R.lifeEdu+R.lifeDebt;
+ R.ciTreat=num(S.ci)*1e4;R.ciInc=num(S.inc)*num(S.ciMon);
+ R.ci=R.ciTreat+R.ciInc;
+ R.dis=Math.max(0,num(S.disNeed)-num(S.disOther));
+ R.ltc=S.ltc==='c'?num(S.ltcM):+S.ltc;
+ R.day=num(S.room)+num(S.car);
+ R.sur=num(S.sur)*1e4;
+ return R;
+}
+function autoYrs(){return +S.kids>0?Math.max(22-num(S.kidAge),5):10}
+function autoDis(){return num(S.exp)+num(S.loanM)}
+
+function part(rows){var h='';for(var i=0;i<rows.length;i++){if(rows[i][1]>0)h+='<div><span>'+rows[i][0]+'</span><b>'+wan(rows[i][1])+'</b></div>'}return h}
+
+function setSeg(id,val){var b=$(id).querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
+
+function update(){
+ if(S.yrsAuto)S.lifeYrs=autoYrs();
+ if(S.disAuto)S.disNeed=autoDis();
+ var ins=document.querySelectorAll('input[data-k]');
+ for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
+ setSeg('sexSeg',S.sex);setSeg('kidSeg',S.kids);setSeg('ciPick',S.ci);setSeg('ltcPick',S.ltc);
+ setSeg('roomSeg',S.room);setSeg('carSeg',S.car);setSeg('surPick',S.sur);
+ $('kidAgeBox').style.display=+S.kids>0?'':'none';
+ $('eduBox').style.display=+S.kids>0?'':'none';
+ $('ltcBox').style.display=S.ltc==='c'?'':'none';
+ $('ltcCus').textContent=S.ltc==='c'&&num(S.ltcM)?wan(num(S.ltcM)):'—';
+ var a=autoYrs();
+ $('yrsHint').textContent=S.yrsAuto?(+S.kids>0?'已用「照顧到孩子 22 歲」算：'+a+' 年':'沒有小孩，先以 10 年估'):'改回自動（'+a+' 年）';
+ $('disHint').textContent=S.disAuto?'已用「家用＋房貸」算：'+yuan(autoDis()):'改回「家用＋房貸」（'+yuan(autoDis())+'）';
+ var R=calc();
+ $('o_life').textContent=wan(R.life);
+ $('p_life').innerHTML=part([['生活費（'+num(S.lifeYrs)+' 年）',R.lifeLiving],['房貸',R.lifeLoan],['孩子教育費',R.lifeEdu],['其他借款',R.lifeDebt]]);
+ $('o_ci').textContent=wan(R.ci);
+ $('p_ci').innerHTML=part([['自費治療',R.ciTreat],['休養期收入（'+num(S.ciMon)+' 個月）',R.ciInc]]);
+ $('o_dis').textContent=yuan(R.dis);
+ $('o_ltc').textContent=yuan(R.ltc);
+ $('o_ltcT').textContent='以平均 7.3 年估，共約 '+wan(R.ltc*12*7.3);
+ $('o_day').textContent=yuan(R.day);
+ $('o_sur').textContent=wan(R.sur);
+ summary(R);
+ dots();
+ save();
+}
+
+function summary(R){
+ var rows=[
+  {n:'壽險',need:R.life,have:num(S.hLife)*1e4,f:wan,u:'',p:+S.kids>0||num(S.loan)>0?1:4},
+  {n:'重大傷病／癌症',need:R.ci,have:num(S.hCi)*1e4,f:wan,u:'',p:2},
+  {n:'失能（每月）',need:R.dis,have:num(S.hDis),f:yuan,u:'',p:3},
+  {n:'醫療・住院（每天）',need:R.day,have:num(S.hDay),f:yuan,u:'',p:5},
+  {n:'醫療・手術',need:R.sur,have:num(S.hSur)*1e4,f:wan,u:'',p:6},
+  {n:'長照（每月）',need:R.ltc,have:num(S.hLtc),f:yuan,u:'',p:7}
+ ];
+ var h='',gaps=[];
+ for(var i=0;i<rows.length;i++){
+  var r=rows[i];if(!(r.need>0))continue;
+  var pc=Math.min(1,r.have/r.need),gap=Math.max(0,r.need-r.have);
+  if(gap>0)gaps.push({n:r.n.replace(/（.*）/,''),pc:pc,p:r.p});
+  var w=Math.round(pc*100);
+  h+='<div class="r"><div class="t"><b>'+r.n+'</b>'+(gap>0?'<span class="gap">差 '+r.f(gap)+'</span>':'<span>已足夠</span>')+'</div>'+
+   '<div class="bar" role="img" aria-label="'+r.n+' 已有 '+w+'%">'+(w>0?'<i'+(w>=100?' class="full"':'')+' style="width:'+w+'%"></i>':'')+(w<100?'<em'+(w>=70?' class="in"':'')+'>'+w+'%</em>':'')+'</div>'+
+   '<div class="n"><span>已有 <b>'+r.f(r.have)+'</b></span><span>建議 <b>'+r.f(r.need)+'</b></span></div></div>';
+ }
+ $('hv').innerHTML=h;
+ gaps.sort(function(a,b){var d=a.pc-b.pc;if(Math.abs(d)>0.15)return d;return a.p-b.p});
+ var t;
+ if(!gaps.length)t='<small>目前的保障</small><strong>各項都已準備到建議的程度</strong><p>記得定期檢查就好</p>';
+ else{var names=[];for(var j=0;j<Math.min(2,gaps.length);j++)names.push(gaps[j].n);
+  t='<small>最需要先補的是</small><strong>'+names.join('、')+'</strong><p>先從最重要的補起</p>'}
+ $('first').innerHTML=t;
+}
+
+function dots(){
+ var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
+ $('dots').innerHTML=h;
+}
+function go(n){
+ S.step=Math.max(0,Math.min(steps.length-1,n));
+ for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');
+ update();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+
+document.addEventListener('input',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ S[k]=t.value===''?'':+t.value;
+ if(k==='lifeYrs')S.yrsAuto=0;
+ if(k==='disNeed')S.disAuto=0;
+ update();
+});
+document.addEventListener('click',function(e){
+ var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
+ if(!t||t===document)return;
+ var p=t.parentNode,v=t.getAttribute('data-v');
+ if(t.getAttribute('data-go')!=null){go(+t.getAttribute('data-go'));return}
+ if(t.hasAttribute('data-next')){go(S.step+1);return}
+ if(t.hasAttribute('data-prev')){go(S.step-1);return}
+ if(t.id==='yrsHint'){if(!S.yrsAuto)S.yrsAuto=1;update();return}
+ if(t.id==='disHint'){if(!S.disAuto)S.disAuto=1;update();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(v==null)return;
+ switch(p.id){
+  case 'sexSeg':S.sex=v;break;
+  case 'kidSeg':S.kids=+v;break;
+  case 'ciPick':S.ci=+v;break;
+  case 'ltcPick':S.ltc=v;if(v==='c'&&!num(S.ltcM))S.ltcM=35000;break;
+  case 'roomSeg':S.room=+v;break;
+  case 'carSeg':S.car=+v;break;
+  case 'surPick':S.sur=+v;break;
+  default:return;
+ }
+ update();
+});
+go(S.step||0);
+})();
+</script>
+</body>
+</html>
