@@ -8,16 +8,16 @@
 <meta name="application-name" content="退休試算">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0f4c45">
+<meta name="theme-color" content="#e3f1ea">
 <link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/retire-icon.png?v=6">
 <link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/retire-icon-192.png?v=6">
-<meta name="claude:search" content="分步驟的退休金試算工具：先依身分試算勞保勞退、公教月退休金或軍職月退俸，再算今天的生活費需求與通膨後的退休目標，最後用 UOS 一筆資金的月配息存入 UNDA 或 PF55/PF60/PF65、PFNA/PFNB/PFNC，看退休缺口、每月要再存多少與壽險保障。深綠、珊瑚與暖沙色的試算頁，附退休路線插圖、覆蓋率圓環與逐年現金流圖。">
+<meta name="claude:search" content="分步驟的退休金試算工具：先依身分試算勞保勞退、公教月退休金或軍職月退俸，再算今天的生活費需求與通膨後的退休目標，最後用 UOS 一筆資金的月配息存入 UNDA 或 PF55/PF60/PF65、PFNA/PFNB/PFNC，看退休缺口、每月要再存多少與壽險保障。淺綠色系的試算頁，附退休路線插圖、覆蓋率圓環與逐年現金流圖。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f4efe6;--card:#fff;--soft:#f6f2ea;--ink:#16241f;--mut:#5f6f69;--main:#0e4b45;--deep:#0a3631;--acc:#e0603f;--sand:#f2c48d;--line:#e4ddd0;--warn:#fff1ea;--ok:#e5f3ee;--red:#c23b22;--c1:#7f9a92;--c2:#3f7f9c;--c3:#9a8a6c;--c4:#e0603f;--c5:#1f8a7d;--c6:#d9a03a;--c7:#8a5a9e;--c8:#4f74b8}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1614;--card:#15221f;--soft:#1c2c28;--ink:#e8efec;--mut:#9fb3ad;--main:#1f6b62;--deep:#0a2925;--acc:#ff8a6a;--sand:#e9b779;--line:#2a3d38;--warn:#2d1f19;--ok:#142f28;--red:#ff8a73;--c1:#8fa8a1;--c2:#6fb0cf;--c3:#bfae8c;--c4:#ff8a6a;--c5:#4fc3b2;--c6:#f0c060;--c7:#c39bd6;--c8:#8fb0e8}}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0d1614;--card:#15221f;--soft:#1c2c28;--ink:#e8efec;--mut:#9fb3ad;--main:#1f6b62;--deep:#0a2925;--acc:#ff8a6a;--sand:#e9b779;--line:#2a3d38;--warn:#2d1f19;--ok:#142f28;--red:#ff8a73;--c1:#8fa8a1;--c2:#6fb0cf;--c3:#bfae8c;--c4:#ff8a6a;--c5:#4fc3b2;--c6:#f0c060;--c7:#c39bd6;--c8:#8fb0e8}
+:root{color-scheme:light;--bg:#f3f8f5;--card:#fff;--soft:#eef4f1;--ink:#15261f;--mut:#58695f;--main:#1f6b5c;--deep:#164d43;--acc:#1f7a66;--sand:#cfe6dc;--line:#dce8e2;--warn:#fff8ea;--ok:#e7f4ee;--hi:#e3f1ea;--gold:#b07d2c;--red:#c23b22;--c1:#7f9a92;--c2:#3f7f9c;--c3:#9a8a6c;--c4:#e0603f;--c5:#1f8a7d;--c6:#d9a03a;--c7:#8a5a9e;--c8:#4f74b8}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1614;--card:#15221f;--soft:#1c2c28;--ink:#e8efec;--mut:#9fb3ad;--main:#1f6b62;--deep:#0a2925;--acc:#4fc3a6;--hi:#17302a;--gold:#e0b25a;--sand:#e9b779;--line:#2a3d38;--warn:#2d1f19;--ok:#142f28;--red:#ff8a73;--c1:#8fa8a1;--c2:#6fb0cf;--c3:#bfae8c;--c4:#ff8a6a;--c5:#4fc3b2;--c6:#f0c060;--c7:#c39bd6;--c8:#8fb0e8}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1614;--card:#15221f;--soft:#1c2c28;--ink:#e8efec;--mut:#9fb3ad;--main:#1f6b62;--deep:#0a2925;--acc:#4fc3a6;--hi:#17302a;--gold:#e0b25a;--sand:#e9b779;--line:#2a3d38;--warn:#2d1f19;--ok:#142f28;--red:#ff8a73;--c1:#8fa8a1;--c2:#6fb0cf;--c3:#bfae8c;--c4:#ff8a6a;--c5:#4fc3b2;--c6:#f0c060;--c7:#c39bd6;--c8:#8fb0e8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
 h1,h2,h3{margin:0;line-height:1.2}
@@ -51,8 +51,8 @@ header p{margin:6px 0 0;color:#ffd9c9;font-size:15px}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <header>
-  <h1>退休金，一步一步算</h1>
-  <p>從社會保險算起，看缺口、看通膨，再看怎麼補</p>
+  <h1>退休試算</h1>
+  <p>一步一步，看懂退休金怎麼準備</p>
   <svg id="hero" viewBox="0 0 600 170" role="img" aria-label="從今天走到退休的路線插圖">
     <circle cx="500" cy="96" r="44" fill="#f2c48d"/><circle cx="500" cy="96" r="62" fill="#f2c48d" opacity=".25"/>
     <path d="M0 120 Q120 92 230 112 T460 104 T600 110 V170 H0Z" fill="#1a5f57"/>
@@ -67,7 +67,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </header>
 <div class="wrap">
 <div class="seg" data-seg="mode" id="modeSeg" style="margin-top:12px;display:none"><button data-v="simple">面談版（簡單）</button><button data-v="pro">顧問版（完整）</button></div>
-<div class="dots scroll" id="dots"></div>
+<div class="prog" id="prog"></div><div class="dots" id="dots"></div>
 
 <style>
 .card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
@@ -885,7 +885,7 @@ function vis(){return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
 var ORD=[0,1,2,3,10,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
 function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?V[0]:c}var cur=V.indexOf(s);
  S.step=s;[].forEach.call(document.querySelectorAll('.step'),function(e){e.classList.toggle('on',+e.getAttribute('data-s')===s)});
- $('dots').innerHTML=V.map(function(i,n){return '<button data-go="'+i+'" class="'+(i===s?'on':n<cur?'done':'')+'"><i>'+(n+1)+'</i>'+STEPS[i]+'</button>'}).join('');
+ $('dots').innerHTML=V.map(function(i,n){return '<button data-go="'+i+'" class="'+(i===s?'on':n<cur?'done':'')+'"><i>'+(n<9?'0':'')+(n+1)+'</i>'+STEPS[i]+'</button>'}).join('');$('prog').textContent=(cur<9?'0':'')+(cur+1)+' / '+(V.length<10?'0':'')+V.length;
  [].forEach.call(document.querySelectorAll('.step'),function(e){var k=e.querySelector('.kick'),n=V.indexOf(+e.getAttribute('data-s'));if(k&&n>=0)k.textContent='第 '+(n+1)+' 步'});
  var g4=document.querySelector('.step[data-s="4"] .btns .go');if(g4)g4.textContent=S.u.no?'看每月要存多少':'看結果';
 
@@ -952,5 +952,34 @@ update();go(S.step||0);
 }
 </style>
 <style>@media (min-width:700px){.wrap{max-width:720px;padding:0 24px 48px}body{font-size:18px}.card{padding:30px 32px}.card h2{font-size:30px}.sub{font-size:17px}.meta{font-size:15px}.stat strong{font-size:34px}.btns button{min-height:56px;font-size:18px}.dots button{font-size:14px}.cmp td,.cmp th{font-size:16px;padding:12px 8px}.bigC strong{font-size:32px}.bigN b{font-size:52px}.msg{font-size:17px}.exT .exb b{font-size:19px}.exT .exb .amt{font-size:24px}.seg button{min-height:50px;font-size:16px}input[type=number]{font-size:20px;min-height:54px}}</style>
+<style>
+header{background:var(--hi);color:var(--main);padding:26px 18px 20px}
+header h1{font-size:clamp(28px,7vw,40px)}
+header p{color:var(--mut);font-size:16px;margin-top:8px}
+#hero{display:none!important}
+.prog{text-align:center;color:var(--mut);font-size:14px;margin:16px 0 8px}
+.dots{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px;margin:0!important;padding:0!important}
+.dots button{background:var(--card)!important;border-radius:12px;min-height:56px;padding:8px 2px!important;margin:0!important;color:var(--mut);font-size:13px!important;line-height:1.3;letter-spacing:0!important;font-weight:500}
+.dots button i{display:block!important;width:auto!important;height:auto!important;line-height:1.2!important;margin:0 auto 2px!important;border:0!important;background:none!important;border-radius:0!important;font-size:12px!important;font-weight:500!important;color:inherit!important}
+.dots button.done{color:var(--main)}
+.dots button.on{background:var(--main)!important;color:#fff!important;font-weight:700}
+.card{border-radius:18px;box-shadow:none;margin-top:14px}
+.kick{color:var(--gold)}
+.stat.dk{background:var(--hi);color:var(--main);border:2px solid #c6e2d6}
+.stat.dk small,.stat.dk em{color:var(--mut)}
+.vs>div.t{background:var(--main)}
+.btns button.go{background:var(--main)}
+.bigC{background:var(--hi);color:var(--main);border:2px solid #c6e2d6}
+.bigC small{color:var(--mut)}.bigC small b{color:var(--main)!important}
+.bigN span{color:var(--mut)}.bigN b{color:var(--main)}
+.bigC .vs2{color:var(--red);border-top-color:var(--line)}
+.msg{background:var(--warn);border-left:4px solid var(--gold);border-radius:10px}
+.msg b{color:var(--ink)}
+.exT .exb .amt{color:var(--main)}.exT .exb.on{background:var(--main);border-color:var(--main)}
+#o_sc th.c{background:var(--main)}#o_sc th.b{background:var(--deep)}
+.waitB{border-color:var(--line)}
+input[type=number],select{background:var(--soft)}
+.node.u{background:var(--hi)!important;color:var(--main)!important;border:2px solid #c6e2d6}.node.u small,.node.u em{color:var(--mut)!important;opacity:1!important}.node.u *{opacity:1!important}.node.u b span{color:inherit}.node.u strong{color:var(--main)!important}
+</style>
 </body>
 </html>
