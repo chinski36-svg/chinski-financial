@@ -122,7 +122,7 @@ td.neg{color:var(--red)}
     <button data-who="L"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#f2c48d"/><rect x="14" y="22" width="24" height="17" rx="3" fill="#0e4b45"/><rect x="21" y="17" width="10" height="6" rx="2" fill="none" stroke="#0e4b45" stroke-width="2.5"/><rect x="14" y="28" width="24" height="2.5" fill="#e0603f"/></svg><b>勞工</b><span>勞保＋勞退</span></button>
     <button data-who="G"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#cfe4de"/><path d="M12 22 26 13l14 9z" fill="#0e4b45"/><rect x="15" y="23" width="4" height="13" fill="#0e4b45"/><rect x="24" y="23" width="4" height="13" fill="#0e4b45"/><rect x="33" y="23" width="4" height="13" fill="#0e4b45"/><rect x="12" y="37" width="28" height="3.5" fill="#e0603f"/></svg><b>公教</b><span>月退休金</span></button>
     <button data-who="M"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#e4dccb"/><path d="M26 11l4 8.5 9.3 1.3-6.7 6.5 1.6 9.2L26 32.2l-8.2 4.3 1.6-9.2-6.7-6.5 9.3-1.3z" fill="#0e4b45"/><rect x="18" y="39" width="16" height="3.5" rx="1" fill="#e0603f"/></svg><b>軍職</b><span>月退俸</span></button>
-    <button data-who="F"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#f6d6c8"/><path d="M17 33c2-6 6-12 9-16 3 4 7 10 9 16z" fill="#0e4b45"/><circle cx="26" cy="36" r="4" fill="#e0603f"/></svg><b>自由業</b><span>沒有勞保勞退</span></button>
+    <button data-who="F"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#f6d6c8"/><path d="M17 33c2-6 6-12 9-16 3 4 7 10 9 16z" fill="#0e4b45"/><circle cx="26" cy="36" r="4" fill="#e0603f"/></svg><b>自由業</b><span>需確認勞保勞退</span></button>
   </div>
   <div class="row2">
     <div><label for="age">目前年齡</label><input type="number" id="age" inputmode="numeric"></div>
@@ -207,9 +207,9 @@ td.neg{color:var(--red)}
     
   </div>
   <div data-who-only="F">
-    <span class="lb">有沒有在職業工會投保？</span>
-    <div class="seg" data-seg="fU"><button data-v="0">沒有</button><button data-v="1">有，在工會投保</button></div>
-    <div id="fNo" class="stat dk" style="margin-top:10px"><small>勞保、勞退</small><strong>每月 0 元</strong><em>沒有投保勞保，也沒有提繳勞退</em></div>
+    <span class="lb">目前有投保勞保嗎？（例如在職業工會投保）</span>
+    <div class="seg" data-seg="fU"><button data-v="0">沒有／不確定</button><button data-v="1">有投保</button></div>
+    <div id="fNo" class="stat dk" style="margin-top:10px"><small>勞保、勞退</small><strong>每月 0 元</strong><em>先以沒有勞保勞退試算，確認後可再修改</em></div>
     <div id="fUBox" style="display:none">
       <div class="row2">
         <div><label for="f_w">工會投保薪資（元／月）</label><input type="number" id="f_w" inputmode="numeric"></div>
@@ -687,7 +687,7 @@ function update(){
  else if(S.who==='G'){var g=govPen();$('o_p1T').textContent='公教月退休金';$('o_p1S').textContent='依均俸、年資與所得替代率計算';$('o_gA').textContent=S.g.a+' 歲';
   $('o_g').textContent=g.ok?ntd(g.m):'年資未滿 15 年';$('o_gF').textContent=g.ok?('所得替代率 '+(g.rate*100).toFixed(1)+'%'+(g.adj<1?'，減額 '+Math.round((1-g.adj)*100)+'%':'')):'未滿 15 年只能領一次退休金';
   p1='每月約 '+ntd(g.m)+'，自 '+Math.max(S.g.a,S.ret)+' 歲起';}
- else if(S.who==='F'){var fu=!!S.f.u,fl=fLab(),fp2=fLp();setSeg('fU',fu?'1':'0');$('fUBox').style.display=fu?'block':'none';$('fNo').style.display=fu?'none':'block';$('o_p1T').textContent='自由業';$('o_p1S').textContent=fu?'在職業工會投保勞保，勞退自己提繳':'沒有勞保、勞退，退休後收入要靠自己準備';
+ else if(S.who==='F'){var fu=!!S.f.u,fl=fLab(),fp2=fLp();setSeg('fU',fu?'1':'0');$('fUBox').style.display=fu?'block':'none';$('fNo').style.display=fu?'none':'block';$('o_p1T').textContent='自由業';$('o_p1S').textContent=fu?'依投保資料試算勞保與勞退':'勞保、勞退需確認投保狀況，確認後可再修改';
   if(fu){$('o_fLb').textContent=fl.ok?ntd(fl.m):'年資未滿 15 年';$('o_fLbF').textContent=fl.ok?(S.f.la+' 歲起領'+(fl.adj!==1?'，'+(fl.adj<1?'提前減':'延後增')+Math.round(Math.abs(1-fl.adj)*100)+'%':'')):'未滿 15 年只能一次請領';$('o_fLp').textContent=wan(fp2.bal);$('o_fLpF').textContent=(+S.f.s>0)?(fp2.A+' 歲領；平均分到 '+S.end+' 歲每月約 '+ntd(fp2.sp/12)):'目前沒有自願提繳'}
   var fx=[];if(fu&&fl.m>0)fx.push('勞保每月約 '+ntd(fl.m)+'（'+S.f.la+' 歲起）');if(fu&&fp2.bal>0)fx.push('勞退約 '+wan(fp2.bal));if(+S.f.m>0)fx.push('國民年金每月約 '+ntd(+S.f.m)+'（'+Math.max(S.f.a,S.ret)+' 歲起）');p1=fx.length?(fx.join('、')+'（估計）'):'目前沒有任何政府年金，退休生活費全部要自己準備';}
  else{var m=milPen();$('o_p1T').textContent='軍職月退俸';$('o_p1S').textContent='服役滿 20 年，退伍後就能按月領';
