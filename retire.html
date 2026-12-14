@@ -384,7 +384,7 @@ td.neg{color:var(--red)}
   </div>
   <p class="meta" id="o_pfWarn" style="color:var(--red)"></p>
   <div class="note">PF 系列為分紅保單，紅利非保證，可能較高或較低，最極端情況可能為零。UNDA 為投資型保單，報酬率不保證，前幾年保費費用較高，提早解約不利。</div>
-  <div class="btns"><button data-adv="1">回到面談版</button><button class="go" data-go="6">退休後怎麼領</button></div>
+  <div class="btns"><button data-adv="1">回到面談版</button><button class="go" data-go="8">看每一年</button></div>
 </section>
 
 <style>
@@ -515,7 +515,7 @@ td.neg{color:var(--red)}
   <details><summary>從今年起要投入多少</summary><div class="scroll"><table id="payTbl"></table></div></details>
   <div class="mot">退休，是提早準備出來的</div>
   <p class="meta">以上為假設試算。社會保險與退休金依現行規定概估，實際以勞保局、銓敘部、國防部核定為準；投資價值、配息、紅利與匯率都會變動，配息可能來自本金，紅利非保證。保單內容以條款、商品說明書及建議書為準。</p>
-  <div class="btns"><button data-go="6">上一步</button><button class="go" data-adv="1">回到面談版</button></div>
+  <div class="btns"><button data-go="5">上一步</button><button class="go" data-adv="1">回到面談版</button></div>
 </section>
 
 <footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
@@ -874,7 +874,7 @@ function drawChart(){
  svg.innerHTML='<g font-size="11" fill="currentColor" opacity=".6">'+[0,.5,1].map(function(f){var v=mx*f/1.05;return '<text x="'+(L-4)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+Math.round(v/12/1e4)+'萬</text><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="currentColor" opacity=".25"/>'}).join('')+tk.map(function(i){return rows[i]?'<text x="'+(x(i)+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+rows[i].a+'歲</text>':''}).join('')+'</g>'+(si>=0?'<rect x="'+x(si)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="currentColor" opacity=".08"/>':'')+g+'<path d="'+line+'" fill="none" stroke="var(--red)" stroke-width="2.5"/>';
 }
 
-function vis(){return S.mode==='pro'?[5,6,8]:[0,1,2,3,10,4,7,9]}
+function vis(){return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
 var ORD=[0,1,2,3,10,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
 function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?V[0]:c}var cur=V.indexOf(s);
  S.step=s;[].forEach.call(document.querySelectorAll('.step'),function(e){e.classList.toggle('on',+e.getAttribute('data-s')===s)});
