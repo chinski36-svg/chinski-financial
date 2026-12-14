@@ -843,10 +843,10 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  $('o_big').innerHTML=(XS>0?('<small>建議方案</small><strong>'+(noL?'':'放入 '+wan(U.P)+'，')+'每月多存 '+n0(XS)+' 元</strong><small>'+(s2.cov>=99.5?S.ret+'～'+S.end+' 歲，每個月的生活費都夠用（試算）':S.ret+'～'+S.end+' 歲的生活費可支應 '+s2.cov.toFixed(0)+'%（試算）')+'</small>'):('<small>目前的安排</small><strong>'+S.ret+'～'+S.end+' 歲每個月都夠用</strong><small>'+(noL?'':'放入 '+wan(U.P)+' 規劃後（試算）')+'</small>'))+(firstNo?'<div class="vs2">如果不規劃：'+firstNo.a+' 歲起每月不夠用，最多每月差 '+n0(s0.mg)+' 元</div>':'');
  var tdy=S.items.reduce(function(a,b){return a+(+b||0)},0),CX=(X===XS)?CS:calc(X),sx=stat(CX.rows),eq=function(c){return Math.min(100,c)/100*tdy};
  var hasPlan=X>0||!noL;
- var e0=eq(s0.cov),eX=eq(sx.cov),gain=Math.max(0,eX-e0),pct=Math.min(100,sx.cov);
+ var fv=Math.pow(1+S.inf/100,S.ret-S.age); var e0=eq(s0.cov),eX=eq(sx.cov),gain=Math.max(0,eX-e0),pct=Math.min(100,sx.cov);
  var putTxt=(noL?'':'放入 '+wan(U.P)+(X>0?'＋':''))+(X>0?'每月存 '+n0(X)+' 元':'');
- $('o_big').innerHTML=hasPlan?('<div class="dl"><div><small>現在開始</small><strong>'+putTxt+'</strong></div><i>➜</i><div><small>退休後每個月多</small><strong class="up">'+n0(gain)+' 元</strong></div></div><p class="tdy">以今天的物價計算；退休後每月可用約 <b>'+n0(eX)+' 元</b>，是目標生活費的 <b>'+pct.toFixed(0)+'%</b></p>')
-  :('<div class="dl1"><small>還沒開始規劃</small><strong>退休後每月約 '+n0(e0)+' 元可用</strong><p class="tdy">以今天的物價計算，是目標生活費的 '+Math.min(100,s0.cov).toFixed(0)+'%</p></div>');
+ $('o_big').innerHTML=hasPlan?('<div class="dl"><div><small>現在開始</small><strong>'+putTxt+'</strong></div><i>➜</i><div><small>退休後每個月多</small><strong class="up">'+n0(gain)+' 元</strong></div></div><p class="tdy">以今天的物價計算；退休後每月可用約 <b>'+n0(eX)+' 元</b>，是目標生活費的 <b>'+pct.toFixed(0)+'%</b><br>（'+S.ret+' 歲那年實際約每月 '+n0(eX*fv)+' 元）</p>')
+  :('<div class="dl1"><small>還沒開始規劃</small><strong>退休後每月約 '+n0(e0)+' 元可用</strong><p class="tdy">以今天的物價計算，是目標生活費的 '+Math.min(100,s0.cov).toFixed(0)+'%<br>（'+S.ret+' 歲那年實際約每月 '+n0(e0*fv)+' 元）</p></div>');
  var cols=[['沒規劃',e0,'a']];if(!noL)cols.push(['只放資金',eq(s1.cov),'b']);if(hasPlan)cols.push([X>0?'每月存 '+n0(X):'現在規劃',eX,'c']);
  $('o_sc').innerHTML='<tr><td colspan="2" style="padding:0"><div class="bars"><div class="bh">退休後每月可用多少？<span>（今天的錢）</span></div>'+cols.map(function(c){var w=Math.max(4,Math.min(100,c[1]/tdy*100));return '<div class="bar '+c[2]+'"><span class="bl">'+c[0]+'</span><div class="bt"><i style="width:'+w.toFixed(1)+'%"></i><em style="left:100%"></em></div><b>'+n0(c[1])+'</b></div>'}).join('')+'<div class="bg">目標：每月 '+n0(tdy)+' 元</div></div></td></tr>';
  $('o_msg').innerHTML=sx.cov>=99.5?'<b>退休目標，從這個月開始準備</b>'+(putTxt||'目前的安排')+'，退休後就能過目前想要的生活。之後每年我會跟您確認一次，生活或收入有變化時再一起調整。'
