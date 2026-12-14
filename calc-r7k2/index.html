@@ -87,7 +87,6 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
     </div>
     <label for="grace">還款方式</label>
     <select id="grace"><option value="0">無寬限期（本利平均攤還）</option><option value="1">寬限期 1 年</option><option value="3">寬限期 3 年</option><option value="5">寬限期 5 年</option><option value="R">回復型房貸（前 20 年只繳息）</option></select>
-    <label class="chk"><input type="checkbox" id="save"> 每月多出的配息存起來，一起用來清償</label>
     <div class="note" id="o_pmtN"></div>
   </div>
   <div class="note">用貸款資金投保有額外風險：配息可能減少或來自本金，房貸卻要每月照付。依規定，保費來源為貸款須在投保文件中據實揭露，並會評估您的還款能力與風險承受度。</div>
@@ -305,7 +304,7 @@ function update(){{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45)}if
  if(S.yr>M)S.yr=M;
  const G0=GR(),p1=payAt(1);
  $('o_pmtN').innerHTML=S.grace==='R'?`前 ${G0} 年每月只繳息 <b>${ntd(io())}</b>，第 ${G0} 年需償還本金 <b>${wan(P())}</b>。回復型房貸多為浮動利率，銀行也可能調整額度。`:G0?`前 ${G0} 年每月只繳息 <b>${ntd(io())}</b>，之後 ${S.yrs-G0} 年每月 <b>${ntd(pmt())}</b>（本利平均攤還）。寬限期能否申請依銀行與房貸規定。`:`每月房貸 <b>${ntd(p)}</b>，採本利平均攤還。`;
- $('save').checked=!!S.save;$('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來準備清償；不足部分由您自付。':'配息先支付房貸，多出的部分當月用掉；不足部分由您自付。';
+$('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來準備清償；不足部分由您自付。':'配息先支付房貸，多出的部分當月用掉；不足部分由您自付。';
  $('o_pmt2L').textContent=G0?(S.grace==='R'?'每月繳息':`寬限期間每月繳息（前 ${G0} 年）`):'每月房貸';$('o_pmt2').textContent=ntd(p1);
  $('o_pct').textContent=S.pct;$('o_pctI').textContent=S.pct+'%';$('o_pctP').textContent=(100-S.pct)+'%';
  $('barI').style.width=S.pct+'%';$('barP').style.width=(100-S.pct)+'%';
@@ -314,7 +313,7 @@ function update(){{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45)}if
  F.forEach((f,i)=>{const fp=document.querySelector(`[data-fp="${i}"]`);if(fp)fp.textContent=f.p;const fo=document.querySelector(`[data-fo="${i}"]`);if(fo)fo.innerHTML=`試算年化配息率：${f.y.toFixed(2)}%（每單位月配息 ÷ 淨值 × 12）<br>購買單位數：${f.u.toLocaleString('zh-TW',{maximumFractionDigits:4})} 單位<br>預估每月配息：<b>${ntd(f.m)}</b>`});
  $('o_divA').textContent=ntd(div);$('o_mixM').textContent=ntd(div);$('o_mixY').textContent=inv>0?(div*12/inv*100).toFixed(2)+'%':'—';$('o_divB').textContent=ntd(div);
  const g=p-div,g1=p1-div;$('o_gapL').textContent=(G0?(S.grace==='R'?'':'寬限期間'):'')+(g1>0?'每月預估需自付（房貸減去配息）':'每月預估多出（配息減去房貸）');$('o_gap').textContent=ntd(Math.abs(g1));
- $('o_after').innerHTML=S.grace==='R'?`<div class="note">第 ${G0} 年需一次償還本金 ${wan(P())}。${S.save?'每月多出的配息會存起來，連同分紅保單解約金一起清償。':'建議勾選「每月多出的配息存起來」，否則只靠解約金可能不足以還清。'}</div>`:G0?`<div class="stat"><small>寬限結束後每月房貸</small><strong>${ntd(p)}</strong></div><div class="stat dk"><small>寬限結束後${g>0?'每月預估需自付':'每月預估多出'}</small><strong>${ntd(Math.abs(g))}</strong></div>`:'';
+ $('o_after').innerHTML=S.grace==='R'?`<div class="note">第 ${G0} 年需一次償還本金 ${wan(P())}。若當年解約金不足，差額需另外準備。</div>`:G0?`<div class="stat"><small>寬限結束後每月房貸</small><strong>${ntd(p)}</strong></div><div class="stat dk"><small>寬限結束後${g>0?'每月預估需自付':'每月預估多出'}</small><strong>${ntd(Math.abs(g))}</strong></div>`:'';
  const pi=parInfo(),usd=pi?pi.prem:pr/(+S.payy)/S.buy;$('o_prem').textContent='USD '+n(usd);$('o_premT').textContent=`約 ${ntd(usd*S.buy)}／${S.payy==='1'?'次':'年'}，共 ${S.payy==='1'?'1 次':S.payy+' 年'}${pi&&pi.d>0?`，已含 ${(pi.d*100).toFixed(0)}% 保費折扣`:''}`;
  $('o_sa').textContent=pi?pi.sa.toFixed(1)+' 萬美元':'—';$('o_saN').textContent=pi?`${S.age} 歲${S.sex}，用分紅保單預算換算`:(PD?'此年齡或繳別沒有試算資料（投保年齡 0～78 歲）':'資料載入中…');
  const c=custom();$('o_cvSrc').textContent=c.length?`目前使用你貼上的 ${c.length} 年數字（不隨金額縮放）`:pi?`目前使用建議書試算數字（中分紅、含最可能紅利），以換回匯率換成台幣`:'目前使用示範數字';
@@ -370,8 +369,6 @@ const DEFF=S.funds.map(f=>({...f}));
 try{const sv=JSON.parse(localStorage.getItem('planV6')||'null');if(sv&&sv.funds)Object.assign(S,sv)}catch(e){}
 S.funds=DEFF.map(d=>{const o=(S.funds||[]).find(x=>x.k===d.k)||{};return{...d,p:o.p??d.p}});
 S.yrM=false;S.prodM=false;
-$('save').addEventListener('change',e=>{S.save=e.target.checked;S.yrM=false;update();try{localStorage.setItem('planV6',JSON.stringify(S))}catch(x){}});
-$('grace').addEventListener('change',e=>{if(e.target.value==='R'){S.save=true;update()}});
 fetch('par.json').then(r=>r.json()).then(d=>{PD=d;update()}).catch(()=>{});
 renderFunds();
 $('allocF').innerHTML=S.funds.map((f,i)=>`<div class="fa"><div><b>標的 ${esc(f.k[0])}</b><span data-fa="${i}"></span></div><input type="number" inputmode="numeric" aria-label="標的 ${esc(f.k[0])} 比例（%）" data-f="${i}" data-fk="p" value="${f.p}"></div>`).join('');
@@ -380,7 +377,7 @@ $('allocF').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==nu
 $('funds').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i][t.dataset.fk]=t.dataset.fk==='cur'?t.value:(+t.value||0);update()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode],button[data-go]');if(!b)return;if(b.dataset.mode){S.mode=b.dataset.mode;update();go(0)}else{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}});
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
-S.mode='B';update();go(Math.max(1,S.step||1));
+S.mode='B';S.save=false;update();go(Math.max(1,S.step||1));
 }
 </script>
 </body>
