@@ -233,7 +233,7 @@ footer a{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;
 {
 const $=id=>document.getElementById(id);
 const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',cvIn:'',yr:12,step:1,
- funds:[{k:'DSP5',cur:'USD',nav:7.7847,div:0.06,p:40},{k:'JFP11',cur:'USD',nav:68.93,div:0.586,p:30},{k:'FRP4',cur:'USD',nav:9.45,div:0.067,p:30}]};
+ funds:[{k:'JFP11',cur:'USD',nav:68.93,div:0.586,p:30},{k:'DSP5',cur:'USD',nav:7.7847,div:0.06,p:40},{k:'FRP4',cur:'USD',nav:9.45,div:0.067,p:30}]};
 const CVB=[305094,719256,755744,842239,1056244,1190067,1242255,1295000,1349000,1407000,1465000,1524000,1587000,1650000,1715000,1782000,1851000,1922000,1995000,2070000,2147000,2227000,2310000,2396000,2485000,2577000,2672000,2770000,2872000,2977000],CVBASE=1200000;
 const NAMES=['資金來源','條件','資金配置','投資型保單','分紅保單',null,'選擇'];
 const ntd=v=>'NT$ '+Math.round(v).toLocaleString('zh-TW');
@@ -258,7 +258,7 @@ function uos(N){const F=funds();let av=F.reduce((a,f)=>a+f.val,0),cov=covMin();c
 const hitYear=()=>{for(let y=1;y<=maxY();y++){if(S.mode==='B'?cv(y)>=bal(y):cv(y)>=par())return y}return 0};
 
 function renderFunds(){
- $('funds').innerHTML=S.funds.map((f,i)=>`<div class="fund"><h3>標的 ${"ABC"[i]}（${esc(f.k)}）<br><span style="font-weight:400;color:var(--mut);font-size:14px">投資款的 <span data-fp="${i}"></span>%</span></h3>
+ $('funds').innerHTML=S.funds.map((f,i)=>`<div class="fund"><h3>標的 ${esc(f.k[0])}（${esc(f.k)}）<br><span style="font-weight:400;color:var(--mut);font-size:14px">投資款的 <span data-fp="${i}"></span>%</span></h3>
  <div class="row2"><div><label for="cur${i}">資料幣別</label><select id="cur${i}" data-f="${i}" data-fk="cur"><option value="USD"${f.cur==='USD'?' selected':''}>美元</option><option value="TWD"${f.cur==='TWD'?' selected':''}>台幣</option></select></div>
  <div><label for="nav${i}">基金淨值</label><input type="number" step="0.0001" inputmode="decimal" id="nav${i}" data-f="${i}" data-fk="nav" value="${f.nav}"></div></div>
  <label for="div${i}">每單位月配息</label><input type="number" step="0.0001" inputmode="decimal" id="div${i}" data-f="${i}" data-fk="div" value="${f.div}">
@@ -353,7 +353,7 @@ S.funds=DEFF.map(d=>{const o=(S.funds||[]).find(x=>x.k===d.k)||{};return{...d,p:
 S.yrM=false;
 fetch('par.json').then(r=>r.json()).then(d=>{PD=d;update()}).catch(()=>{});
 renderFunds();
-$('allocF').innerHTML=S.funds.map((f,i)=>`<div class="fa"><div><b>標的 ${"ABC"[i]}</b><span data-fa="${i}"></span></div><input type="number" inputmode="numeric" aria-label="標的 ${"ABC"[i]} 比例（%）" data-f="${i}" data-fk="p" value="${f.p}"></div>`).join('');
+$('allocF').innerHTML=S.funds.map((f,i)=>`<div class="fa"><div><b>標的 ${esc(f.k[0])}</b><span data-fa="${i}"></span></div><input type="number" inputmode="numeric" aria-label="標的 ${esc(f.k[0])} 比例（%）" data-f="${i}" data-fk="p" value="${f.p}"></div>`).join('');
 $('allocF').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i].p=+t.value||0;update();try{localStorage.setItem('planV6',JSON.stringify(S))}catch(e){}});
 ['amt','age','sex','rate','yrs','pct','buy','sell','payy','prod','cvIn','yr'].forEach(k=>{const el=$(k);el.value=S[k];el.addEventListener('input',()=>{S.yrM=k==='yr';S[k]=el.type==='number'||el.type==='range'?(+el.value||0):el.value;update();try{localStorage.setItem('planV6',JSON.stringify(S))}catch(e){}})});
 $('funds').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i][t.dataset.fk]=t.dataset.fk==='cur'?t.value:(+t.value||0);update()});
