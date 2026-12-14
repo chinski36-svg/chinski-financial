@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>資產活化試算</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f8fc;--card:#fff;--soft:#f1f5fa;--ink:#16243a;--mut:#56657a;--navy:#1d4f8c;--gold:#b07d2c;--line:#e1e7ef;--warn:#fff8ea;--ok:#ecf8f1;--red:#c0392b;--hi:#e8f1fc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.2}
+button,input,select{font:inherit;color:inherit}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-mode="B">
+
+<style>
+header{background:var(--hi);color:var(--navy);padding:26px 18px 20px;text-align:center}
+header h1{font-size:clamp(28px,7vw,40px);font-weight:900;letter-spacing:.02em}
+header p{margin:8px 0 0;color:var(--mut);font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding:0 14px 40px}
+.prog{text-align:center;color:var(--mut);font-size:14px;margin:16px 0 8px}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+nav button{border:0;background:var(--card);border-radius:12px;padding:8px 2px;min-height:58px;cursor:pointer;color:var(--mut);font-size:13px;line-height:1.3}
+nav button b{display:block;font-size:12px;font-weight:500}
+nav button.on{background:var(--navy);color:#fff}
+nav button:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<header>
+  <h1>資產活化試算</h1>
+  <p>一步一步，看懂資金怎麼安排</p>
+</header>
+<div class="wrap">
+<div class="prog" id="prog">00 / 06</div>
+<nav id="nav"></nav>
+
+<style>
+.card{background:var(--card);border-radius:18px;padding:22px 18px;margin-top:14px}
+.card h2{font-size:24px;text-align:center;font-weight:900;margin-bottom:6px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 14px}
+label{display:block;text-align:center;font-weight:700;font-size:15px;margin:14px 0 6px}
+input[type=number],input[type=text],select{width:100%;min-height:48px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:18px;font-weight:700;padding:6px 10px}
+select{text-align-last:center}
+input[type=range]{width:100%;accent-color:var(--navy);height:36px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.okn{background:var(--ok);border-left:4px solid #3c8b5e;border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.stat{background:var(--soft);border-radius:14px;padding:14px;text-align:center;margin-top:10px}
+.stat small{display:block;color:var(--mut);font-size:15px}
+.stat strong{display:block;font-size:30px;font-weight:900;margin-top:4px}
+.stat.dk{background:var(--hi);color:var(--navy);border:2px solid #c9dcf3}.stat.dk small{color:var(--mut)}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.btns button{min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--navy);color:#fff;border:0}
+.onlyB{display:none}body[data-mode=B] .onlyB{display:block}body[data-mode=B] .onlyA{display:none}
+.step{display:none}.step.on{display:block}
+.pick{display:grid;gap:10px}
+.pick button{text-align:left;border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:16px;cursor:pointer}
+.pick button.on{border-color:var(--navy);background:var(--card);box-shadow:0 0 0 2px var(--gold) inset}
+.pick b{display:block;font-size:19px}
+.pick span{color:var(--mut);font-size:14px}
+.fund{border:1px solid var(--line);border-radius:14px;padding:6px 14px 14px;margin-top:12px}
+.fund h3{text-align:center;font-size:17px;margin-top:10px}
+.meta{text-align:center;color:var(--mut);font-size:13px;margin-top:6px}
+</style>
+
+
+<section class="card step" data-s="1">
+  <h2>先決定貸款的條件</h2>
+  <label for="amt"><span class="onlyA">資金總額（萬元）</span><span class="onlyB">貸款總金額（萬元）</span></label>
+  <input type="number" id="amt" inputmode="decimal">
+  <div class="row2">
+    <div><label for="age">保險年齡</label><input type="number" id="age" inputmode="numeric"></div>
+    <div><label for="sex">性別</label><select id="sex"><option>女</option><option>男</option></select></div>
+  </div>
+  <div class="onlyB">
+    <div class="row2">
+      <div><label for="rate">貸款年利率（%）</label><input type="number" id="rate" step="0.01" inputmode="decimal"></div>
+      <div><label for="yrs">貸款年期（年）</label><input type="number" id="yrs" inputmode="numeric"></div>
+    </div>
+    <div class="note">每月房貸 <b id="o_pmt"></b>，採本利平均攤還。</div>
+  </div>
+  <div class="note">用貸款資金投保有額外風險：配息可能減少或來自本金，房貸卻要每月照付。依規定，保費來源為貸款須在投保文件中據實揭露，並會評估您的還款能力與風險承受度。</div>
+  <div class="btns"><span></span><button class="go" data-go="2">看資金配置</button></div>
+</section>
+
+<style>
+.split{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:14px 0 4px}
+.split i{display:block;height:100%}
+.alloc{background:var(--soft);border-radius:14px;padding:16px;margin-top:12px;text-align:center}
+.alloc h3{font-size:18px}.alloc h3 em{font-style:normal;color:var(--gold);font-size:26px;margin-left:6px}
+.alloc strong{display:block;font-size:30px;font-weight:900;margin:4px 0}
+.alloc .row2{border-top:1px solid var(--line);padding-top:10px;margin-top:8px;font-size:14px;color:var(--mut)}
+.fa{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:center;text-align:left;border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px;font-size:14px;color:var(--mut)}.fa b{display:block;color:var(--ink);font-size:15px}.fa input{min-height:44px;font-size:17px}
+</style>
+<section class="card step" data-s="2">
+  <h2>一筆資金，分成兩個用途</h2>
+  <p class="sub">一部分產生每月現金流，一部分累積給未來</p>
+  <div class="split"><i id="barI" style="background:var(--navy)"></i><i id="barP" style="background:var(--gold)"></i></div>
+  <label for="pct">投資型保單比例：<span id="o_pct"></span>%</label>
+  <input type="range" id="pct" min="0" max="100" step="5">
+  <div class="alloc">
+    <h3>投資型保單<em id="o_pctI"></em></h3>
+    <strong id="o_inv"></strong>
+    <div id="allocF"></div>
+    <p class="meta" id="o_fsum"></p>
+    <div class="row2" style="margin-top:10px"><div class="stat dk" style="margin:0"><small>每月預估配息</small><strong id="o_mixM"></strong></div><div class="stat dk" style="margin:0"><small>組合年化配息率</small><strong id="o_mixY"></strong></div></div>
+    <p class="meta">年化配息率＝每月配息 × 12 ÷ 投入金額（已反映保費費用）；配息會變動，可能來自本金</p>
+  </div>
+  <div class="alloc">
+    <h3>分紅保單<em id="o_pctP"></em></h3>
+    <strong id="o_par"></strong>
+  </div>
+  <div class="btns"><button data-go="1">上一步</button><button class="go" data-go="3">看投資型保單</button></div>
+</section>
+
+<section class="card step" data-s="3">
+  <h2>投資型保單</h2>
+  <p class="sub">以 投資型保單投入，扣除保費費用後換算成單位數與每月配息</p>
+  <div class="fund"><h3>投資型保單（變額壽險・甲型）</h3><p class="meta">附加自動調整基本保額批註條款｜躉繳｜新臺幣計價</p>
+  <div class="row2"><div class="stat"><small>基本保額（最低）</small><strong id="o_cov"></strong><small id="o_covM"></small></div><div class="stat"><small>第一年保險成本</small><strong id="o_coi1"></strong><small>依淨危險保額計算</small></div></div>
+  <p class="meta" id="o_uosWarn" style="color:var(--red)"></p>
+  <details><summary>費用與逐年帳戶價值</summary><p class="meta" id="o_uosNote" style="text-align:left"></p><p class="meta" style="text-align:left">假設淨值不變、配息領出</p><div class="scroll"><table id="uosTbl"></table></div><p class="meta">基本保額依批註條款於 41、51、61 歲等年齡區間調整；健康管理保險成本折扣未計入</p></details></div>
+  <div class="onlyA">
+    <div class="stat dk"><small>預估每月配息合計</small><strong id="o_divA"></strong></div>
+  </div>
+  <div class="onlyB">
+    <div class="stat"><small>每月房貸</small><strong id="o_pmt2"></strong></div>
+    <div class="stat"><small>預估每月配息（第一年，依目前資料）</small><strong id="o_divB"></strong></div>
+    <div class="stat dk"><small id="o_gapL"></small><strong id="o_gap"></strong></div>
+  </div>
+  <div class="stat"><small>預估第 15 年每月配息（假設淨值與配息不變，已扣除保險成本）</small><strong id="o_div15"></strong></div>
+  <div class="note"><span class="onlyB">配息先支付房貸，多出的部分當月用掉；不足部分由您自付。</span>配息及淨值都會變動，配息可能來自本金，非保證收益。</div>
+  <details class="adv"><summary>調整假設（匯率、淨值、配息）</summary>
+  <div class="row2">
+    <div><label for="buy">投保匯率（銀行即期賣出）</label><input type="number" id="buy" step="0.001" inputmode="decimal"></div>
+    <div><label for="sell">換回匯率（銀行即期買入）</label><input type="number" id="sell" step="0.001" inputmode="decimal"></div>
+  </div>
+  <div id="funds"></div>
+  <p class="meta">淨值取自保險公司基金資訊頁（2026/12/14 讀取）；配息為最近一期，可直接修改為最新數字</p>
+  </details>
+  <div class="btns"><button data-go="2">上一步</button><button class="go" data-go="4">看分紅保單</button></div>
+</section>
+
+<style>
+textarea{width:100%;min-height:110px;border:1px solid var(--line);background:var(--soft);border-radius:12px;padding:10px;font:14px/1.5 ui-monospace,monospace;color:inherit}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+summary{cursor:pointer;font-weight:700;color:var(--navy)}
+details.adv{background:var(--soft);border:0;margin-top:18px}
+</style>
+<section class="card step" data-s="4">
+  <h2>分紅保單</h2>
+  <p class="sub">累積解約金，作為未來的備用資金</p>
+  <label for="payy">繳費年期</label>
+  <select id="payy"><option value="2">2 年繳</option><option value="1">躉繳</option></select>
+  <label for="prod">商品</label>
+  <select id="prod"><option value="PFK">分紅保單 A</option><option value="FPE">分紅保單 B</option></select>
+  <div class="stat"><small>基本保額</small><strong id="o_sa"></strong><small id="o_saN"></small></div>
+  <div class="stat"><small>每年保費</small><strong id="o_prem"></strong><small id="o_premT"></small></div>
+  <details>
+    <summary>自行輸入逐年解約金（選填）</summary>
+    <p class="meta" style="text-align:left">通常不用填。若要改用某份建議書的實際數字：每年一個台幣金額，用逗號或換行分開，從第 1 年開始。</p>
+    <textarea id="cvIn" placeholder="從建議書貼上逐年解約金"></textarea>
+    <p class="meta" id="o_cvSrc" style="text-align:left"></p>
+  </details>
+  <p class="meta">紅利非保證，實際以保單條款與建議書為準</p>
+  <div class="btns"><button data-go="3">上一步</button><button class="go" data-go="5"><span class="onlyA">看保單成長</span><span class="onlyB">看清償時點</span></button></div>
+</section>
+
+<style>
+#chart{width:100%;height:200px;display:block;margin-top:8px}
+.lg{display:flex;gap:16px;justify-content:center;font-size:13px;color:var(--mut)}
+.lg i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:5px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{background:var(--soft);font-weight:700}
+td:first-child,th:first-child{text-align:center}
+td.neg{color:var(--red)}
+.yr{display:flex;align-items:center;gap:12px}.yr b{white-space:nowrap;font-size:18px}
+</style>
+<section class="card step" data-s="5">
+  <h2><span class="onlyA">分紅保單怎麼成長</span><span class="onlyB">清償時點</span></h2>
+  <p class="sub"><span class="onlyA">比較同一年「解約金」和「當初放進去的錢」</span><span class="onlyB">不用等解約金超過最初借款金額；要比較的是同一年「還剩多少貸款」</span></p>
+  <label for="yr">查看年度</label>
+  <div class="yr"><input type="range" id="yr" min="1" max="20"><b id="o_yr"></b></div>
+  <div class="stat"><small id="o_cmpL"></small><strong id="o_cmp"></strong></div>
+  <div class="stat"><small>分紅保單預估解約金（含最可能紅利）</small><strong id="o_cv"></strong></div>
+  <div class="stat dk"><small id="o_diffL"></small><strong id="o_diff"></strong></div>
+  <svg id="chart" role="img" aria-label="逐年比較圖"></svg>
+  <div class="lg"><span><i style="background:var(--navy)"></i><span id="o_lgA"></span></span><span><i style="background:var(--gold)"></i>分紅保單預估解約金</span></div>
+  <div class="okn" id="o_hit"></div>
+  <details>
+    <summary>完整年度試算</summary>
+    <div class="scroll"><table id="tbl"></table></div>
+  </details>
+  <div class="btns"><button data-go="4">上一步</button><button class="go" data-go="6">看選擇</button></div>
+</section>
+
+<style>
+.opt{border:1px solid var(--line);border-radius:16px;padding:18px 14px;margin-top:14px;text-align:center}
+.opt.us{background:var(--soft);border-color:var(--navy)}
+.opt h3{font-size:20px;font-weight:900}
+.opt .t{color:var(--mut);font-size:14px;margin:14px 0 4px;border-top:1px solid var(--line);padding-top:12px}
+.opt p{margin:4px 0;font-weight:700}
+.opt svg{width:44px;height:44px;color:var(--navy)}
+.big{font-size:22px;font-weight:900;color:var(--ink)}
+.mot{text-align:center;font-size:22px;font-weight:900;margin:24px 0 6px}
+</style>
+<section class="card step" data-s="6">
+  <h2>選擇</h2>
+  <p class="sub" id="o_lead"></p>
+  <div id="o_choice"></div>
+  <div class="mot">選擇，永遠比努力更重要</div>
+  <p class="meta">以上為假設試算；投資價值、配息與匯率都會變動，配息可能來自本金，非保證收益。實際內容以保單條款、商品說明書及建議書為準。</p>
+  <div class="btns"><button data-go="5">上一步</button><button class="go" data-go="1">重新看條件</button></div>
+</section>
+
+<style>
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
+footer a{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:10px 22px;font-size:15px}
+</style>
+<footer>
+  本試算僅供說明參考，不代表未來績效
+</footer>
+</div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',cvIn:'',yr:12,step:1,
+ funds:[{k:'DSP5',cur:'USD',nav:7.7847,div:0.06,p:40},{k:'JFP11',cur:'USD',nav:68.93,div:0.586,p:30},{k:'FRP4',cur:'USD',nav:9.45,div:0.067,p:30}]};
+const CVB=[305094,719256,755744,842239,1056244,1190067,1242255,1295000,1349000,1407000,1465000,1524000,1587000,1650000,1715000,1782000,1851000,1922000,1995000,2070000,2147000,2227000,2310000,2396000,2485000,2577000,2672000,2770000,2872000,2977000],CVBASE=1200000;
+const NAMES=['資金來源','條件','資金配置','投資型保單','分紅保單',null,'選擇'];
+const ntd=v=>'NT$ '+Math.round(v).toLocaleString('zh-TW');
+const wan=v=>(Math.round(v/1000)/10).toLocaleString('zh-TW',{minimumFractionDigits:1,maximumFractionDigits:1})+' 萬';
+const n=v=>Math.round(v).toLocaleString('zh-TW');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const P=()=>S.amt*1e4;
+const pmt=()=>{const r=S.rate/1200,N=S.yrs*12;return r?P()*r/(1-(1+r)**-N):P()/N};
+const bal=y=>{const r=S.rate/1200,m=Math.min(y*12,S.yrs*12),p=pmt();if(!r)return Math.max(0,P()-p*m);const g=(1+r)**m;return Math.max(0,P()*g-p*(g-1)/r)};
+const custom=()=>S.cvIn.split(/[\s,，、]+/).map(x=>+x.replace(/[^\d.]/g,'')).filter(x=>x>0);
+const par=()=>P()*(100-S.pct)/100;
+let PD=null;
+function parInfo(){if(!PD)return null;const m=S.payy==='1'?'躉繳':'年繳',t=((PD[S.prod]||{})[m]||{})[S.sex==='男'?'M':'F'];const r=t&&t[S.age];if(!r)return null;const yrs=+S.payy,annual=par()/S.buy/yrs,g=r.g/20;let d=r.d-0.01;if(annual/(g*(1-d-0.01))>=20)d+=0.01;const sa=Math.floor(annual/(g*(1-d))*10)/10;return{sa,prem:sa*g*(1-d),d,x:r.x,w:r.w,yrs}}
+const cv=y=>{const c=custom();if(c.length)return c[Math.min(y,c.length)-1];const pi=parInfo();if(pi)return pi.x[Math.min(y,pi.x.length)-1]/20*pi.sa*S.sell;return CVB[Math.min(y,30)-1]*par()/CVBASE};
+const maxY=()=>{const c=custom();return Math.max(1,Math.min(c.length||(S.mode==='B'?30:20),S.mode==='B'?Math.max(S.yrs,1):30))};
+function funds(){const inv=P()*S.pct/100;S.fee=inv<2e6?5:inv<5e6?4:inv<1e7?3:2;return S.funds.map((f,i)=>{const amt=inv*(f.p||0)/100,fx=f.cur==='USD',b=fx?S.buy:1,s=fx?S.sell:1;const u=f.nav>0?amt*(1-S.fee/100)/(f.nav*b):0;return{...f,amt,u,m:u*f.div*s,val:u*f.nav*s,y:f.nav>0?f.div/f.nav*12*100:0}})}
+const COIF=[0.21, 0.12, 0.1, 0.09, 0.08, 0.07, 0.07, 0.07, 0.06, 0.06, 0.06, 0.06, 0.06, 0.07, 0.08, 0.11, 0.12, 0.13, 0.14, 0.15, 0.15, 0.16, 0.16, 0.17, 0.17, 0.2, 0.21, 0.22, 0.23, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.37, 0.4, 0.43, 0.46, 0.5, 0.55, 0.59, 0.64, 0.69, 0.74, 0.85, 0.91, 0.98, 1.05, 1.13, 1.19, 1.27, 1.37, 1.46, 1.56, 1.8, 1.92, 2.06, 2.22, 2.41, 2.77, 3, 3.27, 3.57, 3.91, 4.67, 5.12, 5.66, 6.27, 6.97, 8.1, 9, 10.04, 11.21, 12.54, 13.61, 15.26, 17.12, 19.18, 21.47, 23.99, 26.76, 29.82, 33.22, 37.01, 41.28, 46.09, 51.51, 57.6, 64.4, 71.99, 80.42, 89.76, 100.11, 111.53, 124.14, 138.04, 153.31, 170.05, 188.36, 208.32, 229.99, 253.43, 278.66, 305.67, 334.39, 374.03, 415.61, 463.77, 516.22, 833.33],COIM=[0.27, 0.16, 0.14, 0.12, 0.1, 0.1, 0.09, 0.09, 0.1, 0.1, 0.1, 0.11, 0.13, 0.15, 0.19, 0.25, 0.28, 0.32, 0.34, 0.36, 0.36, 0.37, 0.38, 0.39, 0.39, 0.41, 0.42, 0.43, 0.45, 0.47, 0.55, 0.58, 0.62, 0.67, 0.73, 0.81, 0.89, 0.97, 1.06, 1.16, 1.27, 1.39, 1.51, 1.64, 1.78, 2.01, 2.17, 2.34, 2.52, 2.71, 2.89, 3.1, 3.32, 3.56, 3.82, 4.22, 4.51, 4.84, 5.19, 5.57, 6.22, 6.67, 7.18, 7.74, 8.37, 9.39, 10.19, 11.12, 12.18, 13.36, 15.42, 16.86, 18.43, 20.14, 22.02, 23.9, 26.17, 28.66, 31.41, 34.4, 37.65, 41.15, 44.93, 49.04, 53.53, 58.46, 63.9, 69.89, 76.25, 82.96, 90.68, 99.6, 108.45, 118.1, 128.61, 140.07, 152.57, 166.19, 181.04, 197.23, 214.87, 233.56, 252.82, 273.28, 294.95, 317.8, 352.52, 390.26, 427.12, 465.49, 833.33];
+const mult=a=>a<15?3:a<=30?1.9:a<=40?1.6:a<=50?1.4:a<=60?1.2:a<=64?1.1:a<=70?1.1*(1-S.fee/100):1.02*(1-S.fee/100);
+const covMin=()=>{const v=P()*S.pct/100*mult(S.age);return S.age<=64?Math.ceil(v):Math.round(v)};
+function uos(N){const F=funds();let av=F.reduce((a,f)=>a+f.val,0),cov=covMin();const av0=av,rows=[];for(let y=1;y<=N;y++){const age=S.age+y-1;if(y>1&&[15,31,41,51,61,65,71].includes(age))cov=Math.min(cov,Math.round(mult(age)*av));const r=(S.sex==='男'?COIM:COIF)[Math.min(age,110)]||0;const coi=12*Math.max(0,cov-av)*r/10000;av=Math.max(0,av-coi);rows.push({y,age,cov:Math.max(cov,av),coi,av,sc:av*(y===1?.02:y===2?.01:0)})}return{av0,rows}}
+const hitYear=()=>{for(let y=1;y<=maxY();y++){if(S.mode==='B'?cv(y)>=bal(y):cv(y)>=par())return y}return 0};
+
+function renderFunds(){
+ $('funds').innerHTML=S.funds.map((f,i)=>`<div class="fund"><h3>標的 ${"ABC"[i]}（${esc(f.k)}）<br><span style="font-weight:400;color:var(--mut);font-size:14px">投資款的 <span data-fp="${i}"></span>%</span></h3>
+ <div class="row2"><div><label for="cur${i}">資料幣別</label><select id="cur${i}" data-f="${i}" data-fk="cur"><option value="USD"${f.cur==='USD'?' selected':''}>美元</option><option value="TWD"${f.cur==='TWD'?' selected':''}>台幣</option></select></div>
+ <div><label for="nav${i}">基金淨值</label><input type="number" step="0.0001" inputmode="decimal" id="nav${i}" data-f="${i}" data-fk="nav" value="${f.nav}"></div></div>
+ <label for="div${i}">每單位月配息</label><input type="number" step="0.0001" inputmode="decimal" id="div${i}" data-f="${i}" data-fk="div" value="${f.div}">
+ <p class="meta" data-fo="${i}"></p></div>`).join('');
+}
+
+function drawChart(){
+ const svg=$('chart'),W=svg.clientWidth||320,H=200,L=44,R=28,T=10,B=24,M=maxY();
+ const A=y=>S.mode==='B'?bal(y):par();
+ const pts=[];for(let y=0;y<=M;y++)pts.push([y,y?A(y):(S.mode==='B'?P():par()),y?cv(y):0]);
+ const mx=Math.max(...pts.map(p=>Math.max(p[1],p[2])))*1.05||1;
+ const x=y=>L+(W-L-R)*y/M,yy=v=>T+(H-T-B)*(1-v/mx);
+ const path=k=>pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+yy(p[k]).toFixed(1)).join('');
+ const sel=Math.min(S.yr,M);
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ svg.innerHTML=`<g font-size="11" fill="currentColor" opacity=".6">${[0,.5,1].map(f=>`<text x="${L-4}" y="${yy(mx*f/1.05)+4}" text-anchor="end">${Math.round(mx*f/1.05/1e4)}萬</text><line x1="${L}" x2="${W-R}" y1="${yy(mx*f/1.05)}" y2="${yy(mx*f/1.05)}" stroke="currentColor" opacity=".25"/>`).join('')}
+ ${[0,Math.round(M/2),M].map(y=>`<text x="${x(y)}" y="${H-6}" text-anchor="middle">第${y}年</text>`).join('')}</g>
+ <line x1="${x(sel)}" x2="${x(sel)}" y1="${T}" y2="${H-B}" stroke="currentColor" opacity=".35" stroke-dasharray="3 3"/>
+ <path d="${path(1)}" fill="none" stroke="var(--navy)" stroke-width="2.5"/><path d="${path(2)}" fill="none" stroke="var(--gold)" stroke-width="2.5"/>
+ <circle cx="${x(sel)}" cy="${yy(pts[sel][2])}" r="4.5" fill="var(--gold)"/><circle cx="${x(sel)}" cy="${yy(pts[sel][1])}" r="4.5" fill="var(--navy)"/>`;
+}
+
+const HOUSE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 11 12 3l9 8v10H3z"/><path d="M9 21v-7h6v7"/></svg>';
+const CASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>';
+
+function update(){
+ document.body.dataset.mode=S.mode;
+ const F=funds(),div=F.reduce((a,f)=>a+f.m,0),p=pmt(),inv=P()*S.pct/100,pr=par(),M=maxY();
+ if(S.yr>M)S.yr=M;
+ $('o_pmt').textContent=ntd(p);$('o_pmt2').textContent=ntd(p);
+ $('o_pct').textContent=S.pct;$('o_pctI').textContent=S.pct+'%';$('o_pctP').textContent=(100-S.pct)+'%';
+ $('barI').style.width=S.pct+'%';$('barP').style.width=(100-S.pct)+'%';
+ $('o_inv').textContent=wan(inv);$('o_par').textContent=wan(pr);
+ F.forEach((f,i)=>{const o=document.querySelector(`[data-fa="${i}"]`);if(o)o.textContent=`${wan(f.amt)}｜月配 ${ntd(f.m)}｜年化 ${f.amt>0?(f.m*12/f.amt*100).toFixed(2):'—'}%`});const sum=S.funds.reduce((a,f)=>a+(+f.p||0),0);$('o_fsum').textContent=sum===100?'三檔合計 100%':`三檔合計 ${sum}%，請調整到 100%`;$('o_fsum').style.color=sum===100?'':'var(--red)';
+ F.forEach((f,i)=>{const fp=document.querySelector(`[data-fp="${i}"]`);if(fp)fp.textContent=f.p;const fo=document.querySelector(`[data-fo="${i}"]`);if(fo)fo.innerHTML=`試算年化配息率：${f.y.toFixed(2)}%（每單位月配息 ÷ 淨值 × 12）<br>購買單位數：${f.u.toLocaleString('zh-TW',{maximumFractionDigits:4})} 單位<br>預估每月配息：<b>${ntd(f.m)}</b>`});
+ $('o_divA').textContent=ntd(div);$('o_mixM').textContent=ntd(div);$('o_mixY').textContent=inv>0?(div*12/inv*100).toFixed(2)+'%':'—';$('o_divB').textContent=ntd(div);
+ const g=p-div;$('o_gapL').textContent=g>0?'每月預估需自付（房貸減去配息）':'每月預估多出（配息減去房貸）';$('o_gap').textContent=ntd(Math.abs(g));
+ const pi=parInfo(),usd=pi?pi.prem:pr/(+S.payy)/S.buy;$('o_prem').textContent='USD '+n(usd);$('o_premT').textContent=`約 ${ntd(usd*S.buy)}／${S.payy==='1'?'次':'年'}，共 ${S.payy==='1'?'1 次':S.payy+' 年'}${pi&&pi.d>0?`，已含 ${(pi.d*100).toFixed(0)}% 保費折扣`:''}`;
+ $('o_sa').textContent=pi?pi.sa.toFixed(1)+' 萬美元':'—';$('o_saN').textContent=pi?`${S.age} 歲${S.sex}，用分紅保單預算換算`:(PD?'此年齡或繳別沒有試算資料（投保年齡 0～78 歲）':'資料載入中…');
+ const c=custom();$('o_cvSrc').textContent=c.length?`目前使用你貼上的 ${c.length} 年數字（不隨金額縮放）`:pi?`目前使用建議書試算數字（中分紅、含最可能紅利），以換回匯率換成台幣`:'目前使用示範數字';
+ // step 5
+ {const h=hitYear();if(!S.yrM&&h)S.yr=h}
+ const yr=$('yr');yr.max=M;yr.value=S.yr;$('o_yr').textContent='第 '+S.yr+' 年';
+ const y=S.yr,C=cv(y),hy=hitYear();$('o_cv').textContent=wan(C);
+ if(S.mode==='B'){const b=bal(y),d=C-b;$('o_cmpL').textContent='當年貸款餘額';$('o_cmp').textContent=wan(b);$('o_diffL').textContent=d>=0?'清償後分紅保單餘額（解約金減去貸款餘額）':'距離清償還差（解約金減去貸款餘額）';$('o_diff').textContent=wan(Math.abs(d));$('o_lgA').textContent='貸款餘額';
+  $('o_hit').textContent=hy?`第 ${hy} 年，分紅保單預估解約金足以清償當時貸款餘額。`:`試算期間內，解約金尚未超過貸款餘額。`;
+  $('tbl').innerHTML='<tr><th>年度</th><th>貸款餘額</th><th>預估解約金</th><th>清償差額</th></tr>'+Array.from({length:M},(_,i)=>{const b=bal(i+1),v=cv(i+1);return`<tr><td>${i+1}</td><td>${n(b)}</td><td>${n(v)}</td><td class="${v-b<0?'neg':''}">${n(v-b)}</td></tr>`}).join('');
+ }else{const d=C-pr;$('o_cmpL').textContent='當初放進分紅保單的錢';$('o_cmp').textContent=wan(pr);$('o_diffL').textContent=d>=0?'解約金已多出':'解約金距離本金還差';$('o_diff').textContent=wan(Math.abs(d));$('o_lgA').textContent='投入本金';
+  $('o_hit').textContent=hy?`第 ${hy} 年，分紅保單預估解約金超過當初投入的本金。`:`試算期間內，解約金尚未超過投入本金。`;
+  $('tbl').innerHTML='<tr><th>年度</th><th>預估解約金</th><th>與本金差額</th><th>累計配息</th></tr>'+Array.from({length:M},(_,i)=>{const v=cv(i+1);return`<tr><td>${i+1}</td><td>${n(v)}</td><td class="${v-pr<0?'neg':''}">${n(v-pr)}</td><td>${n(div*12*(i+1))}</td></tr>`}).join('');
+ }
+ const U=uos(Math.max(M,30)),u1=U.rows[0],cm=covMin();
+ {const r=U.rows[14];$('o_div15').textContent=r&&U.av0?ntd(div*r.av/U.av0):'—'}
+ $('o_cov').textContent=wan(cm);$('o_covM').textContent=`保費的 ${mult(S.age).toFixed(2).replace(/\.?0+$/,'')} 倍（${S.age} 歲）`;$('o_coi1').textContent=ntd(u1.coi);
+ $('o_uosNote').textContent=`保費費用 ${S.fee}%（一般件：200 萬以下 5%、200～500 萬 4%、500～1,000 萬 3%、1,000 萬以上 2%）＝${ntd(inv*S.fee/100)}；解約費用第 1 年 2%、第 2 年 1%、第 3 年起 0%`;
+ const w=[];if(inv>0&&inv<2e5)w.push('最低保險費 20 萬元');if(inv>6e7)w.push('累計最高保險費 6,000 萬元');if(S.age>80)w.push('被保險人投保年齡限 0～80 歲');$('o_uosWarn').textContent=w.length?'投保規則：'+w.join('、'):'';
+ $('uosTbl').innerHTML='<tr><th>年度</th><th>年齡</th><th>基本保額</th><th>保險成本</th><th>年度末帳戶價值</th></tr>'+U.rows.map(r=>`<tr><td>${r.y}</td><td>${r.age}</td><td>${n(r.cov)}</td><td>${n(r.coi)}</td><td>${n(r.av)}</td></tr>`).join('');
+ // step 6
+ const Y=hy||S.yr,UY=U.rows[Math.min(Y,U.rows.length)-1],val=UY.av-UY.sc,divY=U.av0?div*UY.av/U.av0:div;
+ if(S.mode==='B'){
+  $('o_lead').textContent=hy?`預估第 ${hy} 年，用分紅保單解約金清償剩餘房貸。`:`在試算期間內，解約金尚不足以清償房貸。`;
+  $('o_choice').innerHTML=`<div class="stat dk"><small>房貸（第 ${Y} 年）</small><strong>${hy?'可清償':'尚未清償'}</strong></div>
+  <div class="stat"><small>留下的投資型保單資產（已扣除保費費用與保險成本，依目前淨值）</small><strong>${wan(val)}</strong></div>
+  <div class="stat"><small>預估每月配息（依目前配息資料）</small><strong>${ntd(divY)}</strong></div>
+  ${hy?`<div class="stat"><small>清償後分紅保單剩餘</small><strong>${wan(cv(hy)-bal(hy))}</strong></div>`:''}
+  <div class="stat"><small>這 ${Y} 年間每月${g>0?'自付':'多出'}約</small><strong>${ntd(Math.abs(g))}</strong></div>
+  <div class="opt"><h3>維持原本的安排</h3>${HOUSE}<p>現在</p><p style="font-weight:400">沒有貸款的房子</p><div class="t">${Y} 年後</div>${HOUSE}<p>房子仍沒有貸款</p><p style="font-weight:400">維持原本的安排</p></div>
+  <div class="opt us"><h3>採用這份規劃</h3>${HOUSE}<p>預估 ${Y} 年後清償</p><div class="t">${Y} 年後</div>${HOUSE}<p>房子依舊沒有貸款</p><p style="font-weight:400">還多一份每月配息收入</p><p class="big">預估每月 ${ntd(divY)}</p></div>
+  <div class="note">風險提醒：若配息減少、淨值下跌或匯率變動，自付金額可能增加、清償時點可能延後；房貸無論如何都需按月繳付。</div>`;
+ }else{
+  $('o_lead').textContent=`同樣一筆 ${wan(P())}，放著，或分成兩個用途。`;
+  $('o_choice').innerHTML=`<div class="opt"><h3>維持原本的安排</h3>${CASH}<p>現在</p><p style="font-weight:400">${wan(P())} 放在帳戶裡</p><div class="t">${Y} 年後</div>${CASH}<p>本金加上存款利息</p><p style="font-weight:400">利息依當時存款利率而定</p></div>
+  <div class="opt us"><h3>採用這份規劃</h3>${CASH}<p>每月預估配息</p><p class="big">${ntd(div)}</p><div class="t">${Y} 年後</div>
+  <p style="font-weight:400">分紅保單預估解約金</p><p class="big">${wan(cv(Y))}</p>
+  <p style="font-weight:400">投資型保單資產（依目前淨值）</p><p class="big">${wan(val)}</p>
+  <p style="font-weight:400">另有分紅保單基本保額 ${pi?pi.sa.toFixed(1):'—'} 萬美元</p></div>`;
+ }
+ drawChart();
+}
+
+function go(s){S.step=s;document.querySelectorAll('.step').forEach(e=>e.classList.toggle('on',+e.dataset.s===s));
+ const names=NAMES.map((x,i)=>x||'清償時點');
+ $('nav').innerHTML=names.map((x,i)=>i===0?'':`<button data-go="${i}" class="${i===s?'on':''}"><b>${String(i).padStart(2,'0')}</b>${x}</button>`).join('');
+ $('prog').textContent=String(s).padStart(2,'0')+' / 06';
+ if(s===5)requestAnimationFrame(drawChart);
+ try{localStorage.setItem('planV6',JSON.stringify(S))}catch(e){}
+}
+
+const DEFF=S.funds.map(f=>({...f}));
+try{const sv=JSON.parse(localStorage.getItem('planV6')||'null');if(sv&&sv.funds)Object.assign(S,sv)}catch(e){}
+S.funds=DEFF.map(d=>{const o=(S.funds||[]).find(x=>x.k===d.k)||{};return{...d,p:o.p??d.p}});
+S.yrM=false;
+fetch('par.json').then(r=>r.json()).then(d=>{PD=d;update()}).catch(()=>{});
+renderFunds();
+$('allocF').innerHTML=S.funds.map((f,i)=>`<div class="fa"><div><b>標的 ${"ABC"[i]}</b><span data-fa="${i}"></span></div><input type="number" inputmode="numeric" aria-label="標的 ${"ABC"[i]} 比例（%）" data-f="${i}" data-fk="p" value="${f.p}"></div>`).join('');
+$('allocF').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i].p=+t.value||0;update();try{localStorage.setItem('planV6',JSON.stringify(S))}catch(e){}});
+['amt','age','sex','rate','yrs','pct','buy','sell','payy','prod','cvIn','yr'].forEach(k=>{const el=$(k);el.value=S[k];el.addEventListener('input',()=>{S.yrM=k==='yr';S[k]=el.type==='number'||el.type==='range'?(+el.value||0):el.value;update();try{localStorage.setItem('planV6',JSON.stringify(S))}catch(e){}})});
+$('funds').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i][t.dataset.fk]=t.dataset.fk==='cur'?t.value:(+t.value||0);update()});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode],button[data-go]');if(!b)return;if(b.dataset.mode){S.mode=b.dataset.mode;update();go(0)}else{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}});
+const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
+S.mode='B';update();go(Math.max(1,S.step||1));
+}
+</script>
+</body>
+</html>
