@@ -162,8 +162,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
     <button data-v="60"><b>常見</b><strong>60 萬</strong><span>每月約 5 萬</span></button>
     <button data-v="120"><b>充足</b><strong>120 萬</strong><span>每月約 10 萬</span></button>
   </div>
-  <label for="ciMon">休養幾個月沒收入</label>
-  <div class="unit"><input type="number" id="ciMon" inputmode="numeric" data-k="ciMon"><span>個月</span></div>
+  <label for="ciYrs">休養幾年沒收入</label>
+  <div class="unit"><input type="number" id="ciYrs" inputmode="decimal" data-k="ciYrs"><span>年</span></div>
   <div class="big"><small>建議的一次金</small><strong id="o_ci"></strong></div>
   <div class="parts" id="p_ci"></div>
   <div class="src"><b>參考資料：</b>台灣癌症基金會 2026 年調查，仍在自費用藥的病友中，近 8 成每月藥費超過 3 萬元、逾半數超過 5 萬元、近 2 成超過 10 萬元。</div>
@@ -275,7 +275,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
 <script>
 (function(){
 var DEF={step:0,age:35,sex:'女',inc:50000,exp:35000,loan:600,loanM:25000,kids:1,kidAge:3,
- lifeYrs:19,yrsAuto:1,edu:100,debt:0,ci:60,ciMon:12,disNeed:60000,disAuto:1,disOther:0,
+ lifeYrs:19,yrsAuto:1,edu:100,debt:0,ci:60,ciYrs:3,disNeed:60000,disAuto:1,disOther:0,
  ltc:'30000',ltcM:30000,room:1500,car:2600,sur:25,hLife:0,hCi:0,hDis:0,hLtc:0,hDay:0,hSur:0};
 var KEY='protectV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -297,7 +297,7 @@ function calc(){
  R.lifeEdu=kids*num(S.edu)*1e4;
  R.lifeDebt=num(S.debt)*1e4;
  R.life=R.lifeLiving+R.lifeLoan+R.lifeEdu+R.lifeDebt;
- R.ciTreat=num(S.ci)*1e4;R.ciInc=num(S.inc)*num(S.ciMon);
+ R.ciTreat=num(S.ci)*1e4;R.ciInc=num(S.inc)*12*num(S.ciYrs);
  R.ci=R.ciTreat+R.ciInc;
  R.dis=Math.max(0,num(S.disNeed)-num(S.disOther));
  R.ltc=S.ltc==='c'?num(S.ltcM):+S.ltc;
@@ -330,7 +330,7 @@ function update(){
  $('o_life').textContent=wan(R.life);
  $('p_life').innerHTML=part([['生活費（'+num(S.lifeYrs)+' 年）',R.lifeLiving],['房貸',R.lifeLoan],['孩子教育費',R.lifeEdu],['其他借款',R.lifeDebt]]);
  $('o_ci').textContent=wan(R.ci);
- $('p_ci').innerHTML=part([['自費治療',R.ciTreat],['休養期收入（'+num(S.ciMon)+' 個月）',R.ciInc]]);
+ $('p_ci').innerHTML=part([['自費治療',R.ciTreat],['休養期收入（'+num(S.ciYrs)+' 年）',R.ciInc]]);
  $('o_dis').textContent=yuan(R.dis);
  $('o_ltc').textContent=yuan(R.ltc);
  $('o_ltcT').textContent='以平均 7.3 年估，共約 '+wan(R.ltc*12*7.3);
