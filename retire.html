@@ -396,7 +396,7 @@ td.neg{color:var(--red)}
   <div class="seg" data-seg="nSplit"><button data-v="all">全部當目標保費</button><button data-v="min">最低目標保費＋定期定額</button></div>
   <div class="okn" id="o_nSplit"></div>
   <span class="lb">保單型態</span>
-  <div class="seg" data-seg="nTy"><button data-v="auto">自動選擇</button><button data-v="A">甲型</button><button data-v="B">乙型</button></div>
+  <div class="seg" data-seg="nTy" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row"><button data-v="auto">自動選擇</button><button data-v="A">甲型</button><button data-v="B">乙型</button><button data-v="AR">甲型＋退休降保額</button><button data-v="BA">乙型→退休轉甲型</button></div>
   <p class="meta" id="o_nTy"></p>
   <h3 style="text-align:center;font-size:18px;margin-top:22px">PF 系列（生存金商品）</h3>
   <p class="meta" id="o_auto"></p>
@@ -651,16 +651,18 @@ function nFee(y){return [.6,.35,.25,.15,.15][y-1]||0}
 function nDisc(T){return T>=5e5?.035:T>=3e5?.03:T>=2e5?.02:T>=15e4?.015:T>=1e5?.01:T>=6e4?.005:0}
 function minRatio(a){return a<=30?1.9:a<=40?1.6:a<=50?1.4:a<=60?1.2:a<=70?1.1:a<=90?1.02:1}
 var NTY='A';
-function nSim(U,PF,W,EX,SPL,GAP,FC){EX=EX||0;var req=0,tyB=NTY==='B';SPL=SPL||S.n.split;var Sv=S.n.S*1e4,r=S.n.r/100,av=0,avD=0,ok=true,T=0,paid=0,rows={},y=0,fee5=0,TT=0;
+function nSim(U,PF,W,EX,SPL,GAP,FC){EX=EX||0;var req=0,SvAcc=0,tyB=NTY==='B'||NTY==='BA',cvA=NTY==='BA'||NTY==='AR',cvD=false;SPL=SPL||S.n.split;var Sv=S.n.S*1e4,r=S.n.r/100,av=0,avD=0,ok=true,T=0,paid=0,rows={},y=0,fee5=0,TT=0;
  for(var a=S.age;a<=S.end;a++){var c=0,w=0;
   if(a<S.ret&&U.rows[a]){c=U.rows[a].out-(PF.rows[a]&&PF.rows[a].p?PF.rows[a].p:0);c=Math.max(0,c)+(typeof EX==='function'?EX(a):EX);if(!T){T=SPL==='min'?Math.min(c,S.age<15?7500:24000):c;if(FC&&FC.T>T)T=FC.T;TT=T;if(S.n.Sm!=='custom')Sv=Math.round(T*uMul(S.age).min/1e3)*1e3;if(FC&&FC.Sv>Sv)Sv=FC.Sv}y++;
    var tp=Math.min(c,T),ex=c-tp,fr=nFee(y);fr=fr?Math.max(0,fr-nDisc(T)):0;av+=tp*(1-fr)+ex*0.95;paid+=c;if(c>0)req=Math.max(req,av*(minRatio(a)-(tyB?1:0)));if(y<=5)fee5+=tp*fr+ex*0.05}
+  if(a>=S.ret&&cvA&&!cvD){cvD=true;tyB=false;SvAcc=Sv;Sv=Math.ceil(av*minRatio(a)/1e4)*1e4}
   if(a>=S.ret){if(S.n.post==='div'){var wd=0,xa=0;var tg=cvt(a)*av;if(avD<tg)avD=tg;if(avD>av)avD=av;wd=avD*uY();xa=GAP?Math.min(av-avD,Math.max(0,GAP(a)-wd)):0;av-=xa;w=wd+xa}else{var Wt=W*Math.pow(1+S.inf/100,a-S.ret);w=Math.min(Wt,av);if(w<Wt-1)ok=false;av-=w}}
   av-=1200;var nar=(a>=S.ret&&S.n.after==='min')?0:tyB?Sv:Math.max(0,Sv-av),cc=nar*coi(a)*12/1e4;av-=cc;if(av<0){ok=false;av=0}if(avD>av)avD=av;
   if(!(a>=S.ret&&S.n.post==='div'))av*=1+r;else av=avD+(av-avD)*(1+r);rows[a]={c:c,w:w,cc:cc,av:av,avD:avD,wd:(typeof wd!=='undefined'&&a>=S.ret)?wd:0,xa:(typeof xa!=='undefined'&&a>=S.ret)?xa:0,db:(a>=S.ret&&S.n.after==='min')?av:tyB?Sv+av:Math.max(Sv,av)}}
- return{rows:rows,ok:ok,paid:paid,T:T,Sv:Sv,fee5:fee5,req:req,ty:tyB?'B':'A'}}
-function capTxt(N){if(!N||!N.T)return '';return (N.ty==='B'?'乙型':'甲型')+(N.auto?'（自動選擇）':'')+'｜目標保費每年 <b>'+n0(N.T)+'</b>｜保額 <b>'+wan(N.Sv)+'</b>'+(N.raised?'<br><span class="capw">依每月存入金額調高（投資型保單最低比率規定）</span>':'')}
-function nSimC(U,PF,W,EX,SPL,GAP){var mode=S.n.ty||'auto';if(mode!=='auto'){NTY=mode;var r1=nSimC1(U,PF,W,EX,SPL,GAP);NTY='A';return r1}NTY='A';var a1=nSimC1(U,PF,W,EX,SPL,GAP);NTY='B';var b1=nSimC1(U,PF,W,EX,SPL,GAP);NTY='A';var sc=function(o){var t=0;for(var y=S.ret;y<=S.end;y++)t+=o.rows[y]?o.rows[y].w:0;return t+(o.rows[S.end]?o.rows[S.end].av*0.3:0)},va=sc(a1),vb=sc(b1);var o=vb>va*1.002?b1:a1;o.alt=o===b1?a1:b1;o.auto=true;return o}
+ return{rows:rows,ok:ok,paid:paid,T:T,Sv:Sv,fee5:fee5,req:req,ty:NTY,Sret:Sv,Sv:cvD?SvAcc:Sv}}
+function tyName(t){return t==='B'?'乙型':t==='BA'?'乙型，退休時轉甲型':t==='AR'?'甲型，退休時降低保額':'甲型'}
+function capTxt(N){if(!N||!N.T)return '';return tyName(N.ty)+(N.auto?'（自動選擇）':'')+'｜目標保費每年 <b>'+n0(N.T)+'</b>｜保額 <b>'+wan(N.Sv)+'</b>'+(N.raised?'<br><span class="capw">依每月存入金額調高（投資型保單最低比率規定）</span>':'')+((N.ty==='BA'||N.ty==='AR')?'<br><span class="capw">'+(N.ty==='BA'?'退休時要申請轉甲型，保額設為約 '+wan(N.Sret)+'（帳戶價值的 '+minRatio(S.ret)+' 倍）':'退休時要申請降低保額至約 '+wan(N.Sret))+'</span>':'')}
+function nSimC(U,PF,W,EX,SPL,GAP){var mode=S.n.ty||'auto';if(mode!=='auto'){NTY=mode;var r1=nSimC1(U,PF,W,EX,SPL,GAP);r1.ty=mode;NTY='A';return r1}var cs=['A','B','AR','BA'].map(function(t){NTY=t;var o=nSimC1(U,PF,W,EX,SPL,GAP);o.ty=t;return o});NTY='A';var sc=function(o){var t=0;for(var y=S.ret;y<=S.end;y++)t+=o.rows[y]?o.rows[y].w:0;return t+(o.rows[S.end]?o.rows[S.end].av*0.3:0)},best=cs[0];cs.forEach(function(o){o.score=sc(o);if(o.score>best.score*1.002)best=o});best.alts=cs;best.alt=cs[0]===best?cs[1]:cs[0];best.auto=true;return best}
 function nSimC1(U,PF,W,EX,SPL,GAP){var o=nSim(U,PF,W,EX,SPL,GAP),T0=o.T,S0=o.Sv;if(S.n.Sm==='custom')return o;for(var k=0;k<4;k++){if(!o.T||o.Sv>=o.req-1)break;var Sv2=Math.ceil(o.req/1e4)*1e4,mx=uMul(S.age).max,T2=Math.max(o.T,Math.ceil(Sv2/mx/1e3)*1e3);o=nSim(U,PF,W,EX,SPL,GAP,{T:T2,Sv:Math.max(Sv2,o.Sv)})}o.raised=(o.T>T0+1||o.Sv>S0+1);o.T0=T0;o.Sv0=S0;return o}
 function unda(U,PF,EX){EX=EX||0;if(S.n.post==='div'){var d0=nSimC(U,PF,0,EX);d0.W=d0.rows[S.ret]?d0.rows[S.ret].w:0;return d0}var lo=0,hi=Math.max(1,U.P*3+EX*60),z=nSim(U,PF,0,EX);if(!z.ok){z.W=0;return z}
  for(var i=0;i<40;i++){var m=(lo+hi)/2;if(nSim(U,PF,m,EX).ok)lo=m;else hi=m}var o=nSim(U,PF,lo,EX);o.W=lo;return o}
@@ -712,7 +714,7 @@ function update(){
  $('h0').textContent='今天 '+S.age+' 歲';$('h1').textContent=S.ret+' 歲退休';$('h2').textContent=S.end+' 歲';
  [].forEach.call(document.querySelectorAll('[data-who]'),function(b){b.classList.toggle('on',b.getAttribute('data-who')===S.who)});
  [].forEach.call(document.querySelectorAll('[data-who-only]'),function(b){b.style.display=b.getAttribute('data-who-only')===S.who?'block':'none'});$('oldBtn').style.display=S.who==='L'?'':'none';
- setSeg('sex',S.sex);setSeg('lbYm',S.lb.ym);setSeg('lbCut',S.lb.cut);setSeg('lpMode',S.lp.mode);setSeg('lpTake',S.lp.take);setSeg('nR',S.n.r);[].forEach.call(document.querySelectorAll('.nrC'),function(x){if(document.activeElement!==x)x.value=([4,5,6,7,8].indexOf(+S.n.r)<0)?S.n.r:''});setSeg('nSm',S.n.Sm);S.n.post='div';setSeg('cv',S.n.c0+','+S.n.cs);setSeg('nSplit',S.n.split);setSeg('nTy',S.n.ty||'auto');var Nn=R.N;$('o_nTy').innerHTML=capTxt(Nn)+(Nn.alt?'<br>另一型：目標保費每年 '+n0(Nn.alt.T)+'｜保額 '+wan(Nn.alt.Sv)+'｜退休時帳戶 '+wan(Nn.alt.rows[S.ret-1]?Nn.alt.rows[S.ret-1].av:0)+'（選用型態退休時帳戶 '+wan(Nn.rows[S.ret-1]?Nn.rows[S.ret-1].av:0)+'）':'')+'<br>自動選擇：比較退休後領到的配息，選較多的一型';$('ymKey').style.display=S.lb.ym==='key'?'block':'none';$('lpDetail').style.display=S.lp.mode==='detail'?'block':'none';setSeg('mk',S.m.k);setSeg('nAfter',S.n.after);
+ setSeg('sex',S.sex);setSeg('lbYm',S.lb.ym);setSeg('lbCut',S.lb.cut);setSeg('lpMode',S.lp.mode);setSeg('lpTake',S.lp.take);setSeg('nR',S.n.r);[].forEach.call(document.querySelectorAll('.nrC'),function(x){if(document.activeElement!==x)x.value=([4,5,6,7,8].indexOf(+S.n.r)<0)?S.n.r:''});setSeg('nSm',S.n.Sm);S.n.post='div';setSeg('cv',S.n.c0+','+S.n.cs);setSeg('nSplit',S.n.split);setSeg('nTy',S.n.ty||'auto');var Nn=R.N;$('o_nTy').innerHTML=capTxt(Nn)+(Nn.alts?'<br><br>'+Nn.alts.map(function(o){var r=o.rows[S.ret]?o.rows[S.ret].w:0;return (o===Nn?'✓ ':'')+tyName(o.ty)+'：目標保費 '+n0(o.T)+'／年，保額 '+wan(o.Sv)+'，退休第一年配息約 '+n0(r/12)+'／月'}).join('<br>'):'')+'<br>自動選擇：比較退休後領到的配息，選較多的方式';$('ymKey').style.display=S.lb.ym==='key'?'block':'none';$('lpDetail').style.display=S.lp.mode==='detail'?'block':'none';setSeg('mk',S.m.k);setSeg('nAfter',S.n.after);
  // 1
  var p1='';
  if(S.who==='L'){var li=laborIns(),lp=laborPen();$('o_p1T').textContent='勞保＋勞退';$('o_p1S').textContent='勞保年金看投保薪資與年資，勞退看個人專戶累積多少';
