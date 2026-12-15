@@ -177,7 +177,7 @@ details ol{margin:8px 0 0;padding-left:20px}
 details li{margin-bottom:6px;word-break:break-all}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
 </style>
-<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}var u=/[?&]unit=1/.test(q);if(u)p=true;window.CHINSKI_UNIT=u;window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro';if(u)document.documentElement.className+=' unit'})();</script>
 <style>
 .cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
 .cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
@@ -185,6 +185,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
 .cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 html.pro .cta{display:none}
 html:not(.pro) [data-proonly]{display:none!important}
+html.unit .cta,html.unit .me{display:none!important}
+html:not(.unit) .team{display:none}
 </style>
 </head>
 <body>
@@ -356,7 +358,7 @@ html:not(.pro) [data-proonly]{display:none!important}
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
 
-<footer>本頁僅供說明參考，實際內容以信託契約及保險契約為準<br>Chinski 汝卿團隊</footer>
+<footer>本頁僅供說明參考，實際內容以信託契約及保險契約為準<br><span class="me">Chinski 汝卿團隊</span><span class="team">中雅通訊處</span></footer>
 </div>
 
 <script>
