@@ -117,29 +117,51 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
  body>*{display:none!important}
  #report{display:block!important;color:#2a1820;font-size:11pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-#report h1{font-size:20pt;margin:0;color:#7a2743}
-#report .hd{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:end;align-items:flex-end;border-bottom:3px solid #a63a5b;padding-bottom:8px}
-#report .hd p{margin:2px 0 0;color:#6e5a62;font-size:10pt}
-#report .hd .rt{text-align:right;font-size:10pt;color:#6e5a62}
-#report h3{font-size:12.5pt;color:#7a2743;margin:11px 0 5px;border-left:4px solid #a63a5b;padding-left:8px}
-#report .basic{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;font-size:10.5pt}
-#report .basic span{width:33.3%;padding:2px 0}
-#report table{width:100%;border-collapse:collapse;font-size:10.5pt}
-#report th{background:#fbeaef;color:#7a2743;text-align:left;padding:6px 6px;font-weight:700}
-#report td{padding:4px 6px;border-bottom:1px solid #efdde3;vertical-align:middle}
-#report td.num{text-align:right;white-space:nowrap}
-#report td.gp{text-align:right;white-space:nowrap;font-weight:700;color:#8a5a10}
-#report td.okc{text-align:right;font-weight:700;color:#2f7a4f}
-#report .rb{position:relative;height:12px;border-radius:6px;background:#f7e7c6;overflow:hidden;width:100%;min-width:70px}
-#report .rb i{position:absolute;left:0;top:0;bottom:0;background:#a63a5b}
-#report .how{margin:0;padding-left:18px;font-size:10pt;color:#4a3840}
-#report .how li{margin-bottom:1px}
-#report .pri{margin-top:10px;background:#7a2743;color:#fff;border-radius:10px;padding:10px 14px;page-break-inside:avoid}
-#report .pri b{color:#ffe3a3;font-size:13pt}
-#report .att{margin-top:10px;border:1px solid #ecd9b0;background:#fff8ea;border-radius:8px;padding:8px 12px;font-size:10.5pt}
-#report .srcs{font-size:8pt;line-height:1.4;color:#6e5a62;margin:0;padding-left:16px}
-#report .srcs li{margin-bottom:1px;word-break:break-all}
-#report .ft{margin-top:14px;border-top:1px solid #efdde3;padding-top:6px;font-size:9pt;color:#6e5a62;text-align:center}
+#report{font-family:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif}
+#report .cover{position:relative;background:linear-gradient(135deg,#9c3a5e 0%,#5a1a38 60%,#3a1026 100%);color:#fff;border-radius:16px;padding:18px 22px;overflow:hidden;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+#report .cover .stars{position:absolute;right:150px;top:10px;width:120px;height:60px;opacity:.9}
+#report .cover .ic{width:58px;height:58px;-webkit-box-flex:0;flex:none;margin-right:14px}
+#report .cover .tt{-webkit-box-flex:1;flex:1}
+#report .cover small{display:block;color:#f3cfda;font-size:9.5pt;letter-spacing:.15em}
+#report .cover h1{margin:2px 0 0;font-size:21pt;font-weight:900;color:#fff;line-height:1.2}
+#report .cover h1 em{font-style:normal;color:#ffd98a}
+#report .cover p{margin:4px 0 0;font-size:9.5pt;color:#f3cfda}
+#report .score{-webkit-box-flex:0;flex:none;text-align:center;width:110px}
+#report .score b{display:block;font-size:9pt;color:#f3cfda;font-weight:500;margin-top:2px}
+#report .basic{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px;background:#fbeaef;border-radius:12px;padding:8px 12px;font-size:9.5pt;color:#4a3840}
+#report .basic span{padding:1px 12px 1px 0}
+#report .basic b{color:#7a2743}
+#report h3{font-size:12pt;color:#7a2743;margin:12px 0 7px;font-weight:900}
+#report h3 i{display:inline-block;width:18px;height:4px;background:#d9a43a;border-radius:2px;vertical-align:middle;margin-right:8px}
+#report .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:9px}
+#report .tile{border:1px solid #efdde3;border-radius:14px;padding:10px 10px 9px;page-break-inside:avoid;background:#fff;position:relative}
+#report .tile .top{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+#report .tile .ti{width:30px;height:30px;border-radius:9px;background:#fbeaef;-webkit-box-flex:0;flex:none;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;margin-right:7px}
+#report .tile .ti svg{width:18px;height:18px}
+#report .tile .nm{font-weight:900;font-size:10.5pt;line-height:1.2}
+#report .tile .nm small{display:block;font-weight:500;font-size:8pt;color:#6e5a62}
+#report .tile .mid{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin-top:7px}
+#report .tile .ring{width:62px;height:62px;-webkit-box-flex:0;flex:none;margin-right:8px}
+#report .tile .vals{font-size:8.5pt;color:#6e5a62;line-height:1.5}
+#report .tile .vals b{color:#2a1820;font-size:9.5pt}
+#report .pill{display:inline-block;margin-top:7px;border-radius:999px;padding:2px 10px;font-size:9pt;font-weight:700}
+#report .p-ok{background:#e6f4ec;color:#2f7a4f}
+#report .p-mid{background:#fbefd6;color:#8a5a10}
+#report .p-low{background:#fbe1e8;color:#a63a5b}
+#report .pri{margin-top:12px;display:-webkit-box;display:flex;-webkit-box-align:stretch;align-items:stretch;border-radius:14px;overflow:hidden;page-break-inside:avoid}
+#report .pri .l{background:#7a2743;color:#fff;padding:12px 16px;-webkit-box-flex:0;flex:none;width:34%}
+#report .pri .l small{display:block;color:#f3cfda;font-size:9pt}
+#report .pri .l strong{display:block;font-size:15pt;font-weight:900;color:#ffd98a;margin-top:2px;line-height:1.3}
+#report .pri .r{background:#fff8ea;-webkit-box-flex:1;flex:1;padding:10px 16px;border:1px solid #ecd9b0;border-left:0;border-radius:0 14px 14px 0}
+#report .pri ol{margin:0;padding:0;list-style:none}
+#report .pri li{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;font-size:10pt;margin:2px 0}
+#report .pri li span{display:inline-block;width:20px;height:20px;line-height:20px;border-radius:50%;background:#d9a43a;color:#fff;text-align:center;font-weight:900;font-size:9pt;margin-right:8px;-webkit-box-flex:0;flex:none}
+#report .pri .att{margin-top:5px;font-size:8.5pt;color:#6e5a62}
+#report .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:2px 16px;margin:0;padding:0;list-style:none;font-size:8.8pt;color:#4a3840}
+#report .how b{color:#7a2743}
+#report .srcs{font-size:7.3pt;line-height:1.35;color:#8a7880;margin:0;padding-left:14px;-webkit-columns:2;columns:2;-webkit-column-gap:16px;column-gap:16px}
+#report .srcs li{margin-bottom:1px;word-break:break-all;-webkit-column-break-inside:avoid;break-inside:avoid}
+#report .ft{margin-top:8px;border-top:1px solid #efdde3;padding-top:5px;font-size:8pt;color:#6e5a62;display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between}
 </style>
 <script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
 <style>
@@ -405,12 +427,12 @@ var LAST={};
 function summary(R){
  var names=[];
  var rows=[
-  {n:'壽險',need:R.life,have:num(S.hLife)*1e4,f:wan,u:'',p:+S.kids>0||num(S.loan)>0?1:4},
-  {n:'重大傷病／癌症',need:R.ci,have:num(S.hCi)*1e4,f:wan,u:'',p:2},
-  {n:'失能（每月）',need:R.dis,have:num(S.hDis),f:yuan,u:'',p:3},
-  {n:'醫療・住院（每天）',need:R.day,have:num(S.hDay),f:yuan,u:'',p:5},
-  {n:'醫療・手術',need:R.sur,have:num(S.hSur)*1e4,f:wan,u:'',p:6},
-  {n:'長照（每月）',need:R.ltc,have:num(S.hLtc),f:yuan,u:'',p:7}
+  {n:'壽險',k:'life',need:R.life,have:num(S.hLife)*1e4,f:wan,u:'',p:+S.kids>0||num(S.loan)>0?1:4},
+  {n:'重大傷病／癌症',k:'ci',need:R.ci,have:num(S.hCi)*1e4,f:wan,u:'',p:2},
+  {n:'失能（每月）',k:'dis',need:R.dis,have:num(S.hDis),f:yuan,u:'',p:3},
+  {n:'醫療・住院（每天）',k:'day',need:R.day,have:num(S.hDay),f:yuan,u:'',p:5},
+  {n:'醫療・手術',k:'sur',need:R.sur,have:num(S.hSur)*1e4,f:wan,u:'',p:6},
+  {n:'長照（每月）',k:'ltc',need:R.ltc,have:num(S.hLtc),f:yuan,u:'',p:7}
  ];
  var h='',gaps=[];
  for(var i=0;i<rows.length;i++){
@@ -432,31 +454,54 @@ function summary(R){
 }
 
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var ICON={
+ life:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
+ ci:'<path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/>',
+ dis:'<path d="M9 6V4h6v2h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm2 0h2V5h-2z"/>',
+ day:'<path d="M3 18V6h2v7h6V9h7a3 3 0 0 1 3 3v6h-2v-2H5v2zm4-6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>',
+ sur:'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
+ ltc:'<path d="M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-6 16c0-4 2.7-7 6-7s6 3 6 7z"/>'};
+var SUB={life:'家人的生活保障',ci:'一次給付',dis:'每月收入缺口',day:'每天自費',sur:'一次手術自費',ltc:'每月照顧費'};
+function ring(pc,sz,col,track,txt,fs){var r=(sz-8)/2,c=2*Math.PI*r,d=Math.max(0,Math.min(1,pc))*c;
+ return '<svg viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" height="'+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="7"/>'+
+ (d>0?'<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/>':'')+
+ '<text x="50%" y="50%" dy=".35em" text-anchor="middle" font-size="'+fs+'" font-weight="900" fill="'+(txt||col)+'">'+Math.round(pc*100)+'%</text></svg>'}
 function buildReport(){
  var R=calc(),d=new Date(),ds=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
  var nm=String(S.cName||'').replace(/^\s+|\s+$/g,''),adv=String(S.adv||'').replace(/^\s+|\s+$/g,'');
- var h='<div class="hd"><div><h1>保障規劃參考報告</h1><p>'+(nm?esc(nm)+'　':'')+'製作日期 '+ds+'</p></div><div class="rt">'+(adv?'顧問：'+esc(adv)+'<br>':'')+'<span class="me">Chinski 汝卿團隊</span></div></div>';
- h+='<h3>基本資料</h3><div class="basic"><span>年齡：'+num(S.age)+' 歲</span><span>性別：'+esc(S.sex)+'</span><span>每月收入：'+yuan(num(S.inc))+'</span>'+
-  '<span>每月家用：'+yuan(num(S.exp))+'</span><span>房貸還剩：'+wan(num(S.loan)*1e4)+'</span><span>小孩：'+(+S.kids>0?S.kids+' 位（最小 '+num(S.kidAge)+' 歲）':'沒有')+'</span></div>';
- h+='<h3>現有 vs 建議</h3><table><tr><th>項目</th><th style="text-align:right">建議</th><th style="text-align:right">已有</th><th style="width:26%">準備程度</th><th style="text-align:right">缺口</th></tr>';
- var rows=LAST.rows||[];
- for(var i=0;i<rows.length;i++){var r=rows[i];if(!(r.need>0))continue;
-  var pc=Math.min(1,r.have/r.need),gap=Math.max(0,r.need-r.have),w=Math.round(pc*100);
-  h+='<tr><td><b>'+r.n+'</b></td><td class="num">'+r.f(r.need)+'</td><td class="num">'+r.f(r.have)+'</td><td><div class="rb"><i style="width:'+w+'%"></i></div><div style="font-size:9pt;color:#6e5a62">'+w+'%</div></td>'+
-   (gap>0?'<td class="gp">差 '+r.f(gap)+'</td>':'<td class="okc">已足夠</td>')+'</tr>'}
- h+='</table>';
- h+='<h3>建議金額怎麼算</h3><ol class="how">'+
-  '<li><b>壽險</b>：生活費 '+yuan(num(S.exp))+'×12×'+num(S.lifeYrs)+' 年'+(R.lifeLoan?'＋房貸 '+wan(R.lifeLoan):'')+(R.lifeEdu?'＋孩子教育費 '+wan(R.lifeEdu):'')+(R.lifeDebt?'＋其他借款 '+wan(R.lifeDebt):'')+'＝'+wan(R.life)+'</li>'+
-  '<li><b>重大傷病／癌症</b>：自費治療 '+wan(R.ciTreat)+'＋休養期收入 '+num(S.ciYrs)+' 年 '+wan(R.ciInc)+'＝'+wan(R.ci)+'</li>'+
-  '<li><b>失能</b>：每月需要 '+yuan(num(S.disNeed))+(num(S.disOther)?'－其他收入 '+yuan(num(S.disOther)):'')+'＝每月 '+yuan(R.dis)+'</li>'+
-  '<li><b>醫療</b>：住院每天（病房差額＋看護）'+yuan(R.day)+'；一次手術自費 '+wan(R.sur)+'</li>'+
-  '<li><b>長照</b>：每月 '+yuan(R.ltc)+'，以平均 7.3 年估，共約 '+wan(R.ltc*12*7.3)+'</li></ol>';
- var nn=LAST.names||[];
- h+='<div class="pri">'+(nn.length?'最需要先補的是：<b>'+nn.join('、')+'</b>　先從最重要的補起':'目前各項保障都已準備到建議的程度，記得定期檢查')+'</div>';
- h+='<div class="att">保費與保障內容，請參考附上的保險建議書；實際以保單條款為準。</div>';
+ var rows=LAST.rows||[],sum=0,cnt=0,i;
+ for(i=0;i<rows.length;i++){if(rows[i].need>0){sum+=Math.min(1,rows[i].have/rows[i].need);cnt++}}
+ var avg=cnt?sum/cnt:0;
+ var star=function(x,y,r){return '<path d="M'+x+' '+(y-r)+'L'+(x+r*.22)+' '+(y-r*.22)+'L'+(x+r)+' '+y+'L'+(x+r*.22)+' '+(y+r*.22)+'L'+x+' '+(y+r)+'L'+(x-r*.22)+' '+(y+r*.22)+'L'+(x-r)+' '+y+'L'+(x-r*.22)+' '+(y-r*.22)+'Z" fill="#fff"/>'};
+ var h='<div class="cover"><svg class="stars" viewBox="0 0 120 60">'+star(14,16,7)+star(70,10,4)+star(104,34,6)+star(46,46,3.5)+'</svg>'+
+  '<svg class="ic" viewBox="0 0 64 64"><defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cd6a"/><stop offset="1" stop-color="#e09a2e"/></linearGradient></defs><path d="M32 20l16 6v11c0 10-7 17-16 21-9-4-16-11-16-21V26z" fill="url(#rg)"/><path d="M32 21v-9" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 14c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#6cc47a"/><path d="M32 13c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#52ae66"/><path d="M32 49c-7-4-9-9-6-12 2-2 5-1 6 1 1-2 4-3 6-1 3 3 1 8-6 12z" fill="#b86f12" opacity=".55"/></svg>'+
+  '<div class="tt"><small>PROTECTION REPORT</small><h1>'+(nm?'<em>'+esc(nm)+'</em> 的':'')+'保障規劃報告</h1><p>製作日期 '+ds+(adv?'　｜　顧問 '+esc(adv):'')+'<span class="me">　｜　Chinski 汝卿團隊</span></p></div>'+
+  '<div class="score">'+ring(avg,96,'#ffd98a','rgba(255,255,255,.18)','#fff',22)+'<b>整體準備度</b></div></div>';
+ h+='<div class="basic"><span>年齡 <b>'+num(S.age)+' 歲</b></span><span>性別 <b>'+esc(S.sex)+'</b></span><span>月收入 <b>'+fmt(num(S.inc))+'</b></span><span>月家用 <b>'+fmt(num(S.exp))+'</b></span><span>房貸還剩 <b>'+wan(num(S.loan)*1e4)+'</b></span><span>小孩 <b>'+(+S.kids>0?S.kids+' 位':'沒有')+'</b></span></div>';
+ h+='<h3><i></i>六大保障一次看</h3><div class="grid">';
+ for(i=0;i<rows.length;i++){var r=rows[i];if(!(r.need>0))continue;
+  var pc=Math.min(1,r.have/r.need),gap=Math.max(0,r.need-r.have);
+  var col=pc>=1?'#2f9a5f':(pc>=.5?'#d9a43a':'#a63a5b');
+  var pill=pc>=1?'<span class="pill p-ok">已足夠</span>':'<span class="pill '+(pc>=.5?'p-mid':'p-low')+'">還差 '+r.f(gap)+'</span>';
+  h+='<div class="tile"><div class="top"><div class="ti"><svg viewBox="0 0 24 24" fill="#a63a5b">'+ICON[r.k]+'</svg></div><div class="nm">'+r.n.replace(/（.*）/,'')+'<small>'+SUB[r.k]+'</small></div></div>'+
+   '<div class="mid"><div class="ring">'+ring(pc,62,col,'#f3e6ea',null,14)+'</div><div class="vals">建議 <b>'+r.f(r.need)+'</b><br>已有 <b>'+r.f(r.have)+'</b></div></div>'+pill+'</div>'}
+ h+='</div>';
+ var gl=[];for(i=0;i<rows.length;i++){var q=rows[i];if(q.need>0&&q.have<q.need)gl.push({n:q.n.replace(/（.*）/,''),pc:Math.min(1,q.have/q.need),p:q.p,g:q.f(q.need-q.have)})}
+ gl.sort(function(a,b){var dd=a.pc-b.pc;if(Math.abs(dd)>0.15)return dd;return a.p-b.p});
+ h+='<div class="pri"><div class="l"><small>建議的順序</small><strong>先從最重要的補起</strong></div><div class="r">';
+ if(gl.length){h+='<ol>';for(i=0;i<Math.min(3,gl.length);i++)h+='<li><span>'+(i+1)+'</span>'+gl[i].n+'　還差 '+gl[i].g+'</li>';h+='</ol>'}
+ else h+='<ol><li>目前各項保障都已準備到建議的程度，記得定期檢查</li></ol>';
+ h+='<div class="att">保費與保障內容，請參考附上的保險建議書；實際以保單條款為準。</div></div></div>';
+ h+='<h3><i></i>建議金額怎麼算</h3><ul class="how">'+
+  '<li><b>壽險</b>　生活費 '+fmt(num(S.exp))+'×12×'+num(S.lifeYrs)+' 年'+(R.lifeLoan?'＋房貸 '+wan(R.lifeLoan):'')+(R.lifeEdu?'＋教育費 '+wan(R.lifeEdu):'')+(R.lifeDebt?'＋借款 '+wan(R.lifeDebt):'')+'</li>'+
+  '<li><b>重大傷病</b>　自費治療 '+wan(R.ciTreat)+'＋休養 '+num(S.ciYrs)+' 年收入 '+wan(R.ciInc)+'</li>'+
+  '<li><b>失能</b>　每月需要 '+fmt(num(S.disNeed))+(num(S.disOther)?'－其他收入 '+fmt(num(S.disOther)):'')+' 元</li>'+
+  '<li><b>住院</b>　病房差額＋看護，每天 '+fmt(R.day)+' 元</li>'+
+  '<li><b>手術</b>　一次手術自費 '+wan(R.sur)+'</li>'+
+  '<li><b>長照</b>　每月 '+fmt(R.ltc)+' 元，平均 7.3 年共約 '+wan(R.ltc*12*7.3)+'</li></ul>';
  var src=document.querySelector('details ol');
- h+='<h3>資料出處</h3><ol class="srcs">'+(src?src.innerHTML:'')+'</ol>';
- h+='<div class="ft">本報告僅供說明參考，費用為公開資料的平均或常見區間，實際依醫院、病情與個人選擇而不同。實際保障內容以保單條款為準。</div>';
+ h+='<h3><i></i>資料出處</h3><ol class="srcs">'+(src?src.innerHTML:'')+'</ol>';
+ h+='<div class="ft"><span>本報告僅供說明參考，費用為公開資料的平均或常見區間，實際依醫院、病情與個人選擇而不同。</span><span>實際以保單條款為準</span></div>';
  $('report').innerHTML=h;
  return 'protection-report'+(nm?'-'+nm:'')+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate();
 }
