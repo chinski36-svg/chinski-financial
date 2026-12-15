@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>保險金信託</title>
-<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/trust-icon.png?v=wip">
-<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/trust-icon-192.png?v=wip">
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/trust-icon.png?v=1">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/trust-icon-192.png?v=1">
 <meta name="apple-mobile-web-app-title" content="保險金信託">
 <meta name="application-name" content="保險金信託">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -246,6 +246,8 @@ html.pro .me{display:none!important}
   <div class="kick">第 3 步</div>
   <h2>需要準備多少？</h2>
   <p class="sub">從想怎麼照顧家人，算出需要的保險金</p>
+  <span class="lb">要照顧誰</span>
+  <div class="seg" id="whoSeg"><button data-v="kid">孩子</button><button data-v="elder">長輩<small>例如爸媽</small></button><button data-v="care">需要照顧<small>的家人</small></button></div>
   <label for="age">要照顧的人現在幾歲<small>可不填，改用「給幾年」</small></label>
   <div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div>
   <span class="lb">平常的生活費</span>
@@ -257,6 +259,8 @@ html.pro .me{display:none!important}
   <span class="lb">特別的日子，再給一筆<small>點選想給的時候，可以多選</small></span>
   <div class="occ" id="occPick"></div>
   <div id="occBox"></div>
+  <span class="lb">考慮物價上漲<small>以後的錢會變薄，金額依每年漲幅調高</small></span>
+  <div class="seg" id="infSeg"><button data-v="0">不考慮</button><button data-v="2">每年 2%</button><button data-v="3">每年 3%</button></div>
   <label for="first">一開始先給一筆<small>例如緊急預備金；沒有就填 0</small></label>
   <div class="unit"><input type="number" id="first" inputmode="decimal" data-k="first"><span>萬</span></div>
   <div class="first" id="bNeed"><small>需要準備的保險金，大約</small><strong id="o_need"></strong><p id="o_needP"></p></div>
@@ -344,7 +348,7 @@ html.pro .me{display:none!important}
       <li>信託財產獨立於委託人及受託人自有財產之外（信託法），可降低被挪用的風險，但仍依契約約定執行。</li>
       <li>保險金分期給付：開始分期後給付方式通常無法調整，也無法增設監察人。（Smart 智富，2024）</li>
       <li>金管會 2026/4/28 預告修正金控子公司共同行銷辦法，放寬保險金信託可由金控旗下更多子公司共同行銷；簽約仍由客戶與信託業（銀行）辦理。截至 2025 年底，19 家銀行辦理保險金信託。</li>
-      <li>試算：依想給的生活費和特別日子加總，從最後一筆往回推算需要的保險金；未計利息；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
+      <li>試算：依想給的生活費和特別日子加總，從最後一筆往回推算需要的保險金；物價上漲依所選每年漲幅調高未來金額；未計利息；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
     </ol>
     <p style="margin:8px 0 0">本頁僅供說明參考，實際內容以信託契約及保險契約為準。</p>
   </details>
@@ -363,8 +367,10 @@ html.pro .me{display:none!important}
 (function(){
 var PRO=!!window.CHINSKI_PRO;
 var FEE_RATE=PRO?0.0018:0.002,FEE_MIN=PRO?120:0; // 每年費率；每月最低（元）
-var DEF={step:0,needs:{},age:5,freq:'m',pay:3,payY:36,to:22,first:0,have:'',occ:{}};
-var KEY='trustV2';
+var PROF={kid:{age:5,to:22,freq:'m',pay:3,payY:36,first:0},elder:{age:65,to:90,freq:'m',pay:3,payY:36,first:0},care:{age:30,to:75,freq:'m',pay:2,payY:24,first:0}};
+var PF=['age','to','freq','pay','payY','first','occ'];
+var DEF={step:0,needs:{},who:'kid',age:5,freq:'m',pay:3,payY:36,to:22,first:0,have:'',occ:{},inf:2,prof:{},pre:0,ageC:5};
+var KEY='trustV3';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
@@ -387,26 +393,56 @@ function needOf(L){
  return X;
 }
 // 特別的日子：r=每年都給（從 f 歲到 t 歲）；不然就是某個年紀給一次（at 歲）
-var OCC=[
- {k:'bday',ic:'🎂',n:'生日',r:1,a:1,f:0,t:20,say:'每年生日'},
- {k:'xmas',ic:'🎄',n:'聖誕節',r:1,a:0.5,f:0,t:18,say:'每年聖誕節'},
- {k:'cny',ic:'🧧',n:'過年紅包',r:1,a:0.6,f:0,t:18,say:'每年過年紅包'},
+// 數字＝幾歲；'n'＝現在；'n+5'＝現在再過 5 年；'to'＝生活費給到的年紀
+var OCCS={
+ kid:[
+ {k:'bday',ic:'🎂',n:'生日',r:1,a:1,f:'n',t:20,say:'每年生日'},
+ {k:'xmas',ic:'🎄',n:'聖誕節',r:1,a:0.5,f:'n',t:18,say:'每年聖誕節'},
+ {k:'cny',ic:'🧧',n:'過年紅包',r:1,a:0.6,f:'n',t:18,say:'每年過年紅包'},
  {k:'school',ic:'📚',n:'學費',r:1,a:10,f:18,t:21,say:'每年學費'},
  {k:'grad',ic:'🎓',n:'畢業',r:0,a:20,at:22,say:'畢業'},
  {k:'car',ic:'🚗',n:'買車',r:0,a:50,at:25,say:'買車'},
  {k:'wed',ic:'💍',n:'結婚',r:0,a:100,at:30,say:'結婚'},
- {k:'house',ic:'🏠',n:'買房',r:0,a:200,at:35,say:'買房'}
-];
+ {k:'house',ic:'🏠',n:'買房',r:0,a:200,at:35,say:'買房'}],
+ elder:[
+ {k:'cny',ic:'🧧',n:'過年紅包',r:1,a:1,f:'n',t:'to',say:'每年過年紅包'},
+ {k:'bday',ic:'🎂',n:'生日',r:1,a:1,f:'n',t:'to',say:'每年生日'},
+ {k:'med',ic:'🏥',n:'醫療費',r:1,a:5,f:'n',t:'to',say:'每年醫療費'},
+ {k:'trip',ic:'✈️',n:'旅遊',r:1,a:5,f:'n',t:80,say:'每年旅遊'},
+ {k:'inst',ic:'🏡',n:'照顧機構',r:1,a:36,f:80,t:'to',say:'每年照顧機構'},
+ {k:'aid',ic:'🦽',n:'輔具・居家改造',r:0,a:20,at:75,say:'輔具・居家改造'}],
+ care:[
+ {k:'inst',ic:'🏡',n:'照顧機構',r:1,a:36,f:'n',t:'to',say:'每年照顧機構'},
+ {k:'med',ic:'🏥',n:'醫療費',r:1,a:5,f:'n',t:'to',say:'每年醫療費'},
+ {k:'aid',ic:'🦽',n:'輔具',r:0,a:20,at:'n+5',say:'輔具'},
+ {k:'bday',ic:'🎂',n:'生日',r:1,a:1,f:'n',t:'to',say:'每年生日'},
+ {k:'cny',ic:'🧧',n:'過年紅包',r:1,a:1,f:'n',t:'to',say:'每年過年紅包'}]
+};
+var PRESET={kid:['bday','school'],elder:['cny','med'],care:['med','bday']};
+var OCC=OCCS.kid;
 function occDef(k){for(var i=0;i<OCC.length;i++)if(OCC[i].k===k)return OCC[i]}
 function occOn(){var a=[];for(var i=0;i<OCC.length;i++){var o=S.occ[OCC[i].k];if(o&&o.on)a.push(OCC[i])}return a}
-function occNew(d){var age=num(S.age),sh=age?0:5;// 沒填年齡時，改用「幾年後」，預設以 5 歲換算
- if(d.r){var f=d.f===0?age:Math.max(age,d.f-sh),t=d.t-sh;if(t<f)t=f+3;return {on:1,a:d.a,f:f,t:t}}
- return {on:1,a:d.a,at:Math.max(age,d.at-sh)};}
+function occNew(d){
+ // 沒填年齡時改用「幾年後」：以這類對象的預設年齡換算
+ var age=num(S.age),base=age||PROF[S.who].age,to=age?(num(S.to)||PROF[S.who].to):(num(S.to)+base);
+ function rs(v){if(v==='n')return base;if(v==='to')return to;if(typeof v==='string'&&v.charAt(0)==='n')return base+(+v.slice(2));return v}
+ function out(v){return age?v:Math.max(0,v-base)}
+ if(d.r){var f=Math.max(base,rs(d.f)),t=rs(d.t);if(t<f)t=f+3;return {on:1,a:d.a,f:out(f),t:out(t)}}
+ return {on:1,a:d.a,at:out(Math.max(base,rs(d.at)))};}
+function setWho(w){
+ if(!OCCS[w])w='kid';
+ if(S.who&&S.who!==w){var cur={};for(var i=0;i<PF.length;i++)cur[PF[i]]=S[PF[i]];S.prof[S.who]=clone(cur)}
+ var src=S.prof[w];
+ if(src){for(var j=0;j<PF.length;j++)S[PF[j]]=clone(src[PF[j]])}
+ else if(S.who!==w){var d=PROF[w];for(var k in d)S[k]=d[k];S.occ={};S.who=w;OCC=OCCS[w];for(var q=0;q<PRESET[w].length;q++)S.occ[PRESET[w][q]]=occNew(occDef(PRESET[w][q]))}
+ S.who=w;OCC=OCCS[w];occKey=null;S.ageC=S.age;
+}
+function infl(a,m){var r=num(S.inf)/100;return r?a*Math.pow(1+r,m/12):a}
 function lumpList(){
  var age=num(S.age),L=[],on=occOn(),i,y,o,v;
  for(i=0;i<on.length;i++){v=S.occ[on[i].k];if(!num(v.a))continue;
-  if(on[i].r){if(v.f===''||v.t==='')continue;for(y=+v.f;y<=+v.t;y++){o=age?y-age:y;if(o>=0)L.push({m:Math.round(o*12),a:num(v.a),k:on[i].k,o:o})}}
-  else{if(v.at==='')continue;o=age?(+v.at)-age:+v.at;if(o>=0)L.push({m:Math.round(o*12),a:num(v.a),k:on[i].k,o:o,once:1})}
+  if(on[i].r){if(v.f===''||v.t==='')continue;for(y=+v.f;y<=+v.t;y++){o=age?y-age:y;if(o>=0)L.push({m:Math.round(o*12),a:infl(num(v.a),Math.round(o*12)),k:on[i].k,o:o})}}
+  else{if(v.at==='')continue;o=age?(+v.at)-age:+v.at;if(o>=0)L.push({m:Math.round(o*12),a:infl(num(v.a),Math.round(o*12)),k:on[i].k,o:o,once:1})}
  }
  return L;
 }
@@ -414,8 +450,8 @@ function regYears(){var age=num(S.age);return age?Math.max(0,num(S.to)-age):num(
 function calc(){
  var R={},L=lumpList(),i,n,yrs=regYears(),every=S.freq==='y'?12:1;
  R.p=S.freq==='y'?num(S.payY):num(S.pay);R.yrs=yrs;R.occL=L.slice();
- n=R.p>0?Math.round(yrs*12/every):0;R.regTot=R.p*n;
- for(i=0;i<n;i++)L.push({m:i*every,a:R.p});
+ n=R.p>0?Math.round(yrs*12/every):0;R.regTot=0;
+ for(i=0;i<n;i++){var ai=infl(R.p,i*every);R.regTot+=ai;L.push({m:i*every,a:ai})}
  if(num(S.first))L.push({m:0,a:num(S.first)});
  R.occTot=0;for(i=0;i<R.occL.length;i++)R.occTot+=R.occL[i].a;
  R.sum=R.regTot+R.occTot+num(S.first);
@@ -434,7 +470,7 @@ function update(){
  for(i=0;i<nb.length;i++){var n=nb[i].getAttribute('data-n'),on=!!S.needs[n];nb[i].className=on?'on':'';nb[i].setAttribute('aria-pressed',on?'true':'false');if(on){sel.push(n);h+='<div><b>'+NEEDS[n][0]+'</b><p>'+NEEDS[n][1]+'</p></div>'}}
  $('help').innerHTML=h||'<p class="empty">點選上面的情況，看看信託可以怎麼幫忙</p>';
 // step 3
- setSeg('freqSeg',S.freq);
+ setSeg('freqSeg',S.freq);setSeg('whoSeg',S.who);setSeg('infSeg',S.inf);
  var age=num(S.age),unitT=S.freq==='y'?'每年':'每月';
  $('payL').textContent=unitT+'給';$('toL').textContent=age?'給到幾歲':'給幾年';$('toU').textContent=age?'歲':'年';
  buildOcc();
@@ -454,12 +490,12 @@ function update(){
  var have=num(S.have),gap=R.need-have;
  if(have&&R.need>0){$('bGap').style.display='';if(gap>0.05){$('gL').textContent='還差';$('gV').textContent=wan(gap);$('gE').textContent='已有 '+wan(have)+'，約夠 '+Math.round(have/R.need*100)+'%';$('bGap').className='big bad'}else{$('gL').textContent='已有的保險金';$('gV').textContent='足夠';$('gE').textContent='比需要的多約 '+wan(-gap);$('bGap').className='big good'}}
  else $('bGap').style.display='none';
- $('feeT').textContent=R.need>0?'已粗估加上信託管理費，沒算利息':'';
+ $('feeT').textContent=R.need>0?(num(S.inf)?'金額已依每年 '+num(S.inf)+'% 物價上漲調高；':'')+'已粗估加上信託管理費，沒算利息':'';
  $('feeRate').textContent=(FEE_RATE*100).toFixed(2).replace(/0$/,'');
  $('feeMin').textContent=FEE_MIN?'、每月最低 '+FEE_MIN+' 元':'';
  // step 5
  if(R.need>0){
-  $('sL').textContent='需要準備的保險金，大約';$('sV').textContent=wan(R.need);
+  $('sL').textContent='需要準備的保險金，大約'+(num(S.inf)?'（含物價上漲 '+num(S.inf)+'%）':'');$('sV').textContent=wan(R.need);
   $('sP').textContent=(R.p>0&&R.yrs?unitT+'生活費 '+wan(R.p)+(age?'，從 '+age+' 歲給到 '+num(S.to)+' 歲':'，給 '+R.yrs+' 年'):'只在特別的日子給')+(have?(gap>0.05?'。已有 '+wan(have)+'，還差 '+wan(gap):'。已有的保險金足夠'):'');
  }else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，可以算算看需要多少'}
  var so=occOn(),sl='';for(i=0;i<so.length;i++){if(agg[so[i].k])sl+='<div><span>'+so[i].ic+' '+occSay(so[i])+'</span></div>'}
@@ -492,6 +528,7 @@ function dots(){
 }
 function go(n){
  S.step=Math.max(0,Math.min(steps.length-1,n));
+ if(S.step===2&&!S.pre){S.pre=1;var w=S.needs.kid?'kid':(S.needs.care?'care':S.who);S.who='';S.prof={};setWho(w)}
  for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');
  update();
  try{window.scrollTo(0,0)}catch(e){}
@@ -504,6 +541,14 @@ document.addEventListener('input',function(e){
  S[k]=t.value===''?'':+t.value;
  update();
 });
+// 年齡清空或補填時，把「幾歲」和「幾年後」互相換算（離開輸入框時才換）
+document.addEventListener('change',function(e){
+ if(e.target.id!=='age')return;
+ var a0=num(S.ageC),a1=num(S.age),d=0,k,o;
+ if(a0&&!a1)d=-a0;else if(!a0&&a1)d=a1;
+ if(d){S.to=Math.max(0,num(S.to)+d);for(k in S.occ){o=S.occ[k];if(o.f!==''&&o.f!=null)o.f=Math.max(0,+o.f+d);if(o.t!==''&&o.t!=null)o.t=Math.max(0,+o.t+d);if(o.at!==''&&o.at!=null)o.at=Math.max(0,+o.at+d)}occKey=null}
+ S.ageC=S.age;update();
+});
 document.addEventListener('click',function(e){
  var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
  if(!t||t===document)return;
@@ -513,14 +558,17 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-prev')){go(S.step-1);return}
  if(t.getAttribute('data-n')){var n=t.getAttribute('data-n');S.needs[n]=!S.needs[n];update();return}
  if(t.getAttribute('data-occ')){var ok=t.getAttribute('data-occ'),cur=S.occ[ok];if(cur&&cur.on)cur.on=0;else if(cur){cur.on=1}else S.occ[ok]=occNew(occDef(ok));update();return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);occKey=null;try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);OCC=OCCS.kid;occKey=null;try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
  switch(p.id){
   case 'freqSeg':S.freq=v;break;
+  case 'whoSeg':setWho(v);break;
+  case 'infSeg':S.inf=+v;break;
   default:return;
  }
  update();
 });
+OCC=OCCS[S.who]||OCCS.kid;
 go(S.step||0);
 })();
 </script>
