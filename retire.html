@@ -523,9 +523,7 @@ td.neg{color:var(--red)}
   <h3 style="text-align:center;font-size:18px;margin-top:14px">從現在到退休，每月存多少？</h3>
   <div class="scroll"><table class="sum" id="o_payM"></table></div>
   <p class="meta" id="o_payMT"></p>
-  <h3 style="text-align:center;font-size:18px;margin-top:20px">資產與保障（合計）</h3>
-  <div class="scroll"><table class="cmp" id="o_cmp"></table></div>
-  <p class="meta" id="o_cmpT"></p>
+  <div style="display:none"><table class="cmp" id="o_cmp"></table><p class="meta" id="o_cmpT"></p></div>
   <h3 style="text-align:center;font-size:18px;margin-top:20px">退休時，帳戶裡有多少？</h3>
   <div id="o_avs"></div>
   <div class="stat dk"><small id="o_avTL"></small><strong id="o_avT"></strong><em id="o_avTT"></em></div>
@@ -533,8 +531,7 @@ td.neg{color:var(--red)}
   <h3 style="text-align:center;font-size:18px;margin-top:20px">這樣安排，壽險保障有多少？</h3>
   <div id="o_life"></div>
   <div class="stat"><small id="o_lifeL"></small><strong id="o_lifeT"></strong><em>身故時給家人的保障，依各保單條款計算</em></div>
-  <h3 style="text-align:center;font-size:18px;margin-top:20px">醫療險到期後，還有預備金嗎？</h3>
-  <div class="stat" id="o_medBox"><small>前幾年多出來、先存起來的錢</small><strong id="o_med"></strong><em id="o_medT"></em></div>
+  <div class="stat" id="o_medBox" style="display:none!important"><small>前幾年多出來、先存起來的錢</small><strong id="o_med"></strong><em id="o_medT"></em></div>
   </details>
   <div class="btns"><button data-go="7">上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
@@ -684,7 +681,7 @@ function nSim(U,PF,W,EX,SPL,GAP,FC){EX=EX||0;var req=0,SvAcc=0,tyB=NTY==='B'||NT
 function exLim(a){return a<=40?1000e4:a<=50?700e4:a<=60?400e4:a<=70?100e4:0}
 var PFFACE=0;function exChk(o){var n=o.Sv+PFFACE;o.nar0=n;o.exam=n>exLim(S.age);return o}
 function tyName(t){return t==='B'?'乙型':t==='BA'?'先用乙型存，退休時改成甲型':t==='AR'?'甲型，退休時調降保額':'甲型'}
-function capTxt(N){if(!N||!N.T)return '';return (N.exam?'<span class="capx">⚠ 保額合計約 '+wan(N.nar0)+'，超過免體檢額度（'+S.age+' 歲 '+wan(exLim(S.age))+'），客戶需要體檢</span><br>':'')+tyName(N.ty)+(N.auto?'（自動選擇）':'')+'｜目標保費每年 <b>'+n0(N.T)+'</b>｜保額 <b>'+wan(N.Sv)+'</b>'+(N.over6k?'<br><span class="capx">⚠ 存入總額約 '+wan(N.paid)+'，超過 UND 累計保費上限 6,000 萬，需要分散到其他保單</span>':'')+(N.Sv>6000e4?'<br><span class="capx">⚠ 保額超過 UND 上限 6,000 萬</span>':'')+(N.raised?'<br><span class="capw">依每月存入金額調高，已預留 2 成緩衝，存到退休都不用再調保額（投資型保單最低比率規定）</span>':'')+(!N.exam?'<br><span class="capok">免體檢：保額合計約 '+wan(N.nar0)+'，'+S.age+' 歲上限 '+wan(exLim(S.age))+'（美元生存金保單通算係數為 0，不計入；客戶如已有其他壽險，要一起加總）'+'</span>':'')+((N.ty==='BA'||N.ty==='AR')?'<br><span class="capw">'+(N.ty==='BA'?'提醒：'+S.ret+' 歲退休時，要幫客戶申請把乙型改成甲型，保額設為約 '+wan(N.Sret)+'。改成甲型後，保險成本會大幅降低，配息可以多領':'提醒：'+S.ret+' 歲退休時，要幫客戶申請把保額調降到約 '+wan(N.Sret)+'，保險成本會降低')+'</span>':'')}
+function capTxt(N){if(!N||!N.T)return '';return (N.exam?'<span class="capx">⚠ 保額合計約 '+wan(N.nar0)+'，超過免體檢額度（'+S.age+' 歲 '+wan(exLim(S.age))+'），客戶需要體檢</span><br>':'')+tyName(N.ty)+(N.auto?'（工具比較後建議）':'')+'｜目標保費每年 <b>'+n0(N.T)+'</b>｜保額 <b>'+wan(N.Sv)+'</b>'+(N.over6k?'<br><span class="capx">⚠ 存入總額約 '+wan(N.paid)+'，超過 UND 累計保費上限 6,000 萬，需要分散到其他保單</span>':'')+(N.Sv>6000e4?'<br><span class="capx">⚠ 保額超過 UND 上限 6,000 萬</span>':'')+(N.raised?'<br><span class="capw">依每月存入金額調高，已預留 2 成緩衝，存到退休都不用再調保額（投資型保單最低比率規定）</span>':'')+(!N.exam?'<br><span class="capok">免體檢：保額合計約 '+wan(N.nar0)+'，'+S.age+' 歲上限 '+wan(exLim(S.age))+'（美元生存金保單通算係數為 0，不計入；客戶如已有其他壽險，要一起加總）'+'</span>':'')+((N.ty==='BA'||N.ty==='AR')?'<br><span class="capw">'+(N.ty==='BA'?'提醒：'+S.ret+' 歲退休時，要幫客戶申請把乙型改成甲型，保額設為約 '+wan(N.Sret)+'。改成甲型後，保險成本會大幅降低，配息可以多領':'提醒：'+S.ret+' 歲退休時，要幫客戶申請把保額調降到約 '+wan(N.Sret)+'，保險成本會降低')+'</span>':'')}
 function nSimC(U,PF,W,EX,SPL,GAP){PFFACE=0;var mode=S.n.ty||'auto';if(mode!=='auto'){NTY=mode;var r1=nSimC1(U,PF,W,EX,SPL,GAP);r1.ty=mode;NTY='A';return exChk(r1)}var cs=(S.age>64?['B','BA']:['A','B','AR','BA']).map(function(t){NTY=t;var o=nSimC1(U,PF,W,EX,SPL,GAP);o.ty=t;return o});NTY='A';var sc=function(o){var t=0;for(var y=S.ret;y<=S.end;y++)t+=o.rows[y]?o.rows[y].w:0;return t+(o.rows[S.end]?o.rows[S.end].av*0.3:0)};cs.forEach(exChk);var okc=cs.filter(function(o){return !o.exam}),pool=okc.length?okc:cs.slice().sort(function(x,y){return x.Sv-y.Sv}).slice(0,1),best=pool[0];pool.forEach(function(o){o.score=sc(o);if(o.score>(best.score||0)*1.002)best=o});cs.forEach(function(o){if(o.score==null)o.score=sc(o)});best.alts=cs;best.alt=cs[0]===best?cs[1]:cs[0];best.auto=true;return best}
 function nSimC1(U,PF,W,EX,SPL,GAP){var o=nSim(U,PF,W,EX,SPL,GAP),T0=o.T,S0=o.Sv;if(S.n.Sm==='custom')return o;for(var k=0;k<4;k++){if(!o.T||o.Sv>=o.req*1.2-1)break;var Sv2=Math.ceil(o.req*1.2/1e4)*1e4,mx=uMul(S.age).max,T2=Math.max(o.T,Math.ceil(Sv2/mx/1e3)*1e3);o=nSim(U,PF,W,EX,SPL,GAP,{T:T2,Sv:Math.max(Sv2,o.Sv)})}o.raised=(o.T>T0+1||o.Sv>S0+1);o.T0=T0;o.Sv0=S0;return o}
 function unda(U,PF,EX){EX=EX||0;if(S.n.post==='div'){var d0=nSimC(U,PF,0,EX);d0.W=d0.rows[S.ret]?d0.rows[S.ret].w:0;return d0}var lo=0,hi=Math.max(1,U.P*3+EX*60),z=nSim(U,PF,0,EX);if(!z.ok){z.W=0;return z}
