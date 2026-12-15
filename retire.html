@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 .exSub{text-align:center;font-size:13px;color:var(--mut);margin:16px 0 6px}
 .exAmt{display:flex;align-items:center;gap:8px;justify-content:center}.exAmt span{color:var(--mut);font-weight:700}.exAmt input{max-width:180px;text-align:center;font-size:22px;font-weight:900}
 .exq{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px}
-.nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}</style>
+.nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}.eqn{display:block;font-size:13px;color:var(--mut,#6b7a74);margin-top:2px}</style>
 <script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
 <style>
 .cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
@@ -910,7 +910,7 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  var hasPlan=X>0||!noL;
  var fv=Math.pow(1+S.inf/100,S.ret-S.age); var e0=eq(s0.cov),eX=eq(sx.cov),gain=Math.max(0,eX-e0),pct=Math.min(100,sx.cov);
  var putTxt=(noL?'':'放入 '+wan(U.P)+(X>0?'＋':''))+(X>0?'每月存 '+n0(X)+' 元':'');
- $('o_big').innerHTML=hasPlan?('<div class="dl"><div><small>現在開始</small><strong>'+putTxt+'</strong></div><i>➜</i><div><small>退休後每個月多</small><strong class="up">'+n0(gain)+' 元</strong></div></div><p class="tdy">以今天的物價計算；退休後每月可用約 <b>'+n0(eX)+' 元</b>，是目標生活費的 <b>'+pct.toFixed(0)+'%</b><br>（'+S.ret+' 歲那年實際約每月 '+n0(eX*fv)+' 元）</p>')
+ $('o_big').innerHTML=hasPlan?('<div class="dl"><div><small>現在開始</small><strong>'+putTxt+'</strong></div><i>➜</i><div><small>退休後每個月多</small><strong class="up">'+n0(gain)+' 元</strong><small class="eqn">（'+n0(eX)+' － 沒規劃 '+n0(e0)+'）</small></div></div><p class="tdy">以今天的物價計算；退休後每月可用約 <b>'+n0(eX)+' 元</b>，是目標生活費的 <b>'+pct.toFixed(0)+'%</b><br>（'+S.ret+' 歲那年實際約每月 '+n0(eX*fv)+' 元）</p>')
   :('<div class="dl1"><small>還沒開始規劃</small><strong>退休後每月約 '+n0(e0)+' 元可用</strong><p class="tdy">以今天的物價計算，是目標生活費的 '+Math.min(100,s0.cov).toFixed(0)+'%<br>（'+S.ret+' 歲那年實際約每月 '+n0(e0*fv)+' 元）</p></div>');
  var cols=[['沒規劃',e0,'a']];if(!noL)cols.push(['只放資金',eq(s1.cov),'b']);if(hasPlan)cols.push([X>0?'每月存 '+n0(X):'現在規劃',eX,'c']);
  $('o_sc').innerHTML='<tr><td colspan="2" style="padding:0"><div class="bars"><div class="bh">退休後每月可用多少？<span>（今天的錢）</span></div>'+cols.map(function(c){var w=Math.max(4,Math.min(100,c[1]/tdy*100));return '<div class="bar '+c[2]+'"><span class="bl">'+c[0]+'</span><div class="bt"><i style="width:'+w.toFixed(1)+'%"></i><em style="left:100%"></em></div><b>'+n0(c[1])+'</b></div>'}).join('')+'<div class="bg">目標：每月 '+n0(tdy)+' 元</div></div></td></tr>';
