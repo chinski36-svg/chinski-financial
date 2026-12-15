@@ -201,6 +201,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
     <label>其他所得<small>執行業務、稿費等（已扣費用後）</small></label>
     <div class="row2 pp"><div><div class="unit"><input type="number" inputmode="decimal" data-k="oth1"><span>萬</span></div></div><div class="sp"><div class="unit"><input type="number" inputmode="decimal" data-k="oth2"><span>萬</span></div></div></div>
   </div>
+  <div class="grp">
+    <label>海外所得（全戶合計）<small>境外基金配息、贖回獲利、海外股票等；全戶未達 100 萬不用計入</small></label>
+    <div class="unit"><input type="number" inputmode="decimal" data-k="ovs"><span>萬</span></div>
+  </div>
   <div class="big"><small>綜合所得總額</small><strong id="o_gross"></strong><em>薪資已減薪資所得特別扣除額 22.7 萬</em></div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
@@ -272,6 +276,14 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
   <h2>哪些做法可以少繳？</h2>
   <p class="sub">每一項都和「現在」比較</p>
   <div id="opts"></div>
+  <div class="opt" id="shBox"><h3><i>6</i><span>股利改成海外基金收益</span><span id="shTag"></span></h3>
+    <p>收益種類不同，課稅方式也不同：國內股利併入綜合所得；海外基金的配息、獲利屬<b>海外所得</b>，全戶一年未達 100 萬不用計入，超過才進最低稅負制（基本所得額超過 750 萬的部分課 20%）。</p>
+    <label for="shIn">每年約有多少股利改成海外基金收益？<small id="shMax"></small></label>
+    <div class="unit"><input type="number" id="shIn" inputmode="decimal" data-k="shift"><span>萬</span></div>
+    <div class="mini"><div id="shA">目前<b></b></div><div id="shB">改成海外基金收益<b></b></div></div>
+    <p id="shNote"></p>
+    <div class="note">海外基金有<b>匯率、市場風險</b>，配息可能來自本金，過去績效不代表未來；試算假設收益金額相同，只比較稅負差異。</div>
+  </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
 </section>
 
@@ -298,7 +310,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
       <li>股利：合併計稅可按 8.5% 抵減，每戶上限 8 萬；或按 28% 單一稅率分開計稅（所得稅法第 15 條）。</li>
       <li>勞退自提：每月工資 6% 範圍內，不計入當年度薪資所得，以月提繳工資 15 萬為上限，每年最多 10.8 萬（勞工退休金條例第 14 條、勞動部說明）。自提的錢存入勞退個人專戶，原則上 60 歲才能請領。</li>
       <li>夫妻分開計稅：比較「全部合併」「薪資分開」「各類所得分開」，取稅額最低的方式（所得稅法第 15 條）。</li>
-      <li>租金收入以 43% 必要費用率計算。本試算未計入最低稅負制（基本所得額）、財產交易所得、退職所得、海外所得等項目。</li>
+      <li>最低稅負制：基本所得額＝綜合所得淨額＋分開計稅股利＋海外所得（全戶未達 100 萬免計入，達 100 萬全數計入）；基本稅額＝（基本所得額－750 萬）×20%，高於一般所得稅額時補繳差額（所得基本稅額條例；財政部 115 年度公告免稅額 750 萬）。未計入海外已納稅額扣抵、特定保險給付、未上市櫃股票交易所得等。</li>
+      <li>境外基金及境內基金之海外來源配息、獲利屬海外所得；國內股利、利息單次給付 2 萬元以上扣取 2.11% 健保補充保費。</li>
+      <li>租金收入以 43% 必要費用率計算。本試算未計入財產交易所得、退職所得等項目。</li>
     </ol>
     <p style="margin:8px 0 0">本試算僅供參考，實際稅額以國稅局核定為準。</p>
   </details>
@@ -311,9 +325,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
 <script>
 (function(){
 var EX=101000,EX_HI=151500,STD=136000,SAL=227000,DIS=227000,SAV=270000,EDU=25000,KID1=150000,KID2=225000,LTC=180000,RENT=180000,BLC=220000,INS_CAP=24000,LOAN_CAP=300000,VOL_M=150000,VOL_Y=108000,DIV_CR=0.085,DIV_CAP=80000,DIV_SEP=0.28;
+var OVS_MIN=1000000,AMT_EX=7500000,AMT_R=0.2,NHI=0.0211;
 var BR=[[610000,.05,0],[1380000,.12,42700],[2770000,.20,153100],[5190000,.30,430100],[1e15,.40,949100]];
 var DEF={step:0,mar:1,sepNow:'join',k0:0,k1:0,k2:0,p0:0,p1:0,
- sal1:150,sal2:100,m1:10,m2:7,lab1:1,lab2:1,vp1:0,vp2:0,div1:40,div2:0,divNow:0,int1:3,int2:1,rent1:0,rent2:0,oth1:0,oth2:0,
+ sal1:150,sal2:100,m1:10,m2:7,lab1:1,lab2:1,vp1:0,vp2:0,div1:40,div2:0,divNow:0,int1:3,int2:1,rent1:0,rent2:0,oth1:0,oth2:0,ovs:0,shift:20,
  ic1:3,ic2:2,icd:0,iso:5,med:1,don:0,house:'loan',loan:8,rentPay:0,ltc:0,dis:0};
 var KEY='incomeTaxV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -325,6 +340,7 @@ function num(v){v=+v;return isFinite(v)&&v>0?v:0}
 function W(k){return Math.round(num(S[k])*10000)}
 function fmt(v){var s=Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');return (v<0?'－':'')+s}
 function yuan(v){return fmt(v)+' 元'}
+function tot(v){return v<0?'退 '+yuan(-v):yuan(v)}
 function wan(v){var w=v/10000;if(Math.abs(w)>=100)return fmt(w)+' 萬';return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬'}
 var NAMES=['家庭','所得','扣除額','特別扣除','稅額','方案','總結'];
 var steps=document.querySelectorAll('.step');
@@ -344,6 +360,8 @@ function person(i,vp){
 function T(o){
  var mar=+S.mar,p=[null,person(1,o.vp1),person(2,o.vp2)],ds=!!o.divSep;
  var R={p:p,divSep:ds,method:o.method};
+ var sh=Math.min(Math.max(0,o.shift||0),p[1].div+p[2].div),s1=Math.min(sh,p[1].div);p[1].div-=s1;p[2].div-=sh-s1;
+ var ovs=W('ovs')+sh,ovsIn=ovs>=OVS_MIN?ovs:0;R.shift=sh;R.ovs=ovs;R.ovsIn=ovsIn;
  var divT=p[1].div+p[2].div,intT=p[1].int+p[2].int;
  function g(x){return x.salInc+x.int+x.rent+x.oth+(ds?0:x.div)}
  var gr=[0,g(p[1]),g(p[2])],G=gr[1]+gr[2];
@@ -369,11 +387,14 @@ function T(o){
   x.credit=ds?0:Math.min(Math.round(divT*DIV_CR),DIV_CAP);
   x.divTax=ds?Math.round(divT*DIV_SEP):0;
   x.incTax=x.joinT+x.sepT;
-  x.total=x.incTax-x.credit+x.divTax;
+  x.BI=Math.max(0,x.net)+Math.max(0,x.sepNet)+(ds?divT:0)+ovsIn;
+  x.basic=Math.max(0,Math.round((x.BI-AMT_EX)*AMT_R));
+  x.amt=Math.max(0,x.basic-(x.incTax+x.divTax));
+  x.total=x.incTax-x.credit+x.divTax+x.amt;
   return x;
  }
  var x=run(ltc0,rent0),blocked=false;
- if(ltc0+rent0>0&&(ds||x.rate>=0.2)){blocked=true;x=run(0,0)}
+ if(ltc0+rent0>0&&(ds||x.rate>=0.2||x.BI>AMT_EX)){blocked=true;x=run(0,0)}
  for(var k in x)R[k]=x[k];
  R.blocked=blocked;R.ltcWant=num(S.ltc)*LTC;R.rentWant=rent0;
  return R;
@@ -407,6 +428,8 @@ function plan(){
  P.noLtc=T(ext(dopt,{noLtc:true}));
  P.noKid=T(ext(dopt,{noKid:true}));
  P.b6=b6;P.divT=divT;
+ var shA=Math.min(W('shift'),divT);P.shA=shA;P.E=null;
+ if(divT&&shA>0){var e=null;for(var a=0;a<2;a++)for(var c=0;c<ml.length;c++){var r2=T(ext(b6,{divSep:!!a,method:ml[c],shift:shA}));if(!e||r2.total<e.total-0.5)e=r2}P.E=e}
  return P;
 }
 function setSeg(id,val){var el=$(id);if(!el)return;var b=el.querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
@@ -474,7 +497,8 @@ function update(){
   A.method!=='join'&&mar?['（其中分開計算部分）',wan(Math.max(0,A.sepNet))]:null,
   ['稅額（'+(A.rate*100)+'% 級距）',yuan(A.incTax)],
   A.credit?['減：股利可抵減稅額（8.5%）','－'+yuan(A.credit)]:null,
-  A.divTax?['加：股利分開計稅（28%）',yuan(A.divTax)]:null]);
+  A.divTax?['加：股利分開計稅（28%）',yuan(A.divTax)]:null,
+  A.amt?['加：最低稅負制差額（基本稅額 20%）',yuan(A.amt)]:null]);
  $('o_tax').textContent=yuan(Math.abs(A.total));
  $('o_taxL').textContent=A.total<0?'預估可退稅':'預估應繳稅額';
  $('o_taxE').textContent=A.total<=0?(A.total<0?'股利抵減稅額大於應繳稅額':'不用繳稅'):'約佔所得總額 '+(Math.round(A.total/Math.max(1,A.G+(A.divSep?A.divT:0))*1000)/10)+'%';
@@ -505,13 +529,13 @@ function renderOpts(P){
  // 3 股利
  var d3=B.total-C.total;
  h+='<div class="opt'+(d3>0?' win':'')+'"><h3><i>3</i><span>股利怎麼報</span>'+(P.divT?(d3>0?svTag(d3):tag('used','已是較省的方式')):tag('na','沒有股利'))+'</h3>';
- if(P.divT){h+='<div class="mini"><div class="'+(C.divSep?'':'best')+'">合併計稅（8.5% 抵減，上限 8 萬）<b>'+yuan(P.dJ.total)+'</b></div><div class="'+(C.divSep?'best':'')+'">分開計稅（28%）<b>'+yuan(P.dS.total)+'</b></div></div>';
+ if(P.divT){h+='<div class="mini"><div class="'+(C.divSep?'':'best')+'">合併計稅（8.5% 抵減，上限 8 萬）<b>'+tot(P.dJ.total)+'</b></div><div class="'+(C.divSep?'best':'')+'">分開計稅（28%）<b>'+tot(P.dS.total)+'</b></div></div>';
   h+='<p>稅率 30% 以上、股利較多時，分開計稅通常比較省；但選分開計稅，<b>長照、房租扣除額就不能用</b>。</p>'}
  h+='</div>';
  // 4 夫妻分開
  var d4=C.total-D.total;
  h+='<div class="opt'+(d4>0?' win':'')+'"><h3><i>4</i><span>夫妻分開計稅</span>'+(mar?(d4>0?svTag(d4):tag('used','已是較省的方式')):tag('na','單身不適用'))+'</h3>';
- if(mar){h+='<div class="mini"><div class="'+(P.mBest.method==='join'?'best':'')+'">全部合併<b>'+yuan(P.mJoin.total)+'</b></div><div class="'+(P.mBest.method!=='join'?'best':'')+'">'+(P.mBest.method==='join'?'分開計稅':MN[P.mBest.method])+'<b>'+yuan(P.mBest.method==='join'?bestMethod(ext(P.b6,{divSep:C.divSep}),['sal1','sal2','each1','each2']).total:P.mBest.total)+'</b></div></div>';
+ if(mar){h+='<div class="mini"><div class="'+(P.mBest.method==='join'?'best':'')+'">全部合併<b>'+tot(P.mJoin.total)+'</b></div><div class="'+(P.mBest.method!=='join'?'best':'')+'">'+(P.mBest.method==='join'?'分開計稅':MN[P.mBest.method])+'<b>'+tot(P.mBest.method==='join'?bestMethod(ext(P.b6,{divSep:C.divSep}),['sal1','sal2','each1','each2']).total:P.mBest.total)+'</b></div></div>';
   h+='<p>雙薪、兩人所得都不低時，把一方薪資（或各類所得）分開算，常可避開較高級距。報稅系統也會自動選最省的方式。</p>'}
  h+='</div>';
  // 5 長照、幼兒
@@ -522,23 +546,40 @@ function renderOpts(P){
  h+='<p><b>長照：</b>'+(hasL?(D.blocked?'因'+(D.divSep?'股利選分開計稅':'適用稅率達 20%')+'，依規定不能扣。若由<b>稅率較低的家人</b>申報扶養，就可能用得上。':'每人 18 萬，已計入，少繳 '+yuan(dL)+'。'):'家中若有經評估需長期照顧的家人，每人可扣 18 萬（有排富規定）。')+'</p>';
  h+='<p><b>幼兒學前：</b>'+(hasK?'6 歲以下 '+num(S.k0)+' 位，已計入，少繳 '+yuan(dK)+'（不排富）。':'6 歲以下子女第 1 名 15 萬、第 2 名起 22.5 萬，沒有排富。')+'</p></div>';
  $('opts').innerHTML=h;
+ var sb=$('shBox');
+ if(!P.divT){$('shTag').innerHTML=tag('na','沒有國內股利');$('shMax').textContent='';$('shA').style.display=$('shB').style.display='none';$('shNote').textContent='第 2 步沒有填股利，這一項不用比較。';return}
+ $('shA').style.display=$('shB').style.display='';
+ $('shMax').textContent='目前國內股利一年 '+wan(P.divT);
+ if(!P.E){$('shTag').innerHTML=tag('na','請填金額');$('shA').querySelector('b').textContent=tot(D.total);$('shB').querySelector('b').textContent='—';$('shNote').textContent='';sb.className='opt';return}
+ var dE=D.total-P.E.total,nhi=Math.round(P.shA*NHI);
+ $('shTag').innerHTML=dE>0?tag('save','少繳 '+yuan(dE)):(dE<0?tag('na','反而多繳 '+yuan(-dE)):tag('na','沒有差別'));
+ sb.className='opt'+(dE>0?' win':'');
+ $('shA').querySelector('b').textContent=tot(D.total);$('shB').querySelector('b').textContent=tot(P.E.total);
+ $('shA').className=dE>0?'':'best';$('shB').className=dE>0?'best':'';
+ var t='';
+ if(dE<0)t='稅率 5%、12% 的家庭，國內股利合併計稅有 8.5% 抵減，留在國內股利反而比較划算。';
+ else if(P.E.ovsIn)t='全戶海外所得 '+wan(P.E.ovs)+'，已達 100 萬，要計入基本所得額'+(P.E.amt?'，最低稅負制要再補 '+yuan(P.E.amt)+'（已算進去）。':'；基本稅額沒有超過一般稅額，不用多繳。');
+ else t='全戶海外所得 '+wan(P.E.ovs)+'，未達 100 萬，不用計入基本所得額。';
+ t+=' 另外，國內股利單次 2 萬以上會先扣 2.11% 健保補充保費，海外基金收益不扣，一年約少扣 '+yuan(nhi)+'（不算進上面的稅）。';
+ $('shNote').textContent=t;
 }
 function renderSum(P){
- var A=P.A,D=P.D,save=Math.max(0,A.total-D.total);
+ var A=P.A,useE=P.E&&P.E.total<P.D.total,D=useE?P.E:P.D,save=Math.max(0,A.total-D.total);
  $('s_now').textContent=(A.total<0?'退 ':'')+yuan(Math.abs(A.total));
  $('s_save').textContent=yuan(save);
  $('s_yL').textContent=save>0?'做這幾件事，可以少繳':'目前已是較省的報法';
- $('c_a').textContent=yuan(A.total);$('c_b').textContent=yuan(D.total);
+ $('c_a').textContent=tot(A.total);$('c_b').textContent=tot(D.total);
  var mx=Math.max(A.total,D.total,1);
  $('c_ab').style.width=Math.max(0,Math.round(A.total/mx*100))+'%';
  $('c_bb').style.width=Math.max(0,Math.round(D.total/mx*100))+'%';
- var it=[['勞退自提 6%',A.total-P.B.total],['股利選較省的方式',P.B.total-P.C.total],['夫妻'+(D.method==='join'?'合併':'分開')+'計稅',P.C.total-D.total]];
+ var it=[['勞退自提 6%',A.total-P.B.total],['股利選較省的方式',P.B.total-P.C.total],['夫妻'+(P.D.method==='join'?'合併':'分開')+'計稅',P.C.total-P.D.total]];
+ if(useE)it.push(['部分股利改海外基金收益',P.D.total-P.E.total]);
  var h='',m2=1;for(var i=0;i<it.length;i++)m2=Math.max(m2,it[i][1]);
  var cnt=0;
  for(var j=0;j<it.length;j++){if(it[j][1]<=0)continue;cnt++;h+='<div class="r"><div class="t"><span>'+it[j][0]+'</span><b>'+yuan(it[j][1])+'</b></div><div class="bar"><i class="sv" style="width:'+Math.round(it[j][1]/m2*100)+'%"></i></div></div>'}
  if(!cnt)h='<p class="ded">目前的報法已經是較省的方式</p>';
  $('c_items').innerHTML=h;
- $('s_chart').setAttribute('aria-label','目前 '+yuan(A.total)+'，調整後 '+yuan(D.total)+'，少繳 '+yuan(save));
+ $('s_chart').setAttribute('aria-label','目前 '+tot(A.total)+'，調整後 '+tot(D.total)+'，少繳 '+yuan(save));
 }
 function dots(){
  var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
