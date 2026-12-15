@@ -475,6 +475,16 @@
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
   }
+
+  /* ===== Tools ===== */
+  .tools { min-height: auto; flex-direction: column; padding: 9vh 6vw 10vh; background: var(--cream); text-align: center; }
+  .tools h2 { font-weight: 300; font-size: clamp(1.4rem, 2.6vw, 1.9rem); letter-spacing: 0.06em; color: var(--navy); }
+  .tools .tools-sub { margin-top: 0.9rem; font-size: 0.92rem; color: var(--ink); opacity: 0.7; }
+  .tool-list { list-style: none; margin-top: 2.6rem; width: 100%; max-width: 520px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tool-list a { display: flex; flex-direction: column; align-items: center; gap: 0.7rem; padding: 1.3rem 0.6rem 1.2rem; background: #fff; border: 1px solid var(--sand); border-radius: 14px; text-decoration: none; color: var(--navy); font-size: 1rem; letter-spacing: 0.06em; transition: border-color 0.3s ease; }
+  .tool-list a:hover { border-color: var(--gold); }
+  .tool-list img { width: 56px; height: 56px; border-radius: 13px; display: block; }
+  .tools .tools-note { margin-top: 2rem; font-size: 0.75rem; color: var(--ink); opacity: 0.55; }
 </style>
 </head>
 <body>
@@ -682,6 +692,18 @@
 
     <a class="line-btn reveal-slow" href="https://line.me/R/oaMessage/@031gujcp/?%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E7%9C%8B%E5%AE%8C%E4%BA%86%E7%B6%B2%E7%AB%99%EF%BC%8C%E6%83%B3%E8%B7%9F%E4%BD%A0%E8%81%8A%E8%81%8A%E6%88%91%E7%9B%AE%E5%89%8D%E7%9A%84%E7%8B%80%E6%B3%81%E3%80%82">預約 30 分鐘聊聊</a>
     <p class="invite-note reveal-slow">不用準備什麼，就聊聊現在的你。</p>
+  </section>
+
+  <section class="tools">
+    <h2 class="reveal">先自己試算看看</h2>
+    <p class="tools-sub reveal">一步一步填，幾分鐘就有個方向</p>
+    <ul class="tool-list reveal">
+      <li><a href="protect.html"><img src="protect-icon.png" alt="">保障試算</a></li>
+      <li><a href="retire.html"><img src="retire-icon.png" alt="">退休試算</a></li>
+      <li><a href="estate.html"><img src="estate-icon.png" alt="">遺產稅試算</a></li>
+      <li><a href="house-tax.html"><img src="house-tax-icon.png" alt="">賣房稅金試算</a></li>
+    </ul>
+    <p class="tools-note reveal">試算僅供參考，實際情況歡迎一起聊聊</p>
   </section>
 
 <script>
