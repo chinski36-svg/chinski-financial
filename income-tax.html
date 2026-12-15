@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>所得稅試算</title>
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/income-tax-icon.png?v=1">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/income-tax-icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="所得稅試算">
+<meta name="application-name" content="所得稅試算">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fbebe1">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#fcf7f3;--card:#fff;--soft:#f8efe8;--ink:#2b1c14;--mut:#6e5b50;--main:#b0532a;--deep:#7f3a1b;--acc:#c4622f;--sand:#f1d6c6;--line:#efe1d7;--hi:#fbebe1;--gold:#b07d2c;--ok:#eef7f1;--warn:#fff8ea;--red:#b5452f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media (min-width:700px){body{font-size:17px}}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hi);color:var(--deep);padding:22px 18px 18px;text-align:center}
+header svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+header h1{font-size:32px;font-weight:900;letter-spacing:.04em}
+@media (min-width:700px){header h1{font-size:40px}header svg{width:76px;height:76px}}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
+@media (min-width:900px){.wrap{max-width:680px}}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px -6px 0}
+.dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:12px;padding:4px 0;text-align:center;min-height:52px;line-height:1.3}
+.dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
+.dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.dots button.on{color:var(--ink);font-weight:700}
+.dots button.on i{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+@media (min-width:700px){.card{padding:28px 28px}}
+.card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+.kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
+label small,.lb small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 34px 6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit span{position:absolute;right:12px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
+.solo .row2.pp{grid-template-columns:minmax(0,1fr)}
+.solo .sp{display:none!important}
+.who{text-align:center;font-size:12px;color:var(--mut);font-weight:700;margin-bottom:2px}
+.solo .who{display:none}
+.grp{border-top:1px dashed var(--line);margin-top:16px}
+.grp:first-of-type{border-top:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;min-height:46px;cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);line-height:1.25;padding:4px 2px}
+.seg button small{display:block;font-size:12px;font-weight:500}
+.seg button.on{background:var(--main);color:#fff}
+.seg.sm button{min-height:38px;font-size:13px}
+.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:18px}
+.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.big strong{display:block;font-size:34px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.row2 .big strong{font-size:24px}
+.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.big.good{background:var(--ok)}.big.good strong{color:#2f7a4f}
+.big.pick{border:3px solid var(--main);background:var(--card)}
+.big.dim{opacity:.6}
+.parts{margin-top:10px;font-size:14px;color:var(--mut)}
+.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 2px}
+.parts div b{color:var(--ink);white-space:nowrap;margin-left:8px}
+.parts div.tot{border-bottom:0;border-top:2px solid var(--line);margin-top:2px;font-size:15px;color:var(--ink);font-weight:700}
+.parts div.tot b{color:var(--deep)}
+.src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
+.src b{color:var(--deep)}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.note b{color:#8a5a10}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-gap:10px;margin-top:22px}
+.btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
+.step{display:none}.step.on{display:block}
+
+.cnt{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center}
+.cnt button{width:46px;height:46px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:24px;font-weight:700;cursor:pointer;line-height:1}
+.cnt button:disabled{opacity:.3}
+.cnt output{min-width:80px;text-align:center;font-size:24px;font-weight:900}
+.cnt output small{font-size:14px;font-weight:700;color:var(--mut);margin-left:2px}
+.ded{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:4px 10px}
+.cgrid .lb{margin-top:12px}
+
+.lad{margin-top:16px}
+.lad div{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;border-radius:12px;padding:8px 12px;margin-top:6px;background:var(--soft);color:var(--mut);font-size:14px}
+.lad div b{font-size:19px;font-weight:900;width:56px;color:var(--mut)}
+.lad div span{-webkit-box-flex:1;flex:1}
+.lad div.on{background:var(--main);color:#fff}
+.lad div.on b{color:#fff}
+
+.opt{border:2px solid var(--line);border-radius:18px;padding:14px 14px;margin-top:14px}
+.opt h3{font-size:18px;font-weight:900;color:var(--deep);display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.opt h3 i{display:inline-block;flex:none;width:26px;height:26px;line-height:26px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:13px;text-align:center;margin-right:8px}
+.opt h3 span{-webkit-box-flex:1;flex:1}
+.opt p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.opt p b{color:var(--ink)}
+.tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;white-space:nowrap;margin-left:6px}
+.tag.save{background:var(--ok);color:#2f7a4f}
+.tag.used{background:var(--hi);color:var(--deep)}
+.tag.na{background:var(--soft);color:var(--mut)}
+.opt.win{border-color:#9bcfae}
+.mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;margin-top:10px}
+.mini div{background:var(--soft);border-radius:12px;padding:8px;text-align:center;font-size:12px;color:var(--mut)}
+.mini div b{display:block;font-size:17px;color:var(--ink)}
+.mini div.best{background:var(--ok);box-shadow:inset 0 0 0 2px #9bcfae}
+.mini div.best b{color:#2f7a4f}
+
+.first{margin-top:18px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.first small{display:block;color:#f1d6c6;font-size:14px}
+.first strong{display:block;font-size:32px;font-weight:900;margin-top:2px;line-height:1.2;color:#fff}
+.first .arr{display:block;font-size:20px;color:#f1d6c6;margin:4px 0}
+.first strong.y{color:#ffe3a3}
+.cmp{margin-top:16px}
+.cmp .r{margin-top:12px}
+.cmp .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:14px;color:var(--mut)}
+.cmp .t b{color:var(--ink);font-size:16px}
+.cmp .bar{height:26px;border-radius:4px;background:var(--soft);margin-top:4px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--main)}
+.cmp .bar i.after{background:var(--gold)}
+.cmp .bar i.sv{background:#3f8f5f}
+.cmp h4{margin:18px 0 0;font-size:15px;text-align:center}
+details{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-height:28px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset="1" stop-color="#df9f36"/></linearGradient></defs><path d="M17 24h22l8 8v25a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3V27a3 3 0 0 1 3-3z" fill="url(#hg)"/><path d="M39 24v6a2 2 0 0 0 2 2h6z" fill="#c9852a"/><rect x="20" y="37" width="20" height="3" rx="1.5" fill="#c9852a" opacity=".7"/><rect x="20" y="44" width="22" height="3" rx="1.5" fill="#c9852a" opacity=".7"/><rect x="20" y="51" width="13" height="3" rx="1.5" fill="#c9852a" opacity=".7"/><path d="M28 24v-8" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M28 18c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M28 17c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>
+  <h1>所得稅試算</h1>
+  <p>115 年度所得・116 年 5 月申報</p>
+</header>
+<div class="wrap" id="app">
+<div class="dots" id="dots"></div>
+
+<!-- 1 家庭 -->
+<section class="card step" data-s="0">
+  <div class="kick">第 1 步</div>
+  <h2>家裡有誰一起報稅？</h2>
+  <p class="sub">115 年度（明年 5 月申報）</p>
+  <span class="lb">配偶</span>
+  <div class="seg" id="marSeg"><button data-v="1">有</button><button data-v="0">沒有</button></div>
+  <div class="sp">
+    <span class="lb">夫妻現在怎麼報？</span>
+    <div class="seg" id="sepSeg"><button data-v="join">合併計稅</button><button data-v="sep">分開計稅</button></div>
+  </div>
+  <div class="cgrid">
+    <div><span class="lb">6 歲以下子女</span><div class="cnt"><button data-c="k0" data-d="-1" aria-label="減少">－</button><output id="k0Out"></output><button data-c="k0" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><span class="lb">7～17 歲子女</span><div class="cnt"><button data-c="k1" data-d="-1" aria-label="減少">－</button><output id="k1Out"></output><button data-c="k1" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><span class="lb">讀大專以上子女</span><div class="cnt"><button data-c="k2" data-d="-1" aria-label="減少">－</button><output id="k2Out"></output><button data-c="k2" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><span class="lb">扶養父母<small>未滿 70 歲</small></span><div class="cnt"><button data-c="p0" data-d="-1" aria-label="減少">－</button><output id="p0Out"></output><button data-c="p0" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><span class="lb">扶養父母<small>70 歲以上</small></span><div class="cnt"><button data-c="p1" data-d="-1" aria-label="減少">－</button><output id="p1Out"></output><button data-c="p1" data-d="1" aria-label="增加">＋</button></div></div>
+  </div>
+  <div class="big"><small>免稅額合計</small><strong id="o_ex"></strong></div>
+  <div class="parts" id="p_ex"></div>
+  <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 2 所得 -->
+<section class="card step" data-s="1">
+  <div class="kick">第 2 步</div>
+  <h2>一年收入多少？</h2>
+  <p class="sub">單位：萬元，沒有就填 0</p>
+  <div class="grp">
+    <label>全年薪資<small>含年終獎金，還沒扣勞退自提前</small></label>
+    <div class="row2 pp"><div><div class="who">本人</div><div class="unit"><input type="number" inputmode="decimal" data-k="sal1"><span>萬</span></div></div><div class="sp"><div class="who">配偶</div><div class="unit"><input type="number" inputmode="decimal" data-k="sal2"><span>萬</span></div></div></div>
+    <label>每月薪資<small>勞退提繳工資，上限 15 萬</small></label>
+    <div class="row2 pp"><div><div class="unit"><input type="number" inputmode="decimal" data-k="m1"><span>萬</span></div></div><div class="sp"><div class="unit"><input type="number" inputmode="decimal" data-k="m2"><span>萬</span></div></div></div>
+    <label>勞退自提<small>現在每月自提幾 %（0～6）；公教、自營請選「不適用」</small></label>
+    <div class="row2 pp">
+      <div><div class="seg sm" id="lab1Seg"><button data-v="1">勞工</button><button data-v="0">不適用</button></div><div class="unit" style="margin-top:6px"><input type="number" inputmode="decimal" data-k="vp1" min="0" max="6"><span>%</span></div></div>
+      <div class="sp"><div class="seg sm" id="lab2Seg"><button data-v="1">勞工</button><button data-v="0">不適用</button></div><div class="unit" style="margin-top:6px"><input type="number" inputmode="decimal" data-k="vp2" min="0" max="6"><span>%</span></div></div>
+    </div>
+  </div>
+  <div class="grp">
+    <label>股利</label>
+    <div class="row2 pp"><div><div class="who">本人</div><div class="unit"><input type="number" inputmode="decimal" data-k="div1"><span>萬</span></div></div><div class="sp"><div class="who">配偶</div><div class="unit"><input type="number" inputmode="decimal" data-k="div2"><span>萬</span></div></div></div>
+    <span class="lb">股利現在怎麼報？</span>
+    <div class="seg" id="divSeg"><button data-v="0">合併計稅<small>8.5% 可抵減</small></button><button data-v="1">分開計稅<small>單一稅率 28%</small></button></div>
+  </div>
+  <div class="grp">
+    <label>利息<small>存款、債券利息等</small></label>
+    <div class="row2 pp"><div><div class="unit"><input type="number" inputmode="decimal" data-k="int1"><span>萬</span></div></div><div class="sp"><div class="unit"><input type="number" inputmode="decimal" data-k="int2"><span>萬</span></div></div></div>
+    <label>租金收入<small>全年收到的房租，自動扣 43% 必要費用</small></label>
+    <div class="row2 pp"><div><div class="unit"><input type="number" inputmode="decimal" data-k="rent1"><span>萬</span></div></div><div class="sp"><div class="unit"><input type="number" inputmode="decimal" data-k="rent2"><span>萬</span></div></div></div>
+    <label>其他所得<small>執行業務、稿費等（已扣費用後）</small></label>
+    <div class="row2 pp"><div><div class="unit"><input type="number" inputmode="decimal" data-k="oth1"><span>萬</span></div></div><div class="sp"><div class="unit"><input type="number" inputmode="decimal" data-k="oth2"><span>萬</span></div></div></div>
+  </div>
+  <div class="big"><small>綜合所得總額</small><strong id="o_gross"></strong><em>薪資已減薪資所得特別扣除額 22.7 萬</em></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 3 一般扣除額 -->
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步</div>
+  <h2>標準扣除，還是列舉扣除？</h2>
+  <p class="sub">自動選比較划算的那一個（單位：萬元）</p>
+  <label>人身保險費<small>壽險、醫療、意外、年金；每位被保險人每年上限 2.4 萬</small></label>
+  <div class="row2 pp"><div><div class="who">本人</div><div class="unit"><input type="number" inputmode="decimal" data-k="ic1"><span>萬</span></div></div><div class="sp"><div class="who">配偶</div><div class="unit"><input type="number" inputmode="decimal" data-k="ic2"><span>萬</span></div></div></div>
+  <label>受扶養家人的人身保險費<small>合計；要保人、被保險人須同一申報戶</small></label>
+  <div class="unit"><input type="number" inputmode="decimal" data-k="icd"><span>萬</span></div>
+  <label>健保費＋勞保、國保等社會保險費<small>全戶合計，不受 2.4 萬上限</small></label>
+  <div class="unit"><input type="number" inputmode="decimal" data-k="iso"><span>萬</span></div>
+  <div class="row2">
+    <div><label>醫藥、生育費<small>扣掉保險給付後</small></label><div class="unit"><input type="number" inputmode="decimal" data-k="med"><span>萬</span></div></div>
+    <div><label>捐贈<small>上限所得總額 20%</small></label><div class="unit"><input type="number" inputmode="decimal" data-k="don"><span>萬</span></div></div>
+  </div>
+  <span class="lb">住的房子</span>
+  <div class="seg" id="houseSeg"><button data-v="none">都沒有</button><button data-v="loan">自住有房貸</button><button data-v="rent">租屋自住</button></div>
+  <div id="loanBox"><label>全年自住房貸利息<small>上限 30 萬，要先減掉儲蓄投資扣除額</small></label><div class="unit"><input type="number" inputmode="decimal" data-k="loan"><span>萬</span></div></div>
+  <div id="rentBox"><label>全年房租<small>113 年度起改為「特別扣除額」，上限 18 萬，在下一步計算</small></label><div class="unit"><input type="number" inputmode="decimal" data-k="rentPay"><span>萬</span></div></div>
+  <div class="row2">
+    <div class="big" id="b_std"><small>標準扣除額</small><strong id="o_std"></strong><em id="o_stdE"></em></div>
+    <div class="big" id="b_item"><small>列舉扣除額</small><strong id="o_item"></strong><em id="o_itemE"></em></div>
+  </div>
+  <div class="parts" id="p_item"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 4 特別扣除額 -->
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
+  <h2>還有哪些特別扣除額？</h2>
+  <p class="sub">前面填過的會自動算</p>
+  <div class="cgrid">
+    <div><span class="lb">需長期照顧的家人<small>每人 18 萬</small></span><div class="cnt"><button data-c="ltc" data-d="-1" aria-label="減少">－</button><output id="ltcOut"></output><button data-c="ltc" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><span class="lb">領有身障證明的家人<small>每人 22.7 萬</small></span><div class="cnt"><button data-c="dis" data-d="-1" aria-label="減少">－</button><output id="disOut"></output><button data-c="dis" data-d="1" aria-label="增加">＋</button></div></div>
+  </div>
+  <div class="ded">長照：符合衛福部公告須長期照顧的身心失能者（如聘外籍看護、長照需要等級 2～8 級並使用長照服務、住長照機構）</div>
+  <div class="big"><small>特別扣除額合計</small><strong id="o_spec"></strong></div>
+  <div class="parts" id="p_spec"></div>
+  <div class="note" id="n_rich" style="display:none"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>算稅額</button></div>
+</section>
+
+<!-- 5 稅額 -->
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步</div>
+  <h2>現在要繳多少稅？</h2>
+  <p class="sub" id="o_howNow"></p>
+  <div class="parts" id="p_tax"></div>
+  <div class="big" id="b_tax"><small id="o_taxL">預估應繳稅額</small><strong id="o_tax"></strong><em id="o_taxE"></em></div>
+  <div class="lad" id="lad">
+    <div data-b="0"><b>5%</b><span>61 萬以下</span></div>
+    <div data-b="1"><b>12%</b><span>61 萬～138 萬</span></div>
+    <div data-b="2"><b>20%</b><span>138 萬～277 萬</span></div>
+    <div data-b="3"><b>30%</b><span>277 萬～519 萬</span></div>
+    <div data-b="4"><b>40%</b><span>超過 519 萬</span></div>
+  </div>
+  <div class="ded">所得淨額級距（115 年度）</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看可以怎麼調整</button></div>
+</section>
+
+<!-- 6 方案 -->
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步</div>
+  <h2>哪些做法可以少繳？</h2>
+  <p class="sub">每一項都和「現在」比較</p>
+  <div id="opts"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
+</section>
+
+<!-- 7 總結 -->
+<section class="card step" data-s="6">
+  <div class="kick">第 7 步・總結</div>
+  <h2>做這幾件事，可以少繳多少？</h2>
+  <div class="first"><small>目前要繳</small><strong id="s_now"></strong><span class="arr">↓</span><small id="s_yL">做這幾件事，可以少繳</small><strong class="y" id="s_save"></strong></div>
+  <div class="cmp" role="img" id="s_chart">
+    <div class="r"><div class="t"><span>目前</span><b id="c_a"></b></div><div class="bar"><i id="c_ab"></i></div></div>
+    <div class="r"><div class="t"><span>調整後</span><b id="c_b"></b></div><div class="bar"><i class="after" id="c_bb"></i></div></div>
+    <h4>每一項少繳多少</h4>
+    <div id="c_items"></div>
+  </div>
+  <details>
+    <summary>試算說明與資料出處</summary>
+    <ol>
+      <li>免稅額 10.1 萬、70 歲以上 15.15 萬；標準扣除額 13.6 萬（有配偶 27.2 萬）；薪資所得、身心障礙特別扣除額 22.7 萬；課稅級距 61／138／277／519 萬：財政部 114/11/27 公告「115 年度綜合所得稅免稅額、扣除額及課稅級距」。</li>
+      <li>受扶養未成年子女免稅額增加 50%（15.15 萬）；勞保、農保、國保、軍公教保險費比照健保費不受 2.4 萬上限：所得稅法第 17 條修正（115/9/11 公布，115 年度起適用）。</li>
+      <li>基本生活費每人 22 萬：財政部 115/12/1 公告（115 年度）。全戶基本生活費超過免稅額及扣除額（不含薪資所得特別扣除額）的差額，可再減除。</li>
+      <li>長期照顧特別扣除額每人 18 萬（114 年度起），房屋租金支出特別扣除額每戶 18 萬（113 年度起，申報戶無自有住宅）；兩者都有排富：適用稅率 20% 以上、股利選 28% 分開計稅、或基本所得額超過 750 萬，就不能扣。</li>
+      <li>幼兒學前特別扣除額：6 歲以下子女第 1 名 15 萬、第 2 名起每人 22.5 萬（113 年度起，不排富）。教育學費特別扣除額：大專以上子女每人 2.5 萬。儲蓄投資特別扣除額：每戶 27 萬。</li>
+      <li>列舉扣除：人身保險費每位被保險人 2.4 萬（健保費、社會保險費不限）；醫藥生育費核實；捐贈上限綜合所得總額 20%；自住房貸利息減儲蓄投資扣除額後上限 30 萬（所得稅法第 17 條）。</li>
+      <li>股利：合併計稅可按 8.5% 抵減，每戶上限 8 萬；或按 28% 單一稅率分開計稅（所得稅法第 15 條）。</li>
+      <li>勞退自提：每月工資 6% 範圍內，不計入當年度薪資所得，以月提繳工資 15 萬為上限，每年最多 10.8 萬（勞工退休金條例第 14 條、勞動部說明）。自提的錢存入勞退個人專戶，原則上 60 歲才能請領。</li>
+      <li>夫妻分開計稅：比較「全部合併」「薪資分開」「各類所得分開」，取稅額最低的方式（所得稅法第 15 條）。</li>
+      <li>租金收入以 43% 必要費用率計算。本試算未計入最低稅負制（基本所得額）、財產交易所得、退職所得、海外所得等項目。</li>
+    </ol>
+    <p style="margin:8px 0 0">本試算僅供參考，實際稅額以國稅局核定為準。</p>
+  </details>
+  <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
+</section>
+
+<footer>資料：財政部 115 年度公告（114/11/27、115/12/1）、所得稅法、勞工退休金條例<br>本試算僅供參考，實際稅額以國稅局核定為準<br>Chinski 汝卿團隊</footer>
+</div>
+
+<script>
+(function(){
+var EX=101000,EX_HI=151500,STD=136000,SAL=227000,DIS=227000,SAV=270000,EDU=25000,KID1=150000,KID2=225000,LTC=180000,RENT=180000,BLC=220000,INS_CAP=24000,LOAN_CAP=300000,VOL_M=150000,VOL_Y=108000,DIV_CR=0.085,DIV_CAP=80000,DIV_SEP=0.28;
+var BR=[[610000,.05,0],[1380000,.12,42700],[2770000,.20,153100],[5190000,.30,430100],[1e15,.40,949100]];
+var DEF={step:0,mar:1,sepNow:'join',k0:0,k1:0,k2:0,p0:0,p1:0,
+ sal1:150,sal2:100,m1:10,m2:7,lab1:1,lab2:1,vp1:0,vp2:0,div1:40,div2:0,divNow:0,int1:3,int2:1,rent1:0,rent2:0,oth1:0,oth2:0,
+ ic1:3,ic2:2,icd:0,iso:5,med:1,don:0,house:'loan',loan:8,rentPay:0,ltc:0,dis:0};
+var KEY='incomeTaxV1';
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(DEF);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function num(v){v=+v;return isFinite(v)&&v>0?v:0}
+function W(k){return Math.round(num(S[k])*10000)}
+function fmt(v){var s=Math.round(Math.abs(v)).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',');return (v<0?'－':'')+s}
+function yuan(v){return fmt(v)+' 元'}
+function wan(v){var w=v/10000;if(Math.abs(w)>=100)return fmt(w)+' 萬';return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬'}
+var NAMES=['家庭','所得','扣除額','特別扣除','稅額','方案','總結'];
+var steps=document.querySelectorAll('.step');
+
+function band(net){for(var i=0;i<BR.length;i++){if(net<=BR[i][0])return i}return 4}
+function bt(net){if(net<=0)return 0;var b=BR[band(net)];return Math.round(net*b[1]-b[2])}
+function rateOf(net){return net>0?BR[band(net)][1]:0}
+
+function person(i,vp){
+ if(i===2&&!+S.mar)return {sal:0,vol:0,salInc:0,div:0,int:0,rent:0,oth:0};
+ var sal=W('sal'+i),lab=+S['lab'+i],mon=Math.min(W('m'+i),VOL_M);
+ var r=Math.max(0,Math.min(6,+vp||0));
+ var vol=lab?Math.min(Math.round(mon*r/100)*12,VOL_Y,sal):0;
+ return {sal:sal,vol:vol,salInc:Math.max(0,sal-vol-SAL),div:W('div'+i),int:W('int'+i),rent:Math.round(W('rent'+i)*0.57),oth:W('oth'+i)};
+}
+// o: {vp1,vp2,divSep,method,noIns,noLtc,noKid}
+function T(o){
+ var mar=+S.mar,p=[null,person(1,o.vp1),person(2,o.vp2)],ds=!!o.divSep;
+ var R={p:p,divSep:ds,method:o.method};
+ var divT=p[1].div+p[2].div,intT=p[1].int+p[2].int;
+ function g(x){return x.salInc+x.int+x.rent+x.oth+(ds?0:x.div)}
+ var gr=[0,g(p[1]),g(p[2])],G=gr[1]+gr[2];
+ var minor=num(S.k0)+num(S.k1),k2=num(S.k2),p0=num(S.p0),p1=num(S.p1),nDep=minor+k2+p0+p1;
+ var ex=[0,EX,mar?EX:0],exD=minor*EX_HI+k2*EX+p0*EX+p1*EX_HI,EXT=ex[1]+ex[2]+exD;
+ var insC=Math.min(W('ic1'),INS_CAP)+(mar?Math.min(W('ic2'),INS_CAP):0)+Math.min(W('icd'),INS_CAP*nDep);
+ var ins=o.noIns?0:insC+W('iso');
+ var sav=Math.min(intT,SAV);
+ var loan=S.house==='loan'?Math.min(Math.max(0,W('loan')-sav),LOAN_CAP):0;
+ var don=Math.min(W('don'),Math.round(G*0.2));
+ var item=ins+W('med')+don+loan,std=mar?STD*2:STD,gen=Math.max(std,item);
+ var dis=num(S.dis)*DIS,edu=k2*EDU,k0=num(S.k0),kid=o.noKid||!k0?0:KID1+(k0-1)*KID2;
+ var ltc0=o.noLtc?0:num(S.ltc)*LTC,rent0=S.house==='rent'?Math.min(W('rentPay'),RENT):0;
+ var n=1+mar+nDep,BL=BLC*n;
+ R.G=G;R.EX=EXT;R.exD=exD;R.std=std;R.item=item;R.gen=gen;R.useItem=item>std;R.ins=ins;R.insC=insC;R.loan=loan;R.don=don;R.sav=sav;R.dis=dis;R.edu=edu;R.kid=kid;R.BL=BL;R.divT=divT;
+ function run(ltc,rd){
+  var spec=sav+dis+edu+kid+ltc+rd,diff=Math.max(0,BL-(EXT+gen+spec)),x={spec:spec,diff:diff,ltc:ltc,rent:rd,sepT:0,sepNet:0};
+  var m=o.method,i=m==='sal2'||m==='each2'?2:1;
+  if(m==='join'||!mar){x.net=G-EXT-gen-spec-diff;x.sepNet=0}
+  else if(m==='sal1'||m==='sal2'){x.sepNet=p[i].salInc-ex[i];x.sepT=bt(x.sepNet);x.net=G-p[i].salInc-(EXT-ex[i])-gen-spec-diff}
+  else{var ss=Math.min(p[i].int,SAV),rs=Math.min(intT-p[i].int,SAV-ss);x.sepNet=gr[i]-ex[i]-ss;x.sepT=bt(x.sepNet);x.net=G-gr[i]-(EXT-ex[i])-gen-(spec-sav+rs)-diff}
+  x.joinT=bt(x.net);x.rate=Math.max(rateOf(x.net),rateOf(x.sepNet));
+  x.credit=ds?0:Math.min(Math.round(divT*DIV_CR),DIV_CAP);
+  x.divTax=ds?Math.round(divT*DIV_SEP):0;
+  x.incTax=x.joinT+x.sepT;
+  x.total=x.incTax-x.credit+x.divTax;
+  return x;
+ }
+ var x=run(ltc0,rent0),blocked=false;
+ if(ltc0+rent0>0&&(ds||x.rate>=0.2)){blocked=true;x=run(0,0)}
+ for(var k in x)R[k]=x[k];
+ R.blocked=blocked;R.ltcWant=num(S.ltc)*LTC;R.rentWant=rent0;
+ return R;
+}
+function ext(a,b){var o={};for(var k in a)o[k]=a[k];for(var j in b)o[j]=b[j];return o}
+var MN={join:'全部合併',sal1:'本人薪資分開',sal2:'配偶薪資分開',each1:'本人各類所得分開',each2:'配偶各類所得分開'};
+function methods(){return +S.mar?['join','sal1','sal2','each1','each2']:['join']}
+function bestMethod(base,list){var best=null;for(var i=0;i<list.length;i++){var r=T(ext(base,{method:list[i]}));if(!best||r.total<best.total)best=r}return best}
+function plan(){
+ var mar=+S.mar,P={};
+ var b={vp1:num(S.vp1),vp2:num(S.vp2),divSep:+S.divNow===1,noIns:false};
+ var sepList=['sal1','sal2','each1','each2'];
+ P.A=(mar&&S.sepNow==='sep')?bestMethod(b,sepList):T(ext(b,{method:'join'}));
+ var mA=P.A.method;
+ var b6=ext(b,{vp1:+S.lab1&&W('sal1')?6:b.vp1,vp2:mar&&+S.lab2&&W('sal2')?6:b.vp2});
+ P.B=T(ext(b6,{method:mA}));
+ var divT=W('div1')+(mar?W('div2'):0);
+ var c0=T(ext(b6,{method:mA,divSep:false})),c1=T(ext(b6,{method:mA,divSep:true}));
+ P.dJ=c0;P.dS=c1;
+ P.C=divT?(c1.total<c0.total?c1:c0):P.B;
+ var best=null,dl=divT?[false,true]:[b.divSep],ml=methods();
+ for(var i=0;i<dl.length;i++)for(var j=0;j<ml.length;j++){var r=T(ext(b6,{divSep:dl[i],method:ml[j]}));if(!best||r.total<best.total-0.5)best=r}
+ if(best.total>P.C.total)best=P.C;
+ P.D=best;
+ // 夫妻：在 C 的股利方式下比較
+ P.mJoin=T(ext(b6,{divSep:P.C.divSep,method:'join'}));
+ P.mBest=bestMethod(ext(b6,{divSep:P.C.divSep}),methods());
+ var dopt={vp1:b6.vp1,vp2:b6.vp2,divSep:P.D.divSep,method:P.D.method};
+ P.dopt=dopt;
+ P.noIns=T(ext(dopt,{noIns:true}));
+ P.noLtc=T(ext(dopt,{noLtc:true}));
+ P.noKid=T(ext(dopt,{noKid:true}));
+ P.b6=b6;P.divT=divT;
+ return P;
+}
+function setSeg(id,val){var el=$(id);if(!el)return;var b=el.querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
+function rows(a){var h='';for(var i=0;i<a.length;i++){var r=a[i];if(!r)continue;h+='<div'+(r[2]?' class="tot"':'')+'><span>'+r[0]+'</span><b>'+r[1]+'</b></div>'}return h}
+function cntOut(id,v,u){$(id).innerHTML=v+'<small>'+(u||'位')+'</small>'}
+
+function update(){
+ var mar=+S.mar;
+ document.getElementById('app').className='wrap'+(mar?'':' solo');
+ var ins=document.querySelectorAll('input[data-k]');
+ for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
+ setSeg('marSeg',S.mar);setSeg('sepSeg',S.sepNow);setSeg('divSeg',S.divNow);setSeg('houseSeg',S.house);setSeg('lab1Seg',S.lab1);setSeg('lab2Seg',S.lab2);
+ var cs=['k0','k1','k2','p0','p1','ltc','dis'];
+ for(var c=0;c<cs.length;c++){cntOut(cs[c]+'Out',num(S[cs[c]]));var bb=document.querySelectorAll('[data-c="'+cs[c]+'"]');bb[0].disabled=num(S[cs[c]])<=0;bb[1].disabled=num(S[cs[c]])>=8}
+ $('loanBox').style.display=S.house==='loan'?'':'none';
+ $('rentBox').style.display=S.house==='rent'?'':'none';
+
+ var P=plan(),A=P.A;
+ // step1
+ $('o_ex').textContent=wan(A.EX);
+ var minor=num(S.k0)+num(S.k1);
+ $('p_ex').innerHTML=rows([
+  ['本人',wan(EX)],mar?['配偶',wan(EX)]:null,
+  minor?['未成年子女 '+minor+' 位（每人 15.15 萬）',wan(minor*EX_HI)]:null,
+  num(S.k2)?['成年子女 '+num(S.k2)+' 位（每人 10.1 萬）',wan(num(S.k2)*EX)]:null,
+  num(S.p0)?['父母未滿 70 歲 '+num(S.p0)+' 位',wan(num(S.p0)*EX)]:null,
+  num(S.p1)?['父母 70 歲以上 '+num(S.p1)+' 位（每人 15.15 萬）',wan(num(S.p1)*EX_HI)]:null]);
+ // step2
+ $('o_gross').textContent=wan(A.G+(A.divSep?A.divT:0));
+ // step3
+ $('o_std').textContent=wan(A.std);
+ $('o_item').textContent=wan(A.item);$('o_itemE').textContent=A.useItem?'比較划算 ✓':'';
+ $('o_stdE').textContent=(mar?'有配偶加倍':'單身')+(A.useItem?'':'・比較划算 ✓');
+ $('b_std').className='big'+(A.useItem?' dim':' pick');$('b_item').className='big'+(A.useItem?' pick':' dim');
+ $('p_item').innerHTML=rows([
+  ['人身保險費（每人上限 2.4 萬）',wan(A.insC)],['健保費＋社會保險費（不限）',wan(W('iso'))],
+  ['醫藥、生育費',wan(W('med'))],['捐贈',wan(A.don)],
+  S.house==='loan'?['自住房貸利息',wan(A.loan)]:null,
+  ['列舉合計',wan(A.item),1]]);
+ // step4
+ var salD=Math.min(W('sal1'),SAL)+(mar?Math.min(W('sal2'),SAL):0);
+ $('o_spec').textContent=wan(salD+A.spec);
+ var k0=num(S.k0);
+ $('p_spec').innerHTML=rows([
+  ['薪資所得（每人上限 22.7 萬）',wan(salD)],
+  A.sav?['儲蓄投資（利息，每戶上限 27 萬）',wan(A.sav)]:null,
+  k0?['幼兒學前（6 歲以下 '+k0+' 位）',wan(A.kid)]:null,
+  num(S.k2)?['教育學費（大專以上 '+num(S.k2)+' 位）',wan(A.edu)]:null,
+  num(S.dis)?['身心障礙 '+num(S.dis)+' 位',wan(A.dis)]:null,
+  num(S.ltc)?['長期照顧 '+num(S.ltc)+' 位',A.blocked?'不適用':wan(A.ltc)]:null,
+  S.house==='rent'?['房屋租金（每戶上限 18 萬）',A.blocked&&A.rentWant?'不適用':wan(A.rent)]:null,
+  A.diff?['基本生活費差額',wan(A.diff)]:null]);
+ var nr=$('n_rich');
+ if(A.blocked){nr.style.display='';nr.innerHTML='<b>長照、房租扣除額這次用不到：</b>'+(A.divSep?'股利選了 28% 分開計稅':'扣除後適用稅率仍達 20%')+'，依規定不能扣。'}
+ else nr.style.display='none';
+ // step5
+ $('o_howNow').textContent=(mar?(S.sepNow==='sep'?'夫妻分開計稅（'+MN[A.method]+'）':'夫妻合併計稅'):'單身申報')+'・股利'+(A.divSep?'分開計稅':'合併計稅');
+ $('p_tax').innerHTML=rows([
+  ['綜合所得總額',wan(A.G)],
+  ['減：免稅額','－'+wan(A.EX)],
+  ['減：'+(A.useItem?'列舉':'標準')+'扣除額','－'+wan(A.gen)],
+  ['減：特別扣除額（不含薪資）','－'+wan(A.spec)],
+  A.diff?['減：基本生活費差額','－'+wan(A.diff)]:null,
+  ['所得淨額',wan(Math.max(0,A.net+A.sepNet)),1],
+  A.method!=='join'&&mar?['（其中分開計算部分）',wan(Math.max(0,A.sepNet))]:null,
+  ['稅額（'+(A.rate*100)+'% 級距）',yuan(A.incTax)],
+  A.credit?['減：股利可抵減稅額（8.5%）','－'+yuan(A.credit)]:null,
+  A.divTax?['加：股利分開計稅（28%）',yuan(A.divTax)]:null]);
+ $('o_tax').textContent=yuan(Math.abs(A.total));
+ $('o_taxL').textContent=A.total<0?'預估可退稅':'預估應繳稅額';
+ $('o_taxE').textContent=A.total<=0?(A.total<0?'股利抵減稅額大於應繳稅額':'不用繳稅'):'約佔所得總額 '+(Math.round(A.total/Math.max(1,A.G+(A.divSep?A.divT:0))*1000)/10)+'%';
+ $('b_tax').className='big'+(A.total<=0?' good':'');
+ var ld=$('lad').children,bn=band(Math.max(A.net,A.sepNet));
+ for(var j=0;j<ld.length;j++)ld[j].className=(A.net>0||A.sepNet>0)&&(+ld[j].getAttribute('data-b')===bn)?'on':'';
+ // step6
+ renderOpts(P);
+ renderSum(P);
+ dots();save();
+}
+function tag(v,txt){if(txt)return '<span class="tag '+v+'">'+txt+'</span>';return ''}
+function svTag(d){return d>0?tag('save','少繳 '+yuan(d)):tag('na','沒有差別')}
+function renderOpts(P){
+ var mar=+S.mar,h='',A=P.A,B=P.B,C=P.C,D=P.D;
+ // 1 勞退
+ var any=(+S.lab1&&W('sal1'))||(mar&&+S.lab2&&W('sal2'));
+ var d1=A.total-B.total,vNow=A.p[1].vol+A.p[2].vol,v6=B.p[1].vol+B.p[2].vol;
+ h+='<div class="opt'+(d1>0?' win':'')+'"><h3><i>1</i><span>勞退自提 6%</span>'+(any?(v6>vNow?svTag(d1):tag('used','已用上')):tag('na','不適用'))+'</h3>';
+ if(any){h+='<p>自提的錢<b>不算進當年薪資所得</b>。每年自提 <b>'+wan(vNow)+'</b> → <b>'+wan(v6)+'</b>（上限 10.8 萬／人）。這筆錢存在勞退個人專戶，原則上 60 歲才能領。</p>'}
+ else h+='<p>適用勞工退休金條例的勞工才能自提。</p>';
+ h+='</div>';
+ // 2 保險費
+ var dI=P.noIns.total-D.total;
+ h+='<div class="opt"><h3><i>2</i><span>保險費列舉扣除</span>'+(D.useItem&&D.ins>0&&dI>0?tag('used','已用上，少繳 '+yuan(dI)):tag('na','目前沒影響'))+'</h3>';
+ h+='<p>人身保險費每位被保險人每年可列舉 2.4 萬；<b>健保費（含補充保費）、勞保、國保等社會保險費不受上限</b>。'+(D.useItem?'':'目前<b>標準扣除額較高</b>，列舉加總沒有超過，所以保險費不影響稅額。')+'</p>';
+ h+='<p>小提醒：以眷屬身分加保的父母健保費，不一定要同一申報戶也能列。</p></div>';
+ // 3 股利
+ var d3=B.total-C.total;
+ h+='<div class="opt'+(d3>0?' win':'')+'"><h3><i>3</i><span>股利怎麼報</span>'+(P.divT?(d3>0?svTag(d3):tag('used','已是較省的方式')):tag('na','沒有股利'))+'</h3>';
+ if(P.divT){h+='<div class="mini"><div class="'+(C.divSep?'':'best')+'">合併計稅（8.5% 抵減，上限 8 萬）<b>'+yuan(P.dJ.total)+'</b></div><div class="'+(C.divSep?'best':'')+'">分開計稅（28%）<b>'+yuan(P.dS.total)+'</b></div></div>';
+  h+='<p>稅率 30% 以上、股利較多時，分開計稅通常比較省；但選分開計稅，<b>長照、房租扣除額就不能用</b>。</p>'}
+ h+='</div>';
+ // 4 夫妻分開
+ var d4=C.total-D.total;
+ h+='<div class="opt'+(d4>0?' win':'')+'"><h3><i>4</i><span>夫妻分開計稅</span>'+(mar?(d4>0?svTag(d4):tag('used','已是較省的方式')):tag('na','單身不適用'))+'</h3>';
+ if(mar){h+='<div class="mini"><div class="'+(P.mBest.method==='join'?'best':'')+'">全部合併<b>'+yuan(P.mJoin.total)+'</b></div><div class="'+(P.mBest.method!=='join'?'best':'')+'">'+(P.mBest.method==='join'?'分開計稅':MN[P.mBest.method])+'<b>'+yuan(P.mBest.method==='join'?bestMethod(ext(P.b6,{divSep:C.divSep}),['sal1','sal2','each1','each2']).total:P.mBest.total)+'</b></div></div>';
+  h+='<p>雙薪、兩人所得都不低時，把一方薪資（或各類所得）分開算，常可避開較高級距。報稅系統也會自動選最省的方式。</p>'}
+ h+='</div>';
+ // 5 長照、幼兒
+ var dL=P.noLtc.total-D.total,dK=P.noKid.total-D.total,t5='';
+ var hasL=num(S.ltc)>0,hasK=num(S.k0)>0;
+ if(hasL||hasK){t5=(dL+dK>0)?tag('used','已用上，少繳 '+yuan(dL+dK)):tag('na','用不到')}else t5=tag('na','不適用');
+ h+='<div class="opt"><h3><i>5</i><span>長照、幼兒學前扣除額</span>'+t5+'</h3>';
+ h+='<p><b>長照：</b>'+(hasL?(D.blocked?'因'+(D.divSep?'股利選分開計稅':'適用稅率達 20%')+'，依規定不能扣。若由<b>稅率較低的家人</b>申報扶養，就可能用得上。':'每人 18 萬，已計入，少繳 '+yuan(dL)+'。'):'家中若有經評估需長期照顧的家人，每人可扣 18 萬（有排富規定）。')+'</p>';
+ h+='<p><b>幼兒學前：</b>'+(hasK?'6 歲以下 '+num(S.k0)+' 位，已計入，少繳 '+yuan(dK)+'（不排富）。':'6 歲以下子女第 1 名 15 萬、第 2 名起 22.5 萬，沒有排富。')+'</p></div>';
+ $('opts').innerHTML=h;
+}
+function renderSum(P){
+ var A=P.A,D=P.D,save=Math.max(0,A.total-D.total);
+ $('s_now').textContent=(A.total<0?'退 ':'')+yuan(Math.abs(A.total));
+ $('s_save').textContent=yuan(save);
+ $('s_yL').textContent=save>0?'做這幾件事，可以少繳':'目前已是較省的報法';
+ $('c_a').textContent=yuan(A.total);$('c_b').textContent=yuan(D.total);
+ var mx=Math.max(A.total,D.total,1);
+ $('c_ab').style.width=Math.max(0,Math.round(A.total/mx*100))+'%';
+ $('c_bb').style.width=Math.max(0,Math.round(D.total/mx*100))+'%';
+ var it=[['勞退自提 6%',A.total-P.B.total],['股利選較省的方式',P.B.total-P.C.total],['夫妻'+(D.method==='join'?'合併':'分開')+'計稅',P.C.total-D.total]];
+ var h='',m2=1;for(var i=0;i<it.length;i++)m2=Math.max(m2,it[i][1]);
+ var cnt=0;
+ for(var j=0;j<it.length;j++){if(it[j][1]<=0)continue;cnt++;h+='<div class="r"><div class="t"><span>'+it[j][0]+'</span><b>'+yuan(it[j][1])+'</b></div><div class="bar"><i class="sv" style="width:'+Math.round(it[j][1]/m2*100)+'%"></i></div></div>'}
+ if(!cnt)h='<p class="ded">目前的報法已經是較省的方式</p>';
+ $('c_items').innerHTML=h;
+ $('s_chart').setAttribute('aria-label','目前 '+yuan(A.total)+'，調整後 '+yuan(D.total)+'，少繳 '+yuan(save));
+}
+function dots(){
+ var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
+ $('dots').innerHTML=h;
+}
+function go(n){
+ S.step=Math.max(0,Math.min(steps.length-1,n));
+ for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');
+ update();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+document.addEventListener('input',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ var v=t.value===''?'':+t.value;
+ if((k==='vp1'||k==='vp2')&&v!=='')v=Math.max(0,Math.min(6,v));
+ S[k]=v;update();
+});
+document.addEventListener('click',function(e){
+ var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
+ if(!t||t===document)return;
+ var p=t.parentNode,v=t.getAttribute('data-v');
+ if(t.getAttribute('data-go')!=null){go(+t.getAttribute('data-go'));return}
+ if(t.hasAttribute('data-next')){go(S.step+1);return}
+ if(t.hasAttribute('data-prev')){go(S.step-1);return}
+ if(t.getAttribute('data-c')){var c=t.getAttribute('data-c');S[c]=Math.max(0,Math.min(8,num(S[c])+(+t.getAttribute('data-d'))));update();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(v==null)return;
+ switch(p.id){
+  case 'marSeg':S.mar=+v;break;
+  case 'sepSeg':S.sepNow=v;break;
+  case 'divSeg':S.divNow=+v;break;
+  case 'houseSeg':S.house=v;break;
+  case 'lab1Seg':S.lab1=+v;break;
+  case 'lab2Seg':S.lab2=+v;break;
+  default:return;
+ }
+ update();
+});
+go(S.step||0);
+})();
+</script>
+</body>
+</html>
