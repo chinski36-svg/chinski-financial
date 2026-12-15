@@ -141,6 +141,9 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .lst div b{color:var(--gold)}
 .lst div.ng b{color:var(--red)}
 .lst.sl div{font-size:15px}
+.parts{margin-top:10px;font-size:14px;color:var(--mut)}
+.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 2px}
+.parts div b{color:var(--ink)}
 .fee{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
 
 /* step 4 */
@@ -236,40 +239,36 @@ html.pro .me{display:none!important}
     <li>理賠時自動進專戶<small>銀行照契約開始給付</small></li>
   </ol>
   <div class="probox" data-proonly><b class="t">北富銀做法</b>保單批註名稱：「理賠限定交付信託」。可用北富銀「信託線上簽約平台」先簽約，保險金信託無最低金額門檻；理賠進專戶後，委託人／監察人可用「信託數位管家」查詢、線上申請醫療費等給付。</div>
-  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>自己試試看</button></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>算算看需要多少</button></div>
 </section>
 
 <section class="card step" data-s="2">
   <div class="kick">第 3 步</div>
-  <h2>自己試試看</h2>
-  <p class="sub">一筆保險金，可以怎麼分次給？</p>
-  <label for="amt">保險金</label>
-  <div class="unit"><input type="number" id="amt" inputmode="decimal" data-k="amt"><span>萬</span></div>
-  <label for="first">一開始先給一筆<small>例如學費、生活準備金；沒有就填 0</small></label>
-  <div class="unit"><input type="number" id="first" inputmode="decimal" data-k="first"><span>萬</span></div>
-  <label for="age">要照顧的人現在幾歲<small>填了可以用「幾歲」來設定</small></label>
+  <h2>需要準備多少？</h2>
+  <p class="sub">從想怎麼照顧家人，算出需要的保險金</p>
+  <label for="age">要照顧的人現在幾歲<small>可不填，改用「給幾年」</small></label>
   <div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div>
-  <span class="lb">平常的生活費，多久給一次</span>
-  <div class="seg" id="freqSeg"><button data-v="m">每月</button><button data-v="y">每年</button></div>
-  <span class="lb">我想知道</span>
-  <div class="seg" id="modeSeg"><button data-v="a">可以給幾年<small>先決定每次給多少</small></button><button data-v="b">每次給多少<small>先決定要給幾年</small></button></div>
-  <div id="boxA">
-    <label for="pay"><span id="payL">每月給</span></label>
-    <div class="unit"><input type="number" id="pay" inputmode="decimal" data-k="pay"><span>萬</span></div>
-  </div>
-  <div id="boxB">
-    <label for="yrs">要給幾年</label>
-    <div class="unit"><input type="number" id="yrs" inputmode="numeric" data-k="yrs"><span>年</span></div>
+  <span class="lb">平常的生活費</span>
+  <div class="seg" id="freqSeg"><button data-v="m">每月給</button><button data-v="y">每年給</button></div>
+  <div class="row2">
+    <div><label for="pay"><span id="payL">每月給</span></label><div class="unit"><input type="number" id="pay" inputmode="decimal" data-k="pay"><span>萬</span></div></div>
+    <div><label for="to"><span id="toL">給到幾歲</span></label><div class="unit"><input type="number" id="to" inputmode="numeric" data-k="to"><span id="toU">歲</span></div></div>
   </div>
   <span class="lb">特別的日子，再給一筆<small>點選想給的時候，可以多選</small></span>
   <div class="occ" id="occPick"></div>
   <div id="occBox"></div>
-  <div class="big" id="bRes"><small id="rL"></small><strong id="rV"></strong><em id="rE"></em></div>
+  <label for="first">一開始先給一筆<small>例如緊急預備金；沒有就填 0</small></label>
+  <div class="unit"><input type="number" id="first" inputmode="decimal" data-k="first"><span>萬</span></div>
+  <div class="first" id="bNeed"><small>需要準備的保險金，大約</small><strong id="o_need"></strong><p id="o_needP"></p></div>
+  <div class="parts" id="p_need"></div>
   <div class="tl">
-    <div class="bar"><u id="tlF"></u><i id="tlB"></i></div>
+    <div class="bar"><i id="tlB"></i></div>
     <div class="lab"><span id="tl0"></span><span id="tl1"></span></div>
   </div>
   <div class="lst" id="lumpRes"></div>
+  <label for="have">已經有的身故保險金<small>可不填；看看還差多少</small></label>
+  <div class="unit"><input type="number" id="have" inputmode="decimal" data-k="have"><span>萬</span></div>
+  <div class="big" id="bGap" style="display:none"><small id="gL"></small><strong id="gV"></strong><em id="gE"></em></div>
   <div class="fee" id="feeT"></div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
@@ -345,7 +344,7 @@ html.pro .me{display:none!important}
       <li>信託財產獨立於委託人及受託人自有財產之外（信託法），可降低被挪用的風險，但仍依契約約定執行。</li>
       <li>保險金分期給付：開始分期後給付方式通常無法調整，也無法增設監察人。（Smart 智富，2024）</li>
       <li>金管會 2026/4/28 預告修正金控子公司共同行銷辦法，放寬保險金信託可由金控旗下更多子公司共同行銷；簽約仍由客戶與信託業（銀行）辦理。截至 2025 年底，19 家銀行辦理保險金信託。</li>
-      <li>試算：未計利息；特別日子的給付會先保留，平常的生活費用剩下的錢計算；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
+      <li>試算：依想給的生活費和特別日子加總，從最後一筆往回推算需要的保險金；未計利息；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
     </ol>
     <p style="margin:8px 0 0">本頁僅供說明參考，實際內容以信託契約及保險契約為準。</p>
   </details>
@@ -364,8 +363,8 @@ html.pro .me{display:none!important}
 (function(){
 var PRO=!!window.CHINSKI_PRO;
 var FEE_RATE=PRO?0.0018:0.002,FEE_MIN=PRO?120:0; // 每年費率；每月最低（元）
-var DEF={step:0,needs:{},amt:1000,first:0,freq:'m',mode:'a',pay:3,payY:36,yrs:15,age:'',occ:{}};
-var KEY='trustV1';
+var DEF={step:0,needs:{},age:5,freq:'m',pay:3,payY:36,to:22,first:0,have:'',occ:{}};
+var KEY='trustV2';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
@@ -375,35 +374,17 @@ function num(v){v=+v;return isFinite(v)&&v>0?v:0}
 function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function wan(w){if(w>=100)return fmt(w)+' 萬';if(w>=1)return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬';return fmt(w*10000)+' 元'}
 function ym(m){var y=Math.floor(m/12),r=m%12;return (y?y+' 年':'')+(r?(y?' ':'')+r+' 個月':'')||'不到 1 個月'}
-var NAMES=['情況','運作','試算','注意','總結'];
+var NAMES=['情況','運作','需要','注意','總結'];
 var NEEDS={kid:['孩子還小','每月給生活費，生日、開學、結婚時再給一筆'],lump:['擔心一次拿到太多','分次給，不會一下子花完'],care:['需要長期照顧','照顧費、醫療費可以按月給，或直接付給機構'],guard:['擔心被別人拿走','錢放在信託專戶，專款專用，改約可約定要監察人同意']};
 var steps=document.querySelectorAll('.step');
 
-// 逐月模擬（不計利息、扣管理費）。p：平常每次給（萬）；L：特定時間的給付 [{m:月份,a:金額}]
-// 平常給付會先保留之後特定給付要用的錢；regLimit：平常給付最多幾個月
-// 在第 m 個月平常給付之後，至少要留多少，才付得起之後每一筆（含途中管理費）
-function reserve(L,m,lastL){
- var X=0,rm=FEE_RATE/12,mn=FEE_MIN/10000,k,i;
- for(k=lastL;k>m;k--){for(i=0;i<L.length;i++)if(L[i].m===k)X+=L[i].a;if(X>0)X=Math.max(X/(1-rm),X+mn)}
+// 不計利息；管理費按月以「專戶餘額 × 年費率 ÷ 12」粗估（有每月最低時取較高者）
+// 從最後一筆往回推：每個月給付前，專戶至少要有多少錢
+function needOf(L){
+ var X=0,rm=FEE_RATE/12,mn=FEE_MIN/10000,last=-1,i,k,by={};
+ for(i=0;i<L.length;i++){by[L[i].m]=(by[L[i].m]||0)+L[i].a;if(L[i].m>last)last=L[i].m}
+ for(k=last;k>=0;k--){if(X>0)X=Math.max(X/(1-rm),X+mn);X+=by[k]||0}
  return X;
-}
-function sim(bal,p,freq,L,regLimit){
- var every=freq==='y'?12:1,m=0,cnt=0,reg=p>0,fee=0,feeY1=0,lastL=-1,paid=[],i;
- for(i=0;i<L.length;i++){paid.push(0);if(L[i].m>lastL)lastL=L[i].m}
- while(m<1200){
-  for(i=0;i<L.length;i++){if(L[i].m===m){var g=Math.min(bal,L[i].a);paid[i]=g;bal-=g}}
-  if(reg&&m%every===0){
-   if(regLimit!=null&&m>=regLimit)reg=false;
-   else{var res=reserve(L,m,lastL);
-    if(bal-p-res+1e-9>=0){bal-=p;cnt++}else reg=false}
-  }
-  var f=bal>0?Math.min(bal,Math.max(bal*FEE_RATE/12,FEE_MIN/10000)):0;bal-=f;fee+=f;if(m<12)feeY1+=f;
-  m++;
-  if(!reg&&m>lastL)break;
-  if(bal<=1e-9&&m>lastL)break;
- }
- var ok=true;for(i=0;i<L.length;i++)if(paid[i]+1e-6<L[i].a)ok=false;
- return {months:cnt*every,paid:paid,ok:ok,fee:fee,feeY1:feeY1,left:bal};
 }
 // 特別的日子：r=每年都給（從 f 歲到 t 歲）；不然就是某個年紀給一次（at 歲）
 var OCC=[
@@ -429,18 +410,17 @@ function lumpList(){
  }
  return L;
 }
+function regYears(){var age=num(S.age);return age?Math.max(0,num(S.to)-age):num(S.to)}
 function calc(){
- var R={},bal=Math.max(0,num(S.amt)-num(S.first)),L=lumpList(),r;
- R.bal=bal;R.freq=S.freq;R.L=L;
- if(S.mode==='a'){
-  R.p=S.freq==='y'?num(S.payY):num(S.pay);
-  r=sim(bal,R.p,S.freq,L);R.months=r.months;
- }else{
-  var target=Math.max(1,num(S.yrs))*12,lo=0,hi=bal;
-  for(var i=0;i<60;i++){var mid=(lo+hi)/2,t=sim(bal,mid,S.freq,L,target);if(t.months>=target&&t.ok)lo=mid;else hi=mid}
-  R.p=Math.floor(lo*1000)/1000;r=sim(bal,R.p,S.freq,L,target);R.months=R.p>0?target:0;
- }
- R.paid=r.paid;R.ok=r.ok;R.feeY1=r.feeY1;R.fee=r.fee;R.left=r.left;
+ var R={},L=lumpList(),i,n,yrs=regYears(),every=S.freq==='y'?12:1;
+ R.p=S.freq==='y'?num(S.payY):num(S.pay);R.yrs=yrs;R.occL=L.slice();
+ n=R.p>0?Math.round(yrs*12/every):0;R.regTot=R.p*n;
+ for(i=0;i<n;i++)L.push({m:i*every,a:R.p});
+ if(num(S.first))L.push({m:0,a:num(S.first)});
+ R.occTot=0;for(i=0;i<R.occL.length;i++)R.occTot+=R.occL[i].a;
+ R.sum=R.regTot+R.occTot+num(S.first);
+ R.need=needOf(L);R.fee=Math.max(0,R.need-R.sum);
+ R.span=Math.max(1,Math.ceil(yrs));for(i=0;i<R.occL.length;i++)R.span=Math.max(R.span,Math.floor(R.occL[i].o)+1);
  return R;
 }
 function setSeg(id,val){var b=$(id).querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
@@ -453,44 +433,35 @@ function update(){
  var nb=$('needPick').querySelectorAll('button'),h='',sel=[];
  for(i=0;i<nb.length;i++){var n=nb[i].getAttribute('data-n'),on=!!S.needs[n];nb[i].className=on?'on':'';nb[i].setAttribute('aria-pressed',on?'true':'false');if(on){sel.push(n);h+='<div><b>'+NEEDS[n][0]+'</b><p>'+NEEDS[n][1]+'</p></div>'}}
  $('help').innerHTML=h||'<p class="empty">點選上面的情況，看看信託可以怎麼幫忙</p>';
- // step 3
- setSeg('freqSeg',S.freq);setSeg('modeSeg',S.mode);
- $('boxA').style.display=S.mode==='a'?'':'none';$('boxB').style.display=S.mode==='b'?'':'none';
- $('payL').textContent=S.freq==='y'?'每年給':'每月給';
- var unitT=S.freq==='y'?'每年':'每月',age=num(S.age),endAge=age?Math.floor(age+R.months/12):0;
- $('bRes').className='big';
- if(R.bal<=0){$('rL').textContent='結果';$('rV').textContent='—';$('rE').textContent='先輸入保險金金額';}
- else if(S.mode==='a'){
-  $('rL').textContent=unitT+'給 '+wan(R.p)+'，大約可以給';
-  if(R.p<=0&&R.L.length){$('rL').textContent='只在特別的日子給';$('rV').textContent=R.ok?'夠用':'錢不夠';$('rE').textContent=R.ok?'都給完後，還剩約 '+wan(R.left):'可以調低金額或次數';$('bRes').className='big '+(R.ok?'good':'bad')}
-  else if(R.p<=0){$('rV').textContent='—';$('rE').textContent='輸入'+unitT+'要給多少';}
-  else if(R.months===0){$('rV').textContent='給不出來';$('rE').textContent='錢要先留給特別日子那幾筆，可以調低金額';$('bRes').className='big bad'}
-  else{$('rV').textContent=ym(R.months);$('rE').textContent=age?'大約給到 '+endAge+' 歲':'';if(R.months<12)$('bRes').className='big bad'}
- }else{
-  $('rL').textContent='要給 '+num(S.yrs)+' 年，'+unitT+'大約可以給';
-  $('rV').textContent=wan(R.p);$('rE').textContent=(age?'給到 '+Math.floor(age+num(S.yrs))+' 歲':'')+(S.freq==='m'&&R.p>0?(age?'・':'')+'一年約 '+wan(R.p*12):'');
- }
+// step 3
+ setSeg('freqSeg',S.freq);
+ var age=num(S.age),unitT=S.freq==='y'?'每年':'每月';
+ $('payL').textContent=unitT+'給';$('toL').textContent=age?'給到幾歲':'給幾年';$('toU').textContent=age?'歲':'年';
  buildOcc();
- var ny=R.bal>0?Math.ceil(R.months/12):0,span=ny;for(i=0;i<R.L.length;i++)span=Math.max(span,Math.floor(R.L[i].o)+1);span=Math.max(span,1);
- var sh='';if(ny<=40){for(i=0;i<ny;i++)sh+='<s></s>'}else sh='<s></s>';
- $('tlF').style.width='0';$('tlB').style.width=(ny/span*100)+'%';$('tlB').innerHTML=sh;
- var mk='';for(i=0;i<R.L.length;i++)if(R.L[i].once)mk+='<b class="mk" style="left:'+Math.min(96,Math.max(4,R.L[i].o/span*100))+'%">'+occDef(R.L[i].k).ic+'</b>';
+ $('o_need').textContent=R.need>0?wan(R.need):'—';
+ $('o_needP').textContent=R.need>0?(R.p>0&&R.yrs?unitT+' '+wan(R.p)+(age?'，給到 '+num(S.to)+' 歲':'，給 '+R.yrs+' 年'):'')+(R.occL.length?(R.p>0&&R.yrs?'，加上特別的日子':'在特別的日子給'):''):'輸入生活費，或點選特別的日子';
+ var pr='';if(R.regTot)pr+='<div><span>平常生活費</span><b>'+wan(R.regTot)+'</b></div>';if(R.occTot)pr+='<div><span>特別的日子</span><b>'+wan(R.occTot)+'</b></div>';if(num(S.first))pr+='<div><span>一開始先給</span><b>'+wan(num(S.first))+'</b></div>';if(R.fee>0.005)pr+='<div><span>信託管理費（粗估）</span><b>'+wan(R.fee)+'</b></div>';
+ $('p_need').innerHTML=R.need>0?pr:'';
+ var ny=R.p>0?Math.ceil(R.yrs):0,span=R.span,sh='';if(ny<=40){for(i=0;i<ny;i++)sh+='<s></s>'}else sh='<s></s>';
+ $('tlB').style.width=(ny/span*100)+'%';$('tlB').innerHTML=sh;
+ var mk='';for(i=0;i<R.occL.length;i++)if(R.occL[i].once)mk+='<b class="mk" style="left:'+Math.min(96,Math.max(4,R.occL[i].o/span*100))+'%">'+occDef(R.occL[i].k).ic+'</b>';
  var bar=$('tlB').parentNode,old=bar.querySelectorAll('b.mk');for(i=0;i<old.length;i++)bar.removeChild(old[i]);bar.insertAdjacentHTML('beforeend',mk);
- var lr='',agg={},on=occOn();for(i=0;i<R.L.length;i++){var Li=R.L[i],g=agg[Li.k]||(agg[Li.k]={n:0,tot:0,paid:0});g.n++;g.tot+=Li.a;g.paid+=Math.min(R.paid[i],Li.a)}
- for(i=0;i<on.length;i++){var G=agg[on[i].k];if(!G)continue;var full=G.paid+1e-6>=G.tot;lr+='<div'+(full?'':' class="ng"')+'><span>'+on[i].ic+' '+occSay(on[i])+'</span><b>'+(full?(on[i].r?'共 ':'')+wan(G.tot):'不夠，少 '+wan(G.tot-G.paid))+'</b></div>'}
+ var lr='',agg={},on=occOn();for(i=0;i<R.occL.length;i++){var Li=R.occL[i],g=agg[Li.k]||(agg[Li.k]={tot:0});g.tot+=Li.a}
+ for(i=0;i<on.length;i++){var G=agg[on[i].k];if(!G)continue;lr+='<div><span>'+on[i].ic+' '+occSay(on[i])+'</span><b>'+(on[i].r?'共 ':'')+wan(G.tot)+'</b></div>'}
  $('lumpRes').innerHTML=lr;
- $('tl0').innerHTML=num(S.first)?'先給 <b>'+wan(num(S.first))+'</b>':'<b>現在</b>'+(age?'（'+age+' 歲）':'');
- $('tl1').innerHTML=R.bal>0&&span?'第 <b>'+span+'</b> 年'+(age?'（'+Math.floor(age+span-1)+' 歲）':''):'';
- $('feeT').textContent=R.bal>0?'已粗估扣掉管理費（第一年約 '+fmt(R.feeY1*10000)+' 元），沒算利息':'';
+ $('tl0').innerHTML='<b>現在</b>'+(age?'（'+age+' 歲）':'');
+ $('tl1').innerHTML=R.need>0?'第 <b>'+span+'</b> 年'+(age?'（'+Math.floor(age+span-1)+' 歲）':''):'';
+ var have=num(S.have),gap=R.need-have;
+ if(have&&R.need>0){$('bGap').style.display='';if(gap>0.05){$('gL').textContent='還差';$('gV').textContent=wan(gap);$('gE').textContent='已有 '+wan(have)+'，約夠 '+Math.round(have/R.need*100)+'%';$('bGap').className='big bad'}else{$('gL').textContent='已有的保險金';$('gV').textContent='足夠';$('gE').textContent='比需要的多約 '+wan(-gap);$('bGap').className='big good'}}
+ else $('bGap').style.display='none';
+ $('feeT').textContent=R.need>0?'已粗估加上信託管理費，沒算利息':'';
  $('feeRate').textContent=(FEE_RATE*100).toFixed(2).replace(/0$/,'');
  $('feeMin').textContent=FEE_MIN?'、每月最低 '+FEE_MIN+' 元':'';
  // step 5
- if(R.bal>0&&R.p>0&&R.months>0){
-  $('sL').textContent='保險金 '+wan(num(S.amt))+(num(S.first)?'，先給 '+wan(num(S.first)):'');
-  $('sV').textContent=unitT+' '+wan(R.p)+' × '+ym(R.months);
-  $('sP').textContent=(age?'從 '+age+' 歲照顧到約 '+(S.mode==='a'?endAge:Math.floor(age+num(S.yrs)))+' 歲':(R.L.length?'':'照約定的方式，慢慢給'));
- }else if(R.bal>0&&R.L.length){$('sL').textContent='保險金 '+wan(num(S.amt));$('sV').textContent='在特別的日子給家人';$('sP').textContent=R.ok?'都給完後，還剩約 '+wan(R.left):'目前錢不夠，可以調整金額'}
- else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，可以試算看看'}
+ if(R.need>0){
+  $('sL').textContent='需要準備的保險金，大約';$('sV').textContent=wan(R.need);
+  $('sP').textContent=(R.p>0&&R.yrs?unitT+'生活費 '+wan(R.p)+(age?'，從 '+age+' 歲給到 '+num(S.to)+' 歲':'，給 '+R.yrs+' 年'):'只在特別的日子給')+(have?(gap>0.05?'。已有 '+wan(have)+'，還差 '+wan(gap):'。已有的保險金足夠'):'');
+ }else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，可以算算看需要多少'}
  var so=occOn(),sl='';for(i=0;i<so.length;i++){if(agg[so[i].k])sl+='<div><span>'+so[i].ic+' '+occSay(so[i])+'</span></div>'}
  $('sOcc').innerHTML=sl;$('sOccT').style.display=sl?'':'none';
  var tg='';for(i=0;i<sel.length;i++)tg+='<span>'+NEEDS[sel[i]][0]+'</span>';$('sTags').innerHTML=tg;
@@ -546,7 +517,6 @@ document.addEventListener('click',function(e){
  if(v==null)return;
  switch(p.id){
   case 'freqSeg':S.freq=v;break;
-  case 'modeSeg':S.mode=v;break;
   default:return;
  }
  update();
