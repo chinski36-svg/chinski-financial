@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>保險金信託</title>
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/trust-icon.png?v=wip">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/trust-icon-192.png?v=wip">
+<meta name="apple-mobile-web-app-title" content="保險金信託">
+<meta name="application-name" content="保險金信託">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#e3f3f7">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#f4f9fb;--card:#fff;--soft:#eef6f8;--ink:#132630;--mut:#566b75;--main:#0f6f86;--deep:#0b4d5f;--acc:#138aa3;--sand:#cbe7ee;--line:#dfecf0;--hi:#e3f3f7;--gold:#b07d2c;--goldL:#f7e7c6;--ok:#eef7f1;--warn:#fff8ea;--red:#b5452f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media (min-width:700px){body{font-size:17px}}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hi);color:var(--deep);padding:22px 18px 18px;text-align:center}
+header svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+header h1{font-size:32px;font-weight:900;letter-spacing:.04em}
+@media (min-width:700px){header h1{font-size:40px}header svg{width:76px;height:76px}}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
+@media (min-width:900px){.wrap{max-width:680px}}
+.dots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin:14px -6px 0}
+.dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 0;text-align:center;min-height:52px}
+.dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
+.dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.dots button.on{color:var(--ink);font-weight:700}
+.dots button.on i{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+@media (min-width:700px){.card{padding:28px 28px}}
+.card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+.kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
+label small,.lb small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;min-height:46px;cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);line-height:1.25;padding:4px 2px}
+.seg button small{display:block;font-size:12px;font-weight:500}
+.seg button.on{background:var(--main);color:#fff}
+.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:18px}
+.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.big strong{display:block;font-size:34px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.row2 .big strong{font-size:24px}
+.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.big.bad{background:#fbece8}.big.bad strong{color:var(--red)}
+.big.good{background:var(--ok)}.big.good strong{color:#2f7a4f}
+.src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
+.src b{color:var(--deep)}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.note b{color:#8a5a10}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-gap:10px;margin-top:22px}
+.btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
+.step{display:none}.step.on{display:block}
+.ul{margin:6px 0 0;padding-left:20px;font-size:14px}.ul li{margin-bottom:4px}
+
+/* step 1 */
+.need{display:grid;grid-gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:8px}
+.need button{position:relative;border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:14px 8px 12px;cursor:pointer;text-align:center;line-height:1.35;min-height:108px}
+.need button svg{display:block;width:40px;height:40px;margin:0 auto 6px}
+.need button b{display:block;font-size:16px}
+.need button.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--sand)}
+.need button.on:after{content:"✓";position:absolute;top:6px;right:8px;width:22px;height:22px;line-height:22px;border-radius:50%;background:var(--main);color:#fff;font-size:13px;font-weight:700}
+.help{margin-top:14px}
+.help div{background:var(--hi);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:15px}
+.help div b{display:block;color:var(--deep);font-size:15px}
+.help p{margin:0}
+.empty{text-align:center;color:var(--mut);font-size:14px;margin-top:14px}
+
+/* step 2 flow */
+.flow{margin-top:14px}
+.fbox{border-radius:16px;padding:12px 14px;text-align:center}
+.fbox b{display:block;font-size:18px;font-weight:900}
+.fbox span{display:block;font-size:14px;color:var(--mut)}
+.fbox.ins{background:var(--soft)}
+.fbox.trust{background:var(--main);color:#fff}.fbox.trust span{color:#d6f0f6}
+.fbox.fam{background:var(--ok)}.fbox.fam b{color:#2f7a4f}
+.arrow{text-align:center;color:var(--acc);font-size:14px;font-weight:700;padding:6px 0;line-height:1.3}
+.arrow i{display:block;font-style:normal;font-size:22px;line-height:1}
+.mid{display:grid;grid-template-columns:minmax(0,1fr) 96px;grid-gap:8px;align-items:center}
+.watch{background:var(--goldL);border-radius:14px;padding:8px 6px;text-align:center;font-size:13px;line-height:1.35;color:#7a5010}
+.watch b{display:block;font-size:14px}
+.pays{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:6px;margin-top:8px}
+.pays span{background:#fff;border-radius:10px;padding:6px 2px;font-size:13px;color:var(--ink)!important;font-weight:700}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px;margin-top:16px}
+.vs div{border-radius:14px;padding:12px 10px;text-align:center;font-size:14px;line-height:1.45}
+.vs div b{display:block;font-size:16px;margin-bottom:6px}
+.vs .no{background:#fbece8}.vs .no b{color:var(--red)}
+.vs .yes{background:var(--hi)}.vs .yes b{color:var(--deep)}
+.bars{display:-webkit-box;display:flex;-webkit-box-align:end;align-items:flex-end;-webkit-box-pack:center;justify-content:center;height:52px;margin-bottom:6px}
+.bars i{display:block;width:9px;margin:0 2px;border-radius:3px 3px 0 0;background:var(--main)}
+.vs .no .bars i{background:var(--red);width:34px}
+.how{counter-reset:h;margin:6px 0 0;padding:0;list-style:none}
+.how li{position:relative;padding:10px 10px 10px 46px;margin-top:8px;background:var(--soft);border-radius:12px;font-size:15px}
+.how li:before{counter-increment:h;content:counter(h);position:absolute;left:10px;top:10px;width:26px;height:26px;line-height:26px;border-radius:50%;background:var(--main);color:#fff;text-align:center;font-weight:700;font-size:14px}
+.how li small{display:block;color:var(--mut);font-size:13px}
+
+/* step 3 */
+.tl{margin-top:14px}
+.tl .bar{position:relative;height:26px;border-radius:8px;background:var(--soft);overflow:hidden}
+.tl .bar i{position:absolute;top:0;bottom:0;left:0;display:-webkit-box;display:flex}
+.tl .bar i s{display:block;-webkit-box-flex:1;flex:1;background:var(--main);margin-right:2px}
+.tl .bar i s:last-child{margin-right:0;border-radius:0 8px 8px 0}
+.tl .bar u{position:absolute;top:0;bottom:0;left:0;background:var(--gold);text-decoration:none}
+.tl .lab{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+.tl .lab b{color:var(--ink)}
+.fee{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+
+/* step 4 */
+.pt{border:2px solid var(--line);border-radius:18px;padding:14px 14px;margin-top:14px}
+.pt h3{font-size:18px;font-weight:900;color:var(--deep);display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.pt h3 i{display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:14px;text-align:center;margin-right:8px;-webkit-box-flex:0;flex:none}
+.pt p{margin:8px 0 0;font-size:15px}
+.fit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;margin-top:10px}
+.fit div{border-radius:12px;padding:10px 10px;font-size:14px}
+.fit div b{display:block;font-size:15px;margin-bottom:4px}
+.fit .y{background:var(--ok)}.fit .y b{color:#2f7a4f}
+.fit .n{background:var(--soft)}.fit .n b{color:var(--mut)}
+.fit ul{margin:0;padding-left:18px}.fit li{margin-bottom:3px}
+.probox{background:#eef0fb;border:1px dashed #9aa3d6;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:14px}
+.probox b.t{display:block;color:#3b4796;font-size:13px;margin-bottom:4px}
+.probox table{width:100%;border-collapse:collapse;font-size:14px}
+.probox td{padding:5px 2px;border-bottom:1px dashed #cdd2ee;vertical-align:top}
+.probox td:first-child{color:var(--mut);white-space:nowrap;padding-right:8px}
+
+/* step 5 */
+.first{margin-top:14px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.first small{display:block;color:#cbe7ee;font-size:14px}
+.first strong{display:block;font-size:30px;font-weight:900;margin-top:2px;line-height:1.25;color:#ffe3a3}
+.first p{margin:6px 0 0;font-size:14px;color:#cbe7ee}
+.tags{display:-webkit-box;display:flex;flex-wrap:wrap;-webkit-box-pack:center;justify-content:center;margin:10px -3px 0}
+.tags span{background:#fff;border:1px solid var(--sand);color:var(--deep);border-radius:999px;padding:3px 12px;margin:3px;font-size:14px;font-weight:700}
+.todo{margin:6px 0 0;padding:0;list-style:none}
+.todo li{position:relative;padding:10px 10px 10px 42px;margin-top:8px;border:2px solid var(--line);border-radius:12px;font-size:15px}
+.todo li:before{content:"";position:absolute;left:12px;top:12px;width:18px;height:18px;border:2px solid var(--main);border-radius:5px}
+.todo li small{display:block;color:var(--mut);font-size:13px}
+details{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-height:28px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px;word-break:break-all}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
+<style>
+.cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
+.cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
+.cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
+.cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+html.pro .cta{display:none}
+html:not(.pro) [data-proonly]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8cf6f"/><stop offset="1" stop-color="#de9c34"/></linearGradient></defs><rect x="14" y="26" width="36" height="30" rx="4" fill="url(#hg)"/><rect x="19" y="31" width="26" height="20" rx="2.5" fill="none" stroke="#c9852a" stroke-opacity=".5" stroke-width="1.6"/><circle cx="30" cy="41" r="5.5" fill="#c9852a"/><circle cx="30" cy="41" r="3.6" fill="#fbd37f"/><rect x="39" y="37" width="2.8" height="8" rx="1.4" fill="#c9852a"/><path d="M32 26v-8" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 20c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 19c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>
+  <h1>保險金信託</h1>
+  <p>讓保險金，照你的心意慢慢給家人</p>
+</header>
+<div class="wrap">
+<div class="dots" id="dots"></div>
+
+<section class="card step" data-s="0">
+  <div class="kick">第 1 步</div>
+  <h2>什麼情況需要？</h2>
+  <p class="sub">有想到的都點，可以多選</p>
+  <div class="need" id="needPick">
+    <button data-n="kid"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="13" r="7" fill="#f8cf6f"/><path d="M8 36c0-8 5-13 12-13s12 5 12 13z" fill="#138aa3"/></svg><b>孩子還小</b></button>
+    <button data-n="lump"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="12" width="28" height="18" rx="3" fill="#138aa3"/><circle cx="20" cy="21" r="5" fill="#f8cf6f"/><path d="M10 8h20" stroke="#f8cf6f" stroke-width="3" stroke-linecap="round"/></svg><b>擔心一次<br>拿到太多錢</b></button>
+    <button data-n="care"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 34S6 25 6 15c0-5 4-8 8-8 3 0 5 2 6 4 1-2 3-4 6-4 4 0 8 3 8 8 0 10-14 19-14 19z" fill="#f08a8a"/></svg><b>家裡有需要<br>長期照顧的人</b></button>
+    <button data-n="guard"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4l13 5v10c0 9-6 15-13 17C13 34 7 28 7 19V9z" fill="#138aa3"/><path d="M14 20l4 4 8-9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><b>擔心錢被<br>別人拿走</b></button>
+  </div>
+  <div class="help" id="help"></div>
+  <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="1">
+  <div class="kick">第 2 步</div>
+  <h2>保險金信託怎麼運作？</h2>
+  <p class="sub">保險金不直接給家人，先進「信託專戶」<br>再照事先講好的方式，分次給</p>
+  <div class="flow">
+    <div class="fbox ins"><b>保險公司</b><span>發生理賠時</span></div>
+    <div class="arrow"><i>↓</i>保險金直接匯入</div>
+    <div class="mid">
+      <div class="fbox trust"><b>信託專戶</b><span>銀行照約定管理<br>專款專用</span></div>
+      <div class="watch"><b>信託監察人</b>信任的親友<br>幫忙看著</div>
+    </div>
+    <div class="arrow"><i>↓</i>照約定分次給</div>
+    <div class="fbox fam"><b>家人</b><div class="pays"><span>每月生活費</span><span>每年學費</span><span>醫療・照顧</span></div></div>
+  </div>
+  <div class="vs">
+    <div class="no"><div class="bars"><i style="height:50px"></i></div><b>沒有信託</b>一大筆錢<br>一次到家人手上</div>
+    <div class="yes"><div class="bars"><i style="height:20px"></i><i style="height:20px"></i><i style="height:20px"></i><i style="height:20px"></i><i style="height:34px"></i><i style="height:20px"></i><i style="height:20px"></i></div><b>有信託</b>照約定的時間、金額<br>慢慢給</div>
+  </div>
+  <span class="lb">怎麼辦？三步驟</span>
+  <ol class="how">
+    <li>簽信託契約<small>保單的受益人（孩子未成年由父母代簽）跟銀行簽約，講好怎麼給</small></li>
+    <li>保單做註記<small>要保人向保險公司申請：理賠時，保險金交付到信託專戶</small></li>
+    <li>理賠時自動進專戶<small>銀行照契約開始給付</small></li>
+  </ol>
+  <div class="probox" data-proonly><b class="t">面談版・北富銀做法</b>保單批註名稱：「理賠限定交付信託」。可用北富銀「信託線上簽約平台」先簽約，保險金信託無最低金額門檻；理賠進專戶後，委託人／監察人可用「信託數位管家」查詢、線上申請醫療費等給付。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>自己試試看</button></div>
+</section>
+
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步</div>
+  <h2>自己試試看</h2>
+  <p class="sub">一筆保險金，可以怎麼分次給？</p>
+  <label for="amt">保險金</label>
+  <div class="unit"><input type="number" id="amt" inputmode="decimal" data-k="amt"><span>萬</span></div>
+  <label for="first">一開始先給一筆<small>例如學費、生活準備金；沒有就填 0</small></label>
+  <div class="unit"><input type="number" id="first" inputmode="decimal" data-k="first"><span>萬</span></div>
+  <span class="lb">多久給一次</span>
+  <div class="seg" id="freqSeg"><button data-v="m">每月</button><button data-v="y">每年</button></div>
+  <span class="lb">我想知道</span>
+  <div class="seg" id="modeSeg"><button data-v="a">可以給幾年<small>先決定每次給多少</small></button><button data-v="b">每次給多少<small>先決定要給幾年</small></button></div>
+  <div id="boxA">
+    <label for="pay"><span id="payL">每月給</span></label>
+    <div class="unit"><input type="number" id="pay" inputmode="decimal" data-k="pay"><span>萬</span></div>
+  </div>
+  <div id="boxB">
+    <label for="yrs">要給幾年</label>
+    <div class="unit"><input type="number" id="yrs" inputmode="numeric" data-k="yrs"><span>年</span></div>
+  </div>
+  <label for="age">要照顧的人現在幾歲<small>可不填</small></label>
+  <div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div>
+  <div class="big" id="bRes"><small id="rL"></small><strong id="rV"></strong><em id="rE"></em></div>
+  <div class="tl">
+    <div class="bar"><u id="tlF"></u><i id="tlB"></i></div>
+    <div class="lab"><span id="tl0"></span><span id="tl1"></span></div>
+  </div>
+  <div class="fee" id="feeT"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
+  <h2>要注意的地方</h2>
+  <div class="pt">
+    <h3><i>1</i>要「先」簽約</h3>
+    <p>信託契約和保單註記，要在<b>理賠發生前</b>辦好。事後才想做，保險金會先直接給到受益人手上。</p>
+  </div>
+  <div class="pt">
+    <h3><i>2</i>有管理費用</h3>
+    <ul class="ul">
+      <li><b>簽約費</b>：簽約時付一次，各銀行不同</li>
+      <li><b>管理費</b>：保險金進專戶後才開始收，依專戶金額按年費率計算，常見約 0.15%～0.5%，多數有每月最低收費</li>
+      <li>之後要改約定，可能另收修約費</li>
+    </ul>
+    <p style="font-size:14px;color:var(--mut)">保險金不多時，最低收費佔的比例會比較高，要一起算進去。</p>
+    <div class="probox" data-proonly><b class="t">面談版・北富銀保險金信託（線上簽約版契約，114 年 8 月版）</b>
+      <table>
+        <tr><td>簽約費</td><td>新臺幣 3,000 元（外幣型：美金 100 元）</td></tr>
+        <tr><td>管理費</td><td>資金累積期 年 0.15%；信託給付期 年 0.18%</td></tr>
+        <tr><td>每月最低</td><td>新臺幣 120 元（外幣型：美金 4 元）</td></tr>
+        <tr><td>門檻</td><td>保險金信託無最低金額</td></tr>
+      </table>
+      <div style="margin-top:6px;font-size:13px;color:var(--mut)">臨櫃標準型、專案型費率另議；以簽約當時契約為準。</div>
+    </div>
+  </div>
+  <div class="pt">
+    <h3><i>3</i>找一位信託監察人</h3>
+    <p>孩子成年後，可能自己要求改約或解約。可以約定：改約、解約要<b>信託監察人同意</b>，讓原本的心意比較能延續。</p>
+  </div>
+  <div class="pt">
+    <h3><i>4</i>哪些情況比較適合？</h3>
+    <div class="fit">
+      <div class="y"><b>比較適合</b><ul><li>受益人還未成年</li><li>家人需要長期照顧</li><li>受益人不擅長管錢，或怕被騙</li><li>想照人生階段給（學費、結婚）</li></ul></div>
+      <div class="n"><b>可能不急著做</b><ul><li>保險金不多</li><li>受益人已成年、會管錢</li><li>只想單純按月領，不需要彈性</li></ul></div>
+    </div>
+  </div>
+  <div class="note"><b>也可以比較「保險金分期給付」：</b>部分保單可以約定理賠分期給，不用另付信託費用；但開始分期後通常不能再改，也不能設監察人、依用途給付。信託比較有彈性，但有費用。</div>
+  <div class="note"><b>信託不是節稅工具。</b>做信託不會改變保險金原本的課稅方式。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
+</section>
+
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步・總結</div>
+  <h2>你的保險金信託</h2>
+  <div class="first"><small id="sL"></small><strong id="sV"></strong><p id="sP"></p></div>
+  <div class="tags" id="sTags"></div>
+  <span class="lb">現在可以先想好的事</span>
+  <ul class="todo">
+    <li>想照顧誰？每月大概需要多少？<small>生活費、學費、醫療或照顧費</small></li>
+    <li>確認保單的身故受益人<small>保險金信託要由受益人來簽約</small></li>
+    <li>誰可以當信託監察人？<small>信任、比較年輕、願意幫忙看的親友</small></li>
+  </ul>
+  <div class="probox" data-proonly><b class="t">面談版・下一步</b>
+    <ul class="ul" style="margin:0">
+      <li>確認要保人／被保險人／受益人，受益人未成年需法定代理人</li>
+      <li>決定臺幣或外幣型（依保單幣別）</li>
+      <li>約定給付：定期金額、教育／醫療等專項、是否設監察人同意條款</li>
+      <li>受益人簽信託契約 → 要保人辦「理賠限定交付信託」批註</li>
+    </ul>
+  </div>
+  <details>
+    <summary>說明與資料出處</summary>
+    <ol>
+      <li>保險金信託：理賠金給付到信託專戶，由受託人依信託契約管理，再定期或不定期給付給受益人；屬自益信託，信託受益人須為委託人本人（即保單受益人）。（台北富邦銀行「保險金信託」說明頁）</li>
+      <li>設立步驟：受益人與銀行簽訂信託契約 → 要保人向保險公司辦理批註 → 理賠時保險金匯入信託帳戶；保險金匯入後才開始收管理費。（工商時報 2026/8/5，北富銀信託業務處訪談）</li>
+      <li>費用：多數銀行信託費用包含簽約費、管理費、修約費等，收費標準依各信託業者而不同。常見管理費約年 0.15%～0.5%，並設有每月最低收費。</li>
+      <li>信託財產獨立於委託人及受託人自有財產之外（信託法），可降低被挪用的風險，但仍依契約約定執行。</li>
+      <li>保險金分期給付：開始分期後給付方式通常無法調整，也無法增設監察人。（Smart 智富，2024）</li>
+      <li>金管會 2026/4/28 預告修正金控子公司共同行銷辦法，放寬保險金信託可由金控旗下更多子公司共同行銷；簽約仍由客戶與信託業（銀行）辦理。截至 2025 年底，19 家銀行辦理保險金信託。</li>
+      <li>試算：未計利息；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
+    </ol>
+    <p style="margin:8px 0 0">本頁僅供說明參考，實際內容以信託契約及保險契約為準。</p>
+  </details>
+  <div class="cta">
+    <b>想知道可以怎麼規劃？</b>
+    <p>每個家庭想照顧的方式不一樣，歡迎跟我聊聊，一起看看適合的做法。</p>
+    <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
+  </div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
+</section>
+
+<footer>本頁僅供說明參考，實際內容以信託契約及保險契約為準<br>Chinski 汝卿團隊</footer>
+</div>
+
+<script>
+(function(){
+var PRO=!!window.CHINSKI_PRO;
+var FEE_RATE=PRO?0.0018:0.002,FEE_MIN=PRO?120:0; // 每年費率；每月最低（元）
+var DEF={step:0,needs:{},amt:1000,first:0,freq:'m',mode:'a',pay:3,payY:36,yrs:15,age:''};
+var KEY='trustV1';
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(DEF);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function num(v){v=+v;return isFinite(v)&&v>0?v:0}
+function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function wan(w){if(w>=100)return fmt(w)+' 萬';if(w>=1)return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬';return fmt(w*10000)+' 元'}
+function ym(m){var y=Math.floor(m/12),r=m%12;return (y?y+' 年':'')+(r?(y?' ':'')+r+' 個月':'')||'不到 1 個月'}
+var NAMES=['情況','運作','試算','注意','總結'];
+var NEEDS={kid:['孩子還小','照孩子長大的節奏，每月給生活費、每年給學費'],lump:['擔心一次拿到太多','分次給，不會一下子花完'],care:['需要長期照顧','照顧費、醫療費可以按月給，或直接付給機構'],guard:['擔心被別人拿走','錢放在信託專戶，專款專用，改約可約定要監察人同意']};
+var steps=document.querySelectorAll('.step');
+
+// 逐月模擬：每次給付 p（萬）、頻率、扣管理費、不計利息；回傳可給的月數與累計管理費（萬）
+function sim(bal,p,freq,maxM){
+ var m=0,fee=0,feeY1=0,every=freq==='y'?12:1;
+ if(p<=0)return {months:Infinity,fee:0,feeY1:0};
+ while(m<(maxM||1200)){
+  if(m%every===0){if(bal+1e-9<p)break;bal-=p}
+  var f=Math.max(bal*FEE_RATE/12,bal>0?FEE_MIN/10000:0);f=Math.min(f,bal);bal-=f;fee+=f;if(m<12)feeY1+=f;
+  m++;
+  if(bal<=1e-9)break;
+ }
+ return {months:m,fee:fee,feeY1:feeY1,left:bal};
+}
+function calc(){
+ var R={},bal=Math.max(0,num(S.amt)-num(S.first));
+ R.bal=bal;R.freq=S.freq;
+ if(S.mode==='a'){
+  R.p=S.freq==='y'?num(S.payY):num(S.pay);
+  var r=sim(bal,R.p,S.freq);R.months=r.months;R.feeY1=r.feeY1;R.fee=r.fee;
+  if(S.freq==='y')R.months=Math.ceil(R.months/12)*12; // 以給付次數計
+ }else{
+  var target=Math.max(1,num(S.yrs))*12,lo=0,hi=bal;
+  for(var i=0;i<60;i++){var mid=(lo+hi)/2,t=sim(bal,mid,S.freq,target+12);if(t.months>=target)lo=mid;else hi=mid}
+  R.p=Math.floor(lo*1000)/1000;var r2=sim(bal,R.p,S.freq,target);R.months=target;R.feeY1=r2.feeY1;R.fee=r2.fee;
+ }
+ return R;
+}
+function setSeg(id,val){var b=$(id).querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
+
+function update(){
+ var R=calc(),i;
+ var ins=document.querySelectorAll('input[data-k]');
+ for(i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(k==='pay'&&S.freq==='y')k='payY';if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
+ // step 1
+ var nb=$('needPick').querySelectorAll('button'),h='',sel=[];
+ for(i=0;i<nb.length;i++){var n=nb[i].getAttribute('data-n'),on=!!S.needs[n];nb[i].className=on?'on':'';nb[i].setAttribute('aria-pressed',on?'true':'false');if(on){sel.push(n);h+='<div><b>'+NEEDS[n][0]+'</b><p>'+NEEDS[n][1]+'</p></div>'}}
+ $('help').innerHTML=h||'<p class="empty">點選上面的情況，看看信託可以怎麼幫忙</p>';
+ // step 3
+ setSeg('freqSeg',S.freq);setSeg('modeSeg',S.mode);
+ $('boxA').style.display=S.mode==='a'?'':'none';$('boxB').style.display=S.mode==='b'?'':'none';
+ $('payL').textContent=S.freq==='y'?'每年給':'每月給';
+ var unitT=S.freq==='y'?'每年':'每月',age=num(S.age),endAge=age?Math.floor(age+R.months/12):0;
+ $('bRes').className='big';
+ if(R.bal<=0){$('rL').textContent='結果';$('rV').textContent='—';$('rE').textContent='先輸入保險金金額';}
+ else if(S.mode==='a'){
+  $('rL').textContent=unitT+'給 '+wan(R.p)+'，大約可以給';
+  if(R.p<=0){$('rV').textContent='—';$('rE').textContent='輸入'+unitT+'要給多少';}
+  else{$('rV').textContent=ym(R.months);$('rE').textContent=age?'大約給到 '+endAge+' 歲':'';if(R.months<12)$('bRes').className='big bad'}
+ }else{
+  $('rL').textContent='要給 '+num(S.yrs)+' 年，'+unitT+'大約可以給';
+  $('rV').textContent=wan(R.p);$('rE').textContent=(age?'給到 '+Math.floor(age+num(S.yrs))+' 歲':'')+(S.freq==='m'&&R.p>0?(age?'・':'')+'一年約 '+wan(R.p*12):'');
+ }
+ var tot=Math.max(num(S.amt),0.0001),fp=Math.min(100,num(S.first)/tot*100);
+ $('tlF').style.width=fp+'%';$('tlB').style.left=fp+'%';$('tlB').style.width=(R.bal>0?Math.max(0,100-fp):0)+'%';
+ var ny=R.bal>0&&isFinite(R.months)?Math.ceil(R.months/12):0,sh='';if(ny<=40){for(i=0;i<ny;i++)sh+='<s></s>'}else sh='<s></s>';$('tlB').innerHTML=sh;
+ $('tl0').innerHTML=num(S.first)?'先給 <b>'+wan(num(S.first))+'</b>':'<b>現在</b>'+(age?'（'+age+' 歲）':'');
+ $('tl1').innerHTML=R.bal>0&&isFinite(R.months)?'第 <b>'+Math.ceil(R.months/12)+'</b> 年'+(age?'（'+(S.mode==='a'?endAge:Math.floor(age+num(S.yrs)))+' 歲）':''):'';
+ $('feeT').textContent=R.bal>0&&isFinite(R.months)?'已粗估扣掉管理費（第一年約 '+fmt(R.feeY1*10000)+' 元），沒算利息':'';
+ $('feeRate').textContent=(FEE_RATE*100).toFixed(2).replace(/0$/,'');
+ $('feeMin').textContent=FEE_MIN?'、每月最低 '+FEE_MIN+' 元':'';
+ // step 5
+ if(R.bal>0&&R.p>0&&isFinite(R.months)){
+  $('sL').textContent='保險金 '+wan(num(S.amt))+(num(S.first)?'，先給 '+wan(num(S.first)):'');
+  $('sV').textContent=unitT+' '+wan(R.p)+' × '+ym(R.months);
+  $('sP').textContent=age?'從 '+age+' 歲照顧到約 '+(S.mode==='a'?endAge:Math.floor(age+num(S.yrs)))+' 歲':'照約定的方式，慢慢給';
+ }else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，可以試算看看'}
+ var tg='';for(i=0;i<sel.length;i++)tg+='<span>'+NEEDS[sel[i]][0]+'</span>';$('sTags').innerHTML=tg;
+ dots();save();
+}
+function dots(){
+ var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
+ $('dots').innerHTML=h;
+}
+function go(n){
+ S.step=Math.max(0,Math.min(steps.length-1,n));
+ for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');
+ update();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+document.addEventListener('input',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ if(k==='pay'&&S.freq==='y')k='payY';
+ S[k]=t.value===''?'':+t.value;
+ update();
+});
+document.addEventListener('click',function(e){
+ var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
+ if(!t||t===document)return;
+ var p=t.parentNode,v=t.getAttribute('data-v');
+ if(t.getAttribute('data-go')!=null){go(+t.getAttribute('data-go'));return}
+ if(t.hasAttribute('data-next')){go(S.step+1);return}
+ if(t.hasAttribute('data-prev')){go(S.step-1);return}
+ if(t.getAttribute('data-n')){var n=t.getAttribute('data-n');S.needs[n]=!S.needs[n];update();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(v==null)return;
+ switch(p.id){
+  case 'freqSeg':S.freq=v;break;
+  case 'modeSeg':S.mode=v;break;
+  default:return;
+ }
+ update();
+});
+go(S.step||0);
+})();
+</script>
+</body>
+</html>
