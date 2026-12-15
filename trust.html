@@ -212,14 +212,13 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
 .pdf{display:block;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 .repbox small{display:block;text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
 #report{display:none}
-@media print{
- @page{size:A4;margin:14mm 14mm 16mm}
- html,body{background:#fff!important}
- body>*{display:none!important}
- body>.wrap{display:block!important;padding:0!important;max-width:none!important}
- .wrap>*{display:none!important}
- .wrap>#report{display:block!important}
-}
+.imgbox{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(6,30,38,.82);z-index:50;overflow:auto;-webkit-overflow-scrolling:touch}
+.imgbox .in{max-width:620px;margin:0 auto;padding:12px 12px 30px}
+.imgbox .bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;position:sticky;top:0}
+.imgbox .bar button,.imgbox .bar a{min-height:48px;line-height:48px;border-radius:12px;border:0;background:#fff;color:var(--deep);font-weight:700;text-align:center;text-decoration:none;cursor:pointer;font-size:16px;padding:0}
+.imgbox .bar #imgShare{background:#06c755;color:#fff}
+.imgbox p{color:#cbe7ee;text-align:center;font-size:13px;margin:8px 0}
+.imgbox img{display:block;width:100%;border-radius:12px;-webkit-touch-callout:default}
 #report{font-family:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif;color:#132630;font-size:11pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 #report .cover{position:relative;background:linear-gradient(135deg,#167a94 0%,#0b4d5f 60%,#062a35 100%);color:#fff;border-radius:16px;padding:18px 22px;overflow:hidden;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
 #report .cover .stars{position:absolute;left:6px;top:4px;width:120px;height:60px;opacity:.85}
@@ -440,18 +439,19 @@ html.pro .me{display:none!important}
     <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
   </div>
   <div class="repbox">
-    <div class="lb2">產出 PDF 報告給客戶</div>
+    <div class="lb2">產出報告圖片給客戶</div>
     <label for="cName">客戶稱呼（可不填）</label>
     <input type="text" id="cName" data-k="cName" placeholder="例如：王小姐">
     <label for="adv">顧問姓名（可不填）</label>
     <input type="text" id="adv" data-k="adv" placeholder="例如：林顧問">
-    <button class="pdf" id="pdfBtn">產出 PDF 報告</button>
-    <small>按下後選「列印」，再選「儲存為 PDF」或直接分享</small>
+    <button class="pdf" id="imgBtn">產出報告圖片</button>
+    <small>產出後可以直接分享到 LINE，或長按圖片儲存</small>
   </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
 
 <div id="report"></div>
+<div class="imgbox" id="imgBox"><div class="in"><div class="bar"><button id="imgShare">分享</button><a id="imgDl" download="保險金信託規劃.png">下載</a><button id="imgClose">關閉</button></div><p>也可以長按圖片儲存</p><img id="imgOut" alt="保險金信託規劃報告"></div></div>
 <footer>本頁僅供說明參考，實際內容以信託契約及保險契約為準<span class="me"><br>Chinski 汝卿團隊</span></footer>
 </div>
 
@@ -638,7 +638,7 @@ function personInfo(w){return withProf(w,function(){
   for(q=0;q<ev.length;q++){var pp=Math.min(94,Math.max(6,ev[q].o/span*100)),showL=pp-lastP>=14;if(showL)lastP=pp;if(showL&&pp>80)hideEnd=true;
    tl+='<div class="ev" style="left:'+pp+'%">'+ev[q].ic+(showL?'<small>'+ev[q].lab+'</small>':'')+'</div>'}
   tl+='<span class="a0">'+(a?a+' 歲':'現在')+'</span>'+(hideEnd?'':'<span class="a1">'+(a?Math.floor(a+span-1)+' 歲':span+' 年')+'</span>')+'</div>'}
- return {w:w,R:r,age:a,u:u,lines:lines,tl:tl,nOcc:r.occL.length,yrsMax:span,first:num(S.first)};
+ return {w:w,R:r,age:a,u:u,lines:lines,tl:tl,nOcc:r.occL.length,yrsMax:span,first:num(S.first),ev:ev,span:span,to:num(S.to)};
 })}
 function summaryHTML(AN,have,gap){
  var o={L:'保險金信託',V:'照你的心意慢慢給',P:'回到第 3 步，算算看需要多少',bar:'',stats:'',cmp:'',people:''},i;
@@ -655,6 +655,129 @@ function summaryHTML(AN,have,gap){
   '<div class="yes"><b>有了信託</b>'+(m.R.p>0&&m.R.yrs?m.u+' '+wan(m.R.p)+(m.age?'陪到 '+num(withProf(m.w,function(){return S.to}))+' 歲':'陪 '+m.R.yrs+' 年'):'照約定的時間給')+(m.nOcc?'，還有 '+m.nOcc+' 次特別的日子':'')+'，照你的心意慢慢給</div>';
  for(i=0;i<P.length;i++){var x=P[i];o.people+='<div class="pc"><div class="hd"><span>'+WHO_N[x.w]+(x.age?'（'+x.age+' 歲）':'')+'</span><b>'+wan(x.R.need)+'</b></div>'+x.tl;for(var q=0;q<x.lines.length;q++)o.people+='<div class="ln2">'+x.lines[q]+'</div>';o.people+='</div>'}
  o.P2=P;return o;
+}
+// ===== 報告圖片（用 canvas 畫，任何裝置都不會跑版） =====
+var IMG_BLOB=null;
+function drawReport(){
+ var AN=allNeeds(),have=num(S.have),gap=AN.tot-have,i,q,W=1080,PAD=56,CW=W-PAD*2;
+ var P=[];for(i=0;i<AN.list.length;i++)P.push(personInfo(AN.list[i].w));
+ var nm=String(S.cName||'').replace(/^\s+|\s+$/g,''),adv=String(S.adv||'').replace(/^\s+|\s+$/g,''),d=new Date(),ds=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
+ var FF='"PingFang TC","Noto Sans TC","Heiti TC","Microsoft JhengHei",sans-serif';
+ var cv=document.createElement('canvas');cv.width=W;cv.height=7000;var c=cv.getContext('2d');
+ function F(sz,wt){c.font=(wt||400)+' '+sz+'px '+FF}
+ function rr(x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ function T(t,x,y,col,al){c.fillStyle=col;c.textAlign=al||'left';c.fillText(t,x,y)}
+ function wrap(t,maxW){var out=[],line='',ch;for(var k=0;k<t.length;k++){ch=t.charAt(k);var code=t.charCodeAt(k);if(code>=0xD800&&code<=0xDBFF){ch=t.substr(k,2);k++}if(c.measureText(line+ch).width>maxW&&line){out.push(line);line=ch}else line+=ch}if(line)out.push(line);return out}
+ function star(x,y,r,a){c.save();c.globalAlpha=a||1;c.fillStyle='#fff';c.beginPath();c.moveTo(x,y-r);c.quadraticCurveTo(x,y,x+r,y);c.quadraticCurveTo(x,y,x,y+r);c.quadraticCurveTo(x,y,x-r,y);c.quadraticCurveTo(x,y,x,y-r);c.fill();c.restore()}
+ c.fillStyle='#f4f9fb';c.fillRect(0,0,W,7000);
+ // ---- 封面
+ var y=0,H0=420,g=c.createLinearGradient(0,0,W,H0);g.addColorStop(0,'#1a86a0');g.addColorStop(.6,'#0b4d5f');g.addColorStop(1,'#062a35');
+ c.fillStyle=g;c.fillRect(0,0,W,H0);
+ var rg=c.createRadialGradient(860,120,0,860,120,360);rg.addColorStop(0,'rgba(120,210,235,.35)');rg.addColorStop(1,'rgba(120,210,235,0)');c.fillStyle=rg;c.fillRect(0,0,W,H0);
+ star(90,70,16,.95);star(980,60,11,.9);star(1010,170,15,.9);star(560,50,7,.7);star(70,300,9,.6);star(420,30,8,.6);
+ // 保險箱圖示
+ c.save();c.translate(PAD,96);var gg=c.createLinearGradient(0,40,0,130);gg.addColorStop(0,'#f8cf6f');gg.addColorStop(1,'#de9c34');
+ rr(0,40,100,84,12);c.fillStyle=gg;c.fill();rr(10,50,80,64,8);c.strokeStyle='rgba(180,110,30,.55)';c.lineWidth=3;c.stroke();
+ c.beginPath();c.arc(44,82,16,0,7);c.fillStyle='#c9852a';c.fill();c.beginPath();c.arc(44,82,10,0,7);c.fillStyle='#fbd37f';c.fill();rr(72,70,8,24,4);c.fillStyle='#c9852a';c.fill();
+ c.strokeStyle='#3f9a5a';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(50,40);c.lineTo(50,16);c.stroke();
+ c.fillStyle='#5fbf73';c.beginPath();c.moveTo(50,22);c.bezierCurveTo(46,6,30,2,20,6);c.bezierCurveTo(22,18,36,26,50,22);c.fill();
+ c.fillStyle='#4aa862';c.beginPath();c.moveTo(50,20);c.bezierCurveTo(54,4,70,0,80,4);c.bezierCurveTo(78,16,64,24,50,20);c.fill();c.restore();
+ F(24,500);c.save();c.fillStyle='#cbe7ee';c.textAlign='left';c.fillText('INSURANCE TRUST PLAN',PAD+130,128);c.restore();
+ F(nm?54:58,900);var title=(nm?nm+' 的':'')+'保險金信託規劃';var tl=wrap(title,CW-130);for(q=0;q<tl.length;q++)T(tl[q],PAD+130,196+q*64,'#fff');
+ F(26,400);T('製作日期 '+ds+(adv?'　｜　顧問 '+adv:''),PAD+130,196+tl.length*64-8,'#cbe7ee');
+ // 總金額
+ F(28,500);T((AN.list.length>1?'全部':'')+'需要準備的保險金'+(num(S.inf)?'（含物價上漲 '+num(S.inf)+'%）':''),PAD,350,'#cbe7ee');
+ F(76,900);T(wan(AN.tot),W-PAD,372,'#ffe3a3','right');
+ y=H0+36;
+ // ---- 準備度
+ if(have){
+  var pc=Math.min(1,have/AN.tot);rr(PAD,y,CW,190,28);c.fillStyle='#fff';c.fill();
+  var cx=PAD+110,cy=y+95,R0=66;c.lineWidth=22;c.lineCap='round';c.strokeStyle='#e3f3f7';c.beginPath();c.arc(cx,cy,R0,0,7);c.stroke();
+  c.strokeStyle=pc>=1?'#2f9a5f':'#0f6f86';c.beginPath();c.arc(cx,cy,R0,-Math.PI/2,-Math.PI/2+Math.PI*2*pc);c.stroke();
+  F(40,900);T(Math.round(pc*100)+'%',cx,cy+14,'#0b4d5f','center');
+  F(30,700);T('已經準備',PAD+220,y+62,'#566b75');F(44,900);T(wan(have),PAD+220,y+112,'#132630');
+  F(30,700);T(gap>0.05?'還差':'已足夠',W-PAD-40,y+62,gap>0.05?'#b5452f':'#2f7a4f','right');F(44,900);T(gap>0.05?wan(gap):'✓',W-PAD-40,y+112,gap>0.05?'#b5452f':'#2f7a4f','right');
+  F(22,400);T('和需要準備的 '+wan(AN.tot)+' 比較',PAD+220,y+156,'#566b75');
+  y+=190+28;
+ }
+ // ---- 三個數字
+ var yrs=0,pays=0,occ=0;for(i=0;i<P.length;i++){yrs=Math.max(yrs,P[i].R.p>0?Math.ceil(P[i].R.yrs):0,P[i].yrsMax);pays+=P[i].R.n;occ+=P[i].nOcc}
+ var ST=[['⏳',yrs+' 年','最長陪伴'],['💌',(pays+occ)+' 次','照約定給家人'],['🎉',occ+' 次','特別的日子']],tw=(CW-40)/3;
+ for(i=0;i<3;i++){var tx=PAD+i*(tw+20);rr(tx,y,tw,170,24);c.fillStyle='#e3f3f7';c.fill();F(44,400);T(ST[i][0],tx+tw/2,y+58,'#000','center');F(44,900);T(ST[i][1],tx+tw/2,y+116,'#0b4d5f','center');F(24,500);T(ST[i][2],tx+tw/2,y+150,'#566b75','center')}
+ y+=170+46;
+ function H(t){y+=30;c.fillStyle='#d9a43a';rr(PAD,y-16,32,8,4);c.fill();F(36,900);T(t,PAD+46,y-2,'#0b4d5f');y+=40}
+ // ---- 有沒有信託
+ var m=P[0];for(i=1;i<P.length;i++)if(P[i].R.need>m.R.need)m=P[i];
+ var who=WHO_N[m.w]+(m.age?'（'+m.age+' 歲）':'');
+ H('有信託，差在哪裡');
+ var cw2=(CW-24)/2;F(28,400);
+ var tN=wrap('理賠的 '+wan(m.R.need)+'，一次到'+who+'手上，怎麼用、會不會被拿走，很難掌握',cw2-56);
+ var tY=wrap((m.R.p>0&&m.R.yrs?m.u+' '+wan(m.R.p)+(m.age?'陪到 '+m.to+' 歲':'陪 '+m.R.yrs+' 年'):'照約定的時間給')+(m.nOcc?'，還有 '+m.nOcc+' 次特別的日子':'')+'，照你的心意慢慢給',cw2-56);
+ var hh=Math.max(tN.length,tY.length)*42+120;
+ rr(PAD,y,cw2,hh,24);c.fillStyle='#fbece8';c.fill();rr(PAD+cw2+24,y,cw2,hh,24);c.fillStyle='#eef7f1';c.fill();
+ F(34,900);T('😟 沒有信託',PAD+28,y+56,'#b5452f');T('😊 有了信託',PAD+cw2+52,y+56,'#2f7a4f');
+ F(28,400);for(q=0;q<tN.length;q++)T(tN[q],PAD+28,y+106+q*42,'#3a2a26');for(q=0;q<tY.length;q++)T(tY[q],PAD+cw2+52,y+106+q*42,'#22402e');
+ y+=hh+50;
+ // ---- 每個人
+ H('每個人的安排');
+ var AV={kid:'🧒',elder:'👵',care:'🤝'};
+ for(i=0;i<P.length;i++){var x=P[i],R=x.R,top=y;
+  var lines=[];F(30,400);for(q=0;q<x.lines.length;q++){var sp=x.lines[q].indexOf(' ');lines.push({ic:x.lines[q].slice(0,sp),t:wrap(x.lines[q].slice(sp+1),CW-130)})}
+  var lh=0;for(q=0;q<lines.length;q++)lh+=lines[q].t.length*42+18;
+  var ch=150+130+90+lh+20;
+  rr(PAD,y,CW,ch,30);c.fillStyle='#fff';c.fill();c.lineWidth=3;c.strokeStyle='#dfecf0';c.stroke();
+  // 頭
+  c.beginPath();c.arc(PAD+70,y+76,44,0,7);c.fillStyle='#e3f3f7';c.fill();F(50,400);T(AV[x.w],PAD+70,y+94,'#000','center');
+  F(40,900);T(WHO_N[x.w],PAD+134,y+70,'#132630');F(26,400);T(x.age?'現在 '+x.age+' 歲':'',PAD+134,y+110,'#566b75');
+  F(24,500);T('需要準備',W-PAD-32,y+58,'#566b75','right');F(52,900);T(wan(R.need),W-PAD-32,y+116,'#0b4d5f','right');
+  y+=150;
+  // 金額組成條
+  var parts=[[R.regTot,'#0f6f86','生活費'],[R.occTot,'#e8a93b','特別的日子'],[x.first,'#8fc6d3','先給'],[R.fee,'#c4d3d8','管理費']],tot=0;for(q=0;q<parts.length;q++)tot+=parts[q][0];
+  var bx=PAD+32,bw=CW-64,cx2=bx;c.save();rr(bx,y,bw,26,13);c.clip();for(q=0;q<parts.length;q++){if(!(parts[q][0]>0))continue;var pw=bw*parts[q][0]/tot;c.fillStyle=parts[q][1];c.fillRect(cx2,y,pw+1,26);cx2+=pw}c.restore();
+  var lx=bx;F(22,500);for(q=0;q<parts.length;q++){if(!(parts[q][0]>0.05))continue;var lab=parts[q][2]+' '+wan(parts[q][0]);c.fillStyle=parts[q][1];rr(lx,y+46,18,18,5);c.fill();T(lab,lx+26,y+63,'#3a4a52');lx+=c.measureText(lab).width+56}
+  y+=130;
+  // 時間軸
+  var span=x.span,tx0=PAD+60,tx1=W-PAD-60,tw2=tx1-tx0;
+  c.lineCap='round';c.lineWidth=14;c.strokeStyle='#eef6f8';c.beginPath();c.moveTo(tx0,y);c.lineTo(tx1,y);c.stroke();
+  if(R.p>0&&R.yrs){c.strokeStyle='#0f6f86';c.beginPath();c.moveTo(tx0,y);c.lineTo(tx0+tw2*Math.min(1,R.yrs/span),y);c.stroke()}
+  F(22,500);T(x.age?x.age+' 歲':'現在',tx0,y+44,'#566b75','center');
+  var endHidden=false,lastX=-999;
+  for(q=0;q<x.ev.length;q++){var ex=tx0+tw2*Math.min(1,Math.max(0,x.ev[q].o/span));c.beginPath();c.arc(ex,y,24,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=4;c.strokeStyle='#f2bf5a';c.stroke();F(28,400);T(x.ev[q].ic,ex,y+10,'#000','center');
+   if(ex-lastX>90){F(22,500);T(x.ev[q].lab,ex,y+58,'#7a5010','center');lastX=ex;if(ex>tx1-90)endHidden=true}}
+  if(!endHidden){F(22,500);T(x.age?Math.floor(x.age+span-1)+' 歲':span+' 年',tx1,y+44,'#566b75','center')}
+  y+=90;
+  // 明細
+  for(q=0;q<lines.length;q++){F(30,400);T(lines[q].ic,PAD+52,y+30,'#000');for(var k=0;k<lines[q].t.length;k++)T(lines[q].t[k],PAD+104,y+30+k*42,'#132630');y+=lines[q].t.length*42+18}
+  y=top+ch+28;
+ }
+ y+=20;
+ // ---- 先想好的事
+ H('現在可以先想好的事');
+ var TD=[['想照顧誰？每月大概需要多少？','生活費、學費、醫療或照顧費'],['確認保單的身故受益人','保險金信託要由受益人來簽約'],['誰可以當信託監察人？','信任、比較年輕、願意幫忙看的親友']];
+ for(i=0;i<TD.length;i++){rr(PAD,y,CW,110,22);c.fillStyle='#fff';c.fill();c.lineWidth=3;c.strokeStyle='#dfecf0';c.stroke();
+  rr(PAD+30,y+36,36,36,9);c.lineWidth=4;c.strokeStyle='#0f6f86';c.stroke();F(30,700);T(TD[i][0],PAD+90,y+52,'#132630');F(24,400);T(TD[i][1],PAD+90,y+88,'#566b75');y+=126}
+ y+=20;
+ // ---- 頁尾
+ F(22,400);var fl=wrap('本報告僅供說明參考，實際內容以信託契約及保險契約為準。試算未計利息，管理費為粗估'+(num(S.inf)?'，未來金額依每年 '+num(S.inf)+'% 物價上漲調高':'')+'。',CW);
+ for(q=0;q<fl.length;q++){T(fl[q],W/2,y+q*34,'#566b75','center')}y+=fl.length*34+10;
+ if(!PRO){F(26,700);T('Chinski 汝卿團隊',W/2,y+20,'#0b4d5f','center');y+=50}
+ y+=40;
+ var out=document.createElement('canvas');out.width=W;out.height=Math.ceil(y);out.getContext('2d').drawImage(cv,0,0);
+ return out;
+}
+function showImg(){
+ var cv=drawReport(),url=cv.toDataURL('image/png'),nm=String(S.cName||'').replace(/^\s+|\s+$/g,'');
+ var fn='保險金信託規劃'+(nm?'-'+nm:'')+'.png';
+ $('imgOut').src=url;$('imgDl').href=url;$('imgDl').setAttribute('download',fn);$('imgBox').style.display='block';$('imgBox').scrollTop=0;
+ IMG_BLOB=null;try{if(cv.toBlob)cv.toBlob(function(b){IMG_BLOB=b?{b:b,n:fn}:null})}catch(e){}
+ $('imgShare').style.display=(navigator.canShare?'':'none');document.querySelector('#imgBox p').textContent='也可以長按圖片儲存';
+ var bar=document.querySelector('#imgBox .bar');bar.style.gridTemplateColumns=navigator.canShare?'':'repeat(2,minmax(0,1fr))';
+}
+function shareImg(){
+ try{
+  if(IMG_BLOB&&window.File&&navigator.canShare){var f=new File([IMG_BLOB.b],IMG_BLOB.n,{type:'image/png'});if(navigator.canShare({files:[f]})){navigator.share({files:[f],title:'保險金信託規劃'}).catch(function(){});return}}
+ }catch(e){}
+ var pp=document.querySelector('#imgBox p');if(pp)pp.textContent='這台裝置不支援直接分享，請長按圖片儲存後再傳送';
 }
 function buildReport(){
  var AN=allNeeds(),have=num(S.have),gap=AN.tot-have,SM=summaryHTML(AN,have,gap),d=new Date(),ds=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate();
@@ -709,7 +832,9 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-prev')){go(S.step-1);return}
  if(t.getAttribute('data-n')){var n=t.getAttribute('data-n');S.needs[n]=!S.needs[n];update();return}
  if(t.getAttribute('data-occ')){var ok=t.getAttribute('data-occ'),cur=S.occ[ok];if(cur&&cur.on)cur.on=0;else if(cur){cur.on=1}else S.occ[ok]=occNew(occDef(ok));update();return}
- if(t.id==='pdfBtn'){var ot=document.title;document.title=buildReport();setTimeout(function(){window.print();setTimeout(function(){document.title=ot},1500)},50);return}
+ if(t.id==='imgBtn'){showImg();return}
+ if(t.id==='imgClose'){$('imgBox').style.display='none';return}
+ if(t.id==='imgShare'){shareImg();return}
  if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);OCC=OCCS.kid;occKey=null;try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
  switch(p.id){
