@@ -144,6 +144,13 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .parts{margin-top:10px;font-size:14px;color:var(--mut)}
 .parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 2px}
 .parts div b{color:var(--ink)}
+.allsum{margin-top:10px;background:var(--goldL);border-radius:12px;padding:10px 12px;font-size:14px;text-align:center;color:#6b4a10}
+.allsum:empty{display:none}
+.allsum b{font-size:18px;color:#7a5010}
+.ph{margin-top:14px!important;border-bottom:2px solid var(--line)!important;font-size:16px!important}
+.ph b{color:var(--deep)!important}
+.pd{color:var(--mut);font-size:13px!important;border-bottom:0!important;padding-top:2px!important}
+#whoSeg button small{font-weight:700}
 .fee{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
 
 /* step 4 */
@@ -265,12 +272,13 @@ html.pro .me{display:none!important}
   <div class="unit"><input type="number" id="first" inputmode="decimal" data-k="first"><span>萬</span></div>
   <div class="first" id="bNeed"><small>需要準備的保險金，大約</small><strong id="o_need"></strong><p id="o_needP"></p></div>
   <div class="parts" id="p_need"></div>
+  <div class="allsum" id="o_all"></div>
   <div class="tl">
     <div class="bar"><i id="tlB"></i></div>
     <div class="lab"><span id="tl0"></span><span id="tl1"></span></div>
   </div>
   <div class="lst" id="lumpRes"></div>
-  <label for="have">已經有的身故保險金<small>可不填；看看還差多少</small></label>
+  <label for="have">已經有的身故保險金<small>可不填；和全部合計比較，看看還差多少</small></label>
   <div class="unit"><input type="number" id="have" inputmode="decimal" data-k="have"><span>萬</span></div>
   <div class="big" id="bGap" style="display:none"><small id="gL"></small><strong id="gV"></strong><em id="gE"></em></div>
   <div class="fee" id="feeT"></div>
@@ -322,7 +330,7 @@ html.pro .me{display:none!important}
   <div class="kick">第 5 步・總結</div>
   <h2>你的保險金信託</h2>
   <div class="first"><small id="sL"></small><strong id="sV"></strong><p id="sP"></p></div>
-  <span class="lb" id="sOccT">特別的日子</span>
+  <span class="lb" id="sOccT">每個人的安排</span>
   <div class="lst sl" id="sOcc"></div>
   <div class="tags" id="sTags"></div>
   <span class="lb">現在可以先想好的事</span>
@@ -368,10 +376,13 @@ html.pro .me{display:none!important}
 (function(){
 var PRO=!!window.CHINSKI_PRO;
 var FEE_RATE=PRO?0.0018:0.002,FEE_MIN=PRO?120:0; // 每年費率；每月最低（元）
-var PROF={kid:{age:5,to:22,freq:'m',pay:3,payY:36,first:0},elder:{age:65,to:90,freq:'m',pay:3,payY:36,first:0},care:{age:30,to:75,freq:'m',pay:2,payY:24,first:0}};
+// PROF：預設的年紀（只當提示與換算用）；每個對象一開始都是空的
+var PROF={kid:{age:5,to:22,pay:3},elder:{age:65,to:90,pay:3},care:{age:30,to:75,pay:2}};
+var BLANK={age:'',to:'',freq:'m',pay:'',payY:'',first:''};
+var WHO=['kid','elder','care'],WHO_N={kid:'孩子',elder:'長輩',care:'需要照顧的家人'};
 var PF=['age','to','freq','pay','payY','first','occ'];
-var DEF={step:0,needs:{},who:'kid',age:5,freq:'m',pay:3,payY:36,to:22,first:0,have:'',occ:{},inf:2,prof:{},pre:0,ageC:5};
-var KEY='trustV3';
+var DEF={step:0,needs:{},who:'kid',age:'',freq:'m',pay:'',payY:'',to:'',first:'',have:'',occ:{},inf:2,prof:{},pre:0,ageC:''};
+var KEY='trustV4';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
@@ -419,7 +430,6 @@ var OCCS={
  {k:'bday',ic:'🎂',n:'生日',r:1,a:1,f:'n',t:'to',say:'每年生日'},
  {k:'cny',ic:'🧧',n:'過年紅包',r:1,a:1,f:'n',t:'to',say:'每年過年紅包'}]
 };
-var PRESET={kid:['bday','school'],elder:['cny','med'],care:['med','bday']};
 var OCC=OCCS.kid;
 function occDef(k){for(var i=0;i<OCC.length;i++)if(OCC[i].k===k)return OCC[i]}
 function occOn(){var a=[];for(var i=0;i<OCC.length;i++){var o=S.occ[OCC[i].k];if(o&&o.on)a.push(OCC[i])}return a}
@@ -435,7 +445,7 @@ function setWho(w){
  if(S.who&&S.who!==w){var cur={};for(var i=0;i<PF.length;i++)cur[PF[i]]=S[PF[i]];S.prof[S.who]=clone(cur)}
  var src=S.prof[w];
  if(src){for(var j=0;j<PF.length;j++)S[PF[j]]=clone(src[PF[j]])}
- else if(S.who!==w){var d=PROF[w];for(var k in d)S[k]=d[k];S.occ={};S.who=w;OCC=OCCS[w];for(var q=0;q<PRESET[w].length;q++)S.occ[PRESET[w][q]]=occNew(occDef(PRESET[w][q]))}
+ else if(S.who!==w){for(var k in BLANK)S[k]=BLANK[k];S.occ={}}
  S.who=w;OCC=OCCS[w];occKey=null;S.ageC=S.age;
 }
 function infl(a,m){var r=num(S.inf)/100;return r?a*Math.pow(1+r,m/12):a}
@@ -447,6 +457,14 @@ function lumpList(){
  }
  return L;
 }
+function withProf(w,fn){
+ if(w===S.who)return fn();
+ var src=S.prof[w];if(!src)return null;
+ var keep={},i,kw=S.who,ko=OCC;for(i=0;i<PF.length;i++){keep[PF[i]]=S[PF[i]];S[PF[i]]=src[PF[i]]}
+ S.who=w;OCC=OCCS[w];
+ try{return fn()}finally{for(i=0;i<PF.length;i++)S[PF[i]]=keep[PF[i]];S.who=kw;OCC=ko}
+}
+function allNeeds(){var out=[],tot=0;for(var i=0;i<WHO.length;i++){var w=WHO[i],r=withProf(w,calc);if(r&&r.need>0){out.push({w:w,R:r});tot+=r.need}}return {list:out,tot:tot}}
 function regYears(){var age=num(S.age);return age?Math.max(0,num(S.to)-age):num(S.to)}
 function calc(){
  var R={},L=lumpList(),i,n,yrs=regYears(),every=S.freq==='y'?12:1;
@@ -471,7 +489,10 @@ function update(){
  for(i=0;i<nb.length;i++){var n=nb[i].getAttribute('data-n'),on=!!S.needs[n];nb[i].className=on?'on':'';nb[i].setAttribute('aria-pressed',on?'true':'false');if(on){sel.push(n);h+='<div><b>'+NEEDS[n][0]+'</b><p>'+NEEDS[n][1]+'</p></div>'}}
  $('help').innerHTML=h||'<p class="empty">點選上面的情況，看看信託可以怎麼幫忙</p>';
 // step 3
+ var AN=allNeeds(),wb=$('whoSeg').querySelectorAll('button');
+ for(i=0;i<wb.length;i++){var wv=wb[i].getAttribute('data-v'),fnd=null;for(var j=0;j<AN.list.length;j++)if(AN.list[j].w===wv)fnd=AN.list[j];wb[i].innerHTML=(wv==='care'?'需要照顧':WHO_N[wv])+'<small>'+(fnd?wan(fnd.R.need):(wv==='elder'?'例如爸媽':(wv==='care'?'的家人':'&nbsp;')))+'</small>'}
  setSeg('freqSeg',S.freq);setSeg('whoSeg',S.who);setSeg('infSeg',S.inf);
+ var PH=PROF[S.who];$('age').placeholder='例如 '+PH.age;$('to').placeholder='例如 '+(num(S.age)?PH.to:PH.to-PH.age);$('pay').placeholder='例如 '+(S.freq==='y'?PH.pay*12:PH.pay);
  var age=num(S.age),unitT=S.freq==='y'?'每年':'每月';
  $('payL').textContent=unitT+'給';$('toL').textContent=age?'給到幾歲':'給幾年';$('toU').textContent=age?'歲':'年';
  buildOcc();
@@ -488,18 +509,21 @@ function update(){
  $('lumpRes').innerHTML=lr;
  $('tl0').innerHTML='<b>現在</b>'+(age?'（'+age+' 歲）':'');
  $('tl1').innerHTML=R.need>0?'第 <b>'+span+'</b> 年'+(age?'（'+Math.floor(age+span-1)+' 歲）':''):'';
- var have=num(S.have),gap=R.need-have;
- if(have&&R.need>0){$('bGap').style.display='';if(gap>0.05){$('gL').textContent='還差';$('gV').textContent=wan(gap);$('gE').textContent='已有 '+wan(have)+'，約夠 '+Math.round(have/R.need*100)+'%';$('bGap').className='big bad'}else{$('gL').textContent='已有的保險金';$('gV').textContent='足夠';$('gE').textContent='比需要的多約 '+wan(-gap);$('bGap').className='big good'}}
+ $('o_all').innerHTML=AN.list.length>1?'全部合計 <b>'+wan(AN.tot)+'</b><br>'+AN.list.map(function(x){return WHO_N[x.w]+' '+wan(x.R.need)}).join('＋'):'';
+ var have=num(S.have),gap=AN.tot-have;
+ if(have&&AN.tot>0){$('bGap').style.display='';if(gap>0.05){$('gL').textContent='還差';$('gV').textContent=wan(gap);$('gE').textContent='已有 '+wan(have)+'，約夠 '+Math.round(have/AN.tot*100)+'%';$('bGap').className='big bad'}else{$('gL').textContent='已有的保險金';$('gV').textContent='足夠';$('gE').textContent='比需要的多約 '+wan(-gap);$('bGap').className='big good'}}
  else $('bGap').style.display='none';
  $('feeT').textContent=R.need>0?(num(S.inf)?'金額已依每年 '+num(S.inf)+'% 物價上漲調高；':'')+'已粗估加上信託管理費，沒算利息':'';
  $('feeRate').textContent=(FEE_RATE*100).toFixed(2).replace(/0$/,'');
  $('feeMin').textContent=FEE_MIN?'、每月最低 '+FEE_MIN+' 元':'';
  // step 5
- if(R.need>0){
-  $('sL').textContent='需要準備的保險金，大約'+(num(S.inf)?'（含物價上漲 '+num(S.inf)+'%）':'');$('sV').textContent=wan(R.need);
-  $('sP').textContent=(R.p>0&&R.yrs?unitT+'生活費 '+wan(R.p)+(age?'，從 '+age+' 歲給到 '+num(S.to)+' 歲':'，給 '+R.yrs+' 年'):'只在特別的日子給')+(have?(gap>0.05?'。已有 '+wan(have)+'，還差 '+wan(gap):'。已有的保險金足夠'):'');
- }else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，可以算算看需要多少'}
- var so=occOn(),sl='';for(i=0;i<so.length;i++){if(agg[so[i].k])sl+='<div><span>'+so[i].ic+' '+occSay(so[i])+'</span></div>'}
+ if(AN.tot>0){
+  $('sL').textContent=(AN.list.length>1?'全部':'')+'需要準備的保險金，大約'+(num(S.inf)?'（含物價上漲 '+num(S.inf)+'%）':'');$('sV').textContent=wan(AN.tot);
+  $('sP').textContent=have?(gap>0.05?'已有 '+wan(have)+'，還差 '+wan(gap):'已有的保險金足夠'):(AN.list.length>1?'每個人各自有一份信託':'');
+ }else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，算算看需要多少'}
+ var sl='';for(i=0;i<AN.list.length;i++){var x=AN.list[i];sl+=withProf(x.w,function(){var r=calc(),a=num(S.age),u=S.freq==='y'?'每年':'每月',h='<div class="ph"><span>'+WHO_N[x.w]+(a?'（'+a+' 歲）':'')+'</span><b>'+wan(r.need)+'</b></div>';
+  if(r.p>0&&r.yrs)h+='<div class="pd"><span>'+u+'生活費 '+wan(r.p)+(a?'，給到 '+num(S.to)+' 歲':'，給 '+r.yrs+' 年')+'</span></div>';
+  var so=occOn(),seen={};for(var q=0;q<r.occL.length;q++)seen[r.occL[q].k]=1;for(q=0;q<so.length;q++)if(seen[so[q].k])h+='<div class="pd"><span>'+so[q].ic+' '+occSay(so[q])+'</span></div>';return h})}
  $('sOcc').innerHTML=sl;$('sOccT').style.display=sl?'':'none';
  var tg='';for(i=0;i<sel.length;i++)tg+='<span>'+NEEDS[sel[i]][0]+'</span>';$('sTags').innerHTML=tg;
  dots();save();
