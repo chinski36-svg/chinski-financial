@@ -90,6 +90,9 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .cnt button:disabled{opacity:.3}
 .cnt output{min-width:90px;text-align:center;font-size:26px;font-weight:900}
 .cnt output small{font-size:15px;font-weight:700;color:var(--mut);margin-left:2px}
+.ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px;margin-top:10px}
+.ages label{margin:0 0 4px;font-size:13px}
+.ages input[type=number]{min-height:44px;font-size:18px}
 .ded{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
 
 .lad{margin-top:16px}
@@ -154,6 +157,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
   <div class="ded" id="d_sp"></div>
   <span class="lb">子女人數</span>
   <div class="cnt"><button data-c="kids" data-d="-1" aria-label="減少">－</button><output id="kidsOut"></output><button data-c="kids" data-d="1" aria-label="增加">＋</button></div>
+  <div class="ages" id="kidAges"></div>
   <div class="ded" id="d_kid"></div>
   <span class="lb">父母還在的人數</span>
   <div class="seg" id="parSeg"><button data-v="0">0 位</button><button data-v="1">1 位</button><button data-v="2">2 位</button></div>
@@ -252,7 +256,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
       <li>指定受益人之人壽保險金不計入遺產總額（同法第 16 條第 9 款）；實質課稅八大態樣：財政部 109/7/1「實務上死亡人壽保險金依實質課稅原則核課遺產稅案例及參考特徵」。</li>
       <li>最低稅負制：受益人與要保人非同一人之人壽保險死亡給付，每一申報戶全年 3,740 萬以下免計入（所得基本稅額條例）。</li>
       <li>死亡前 2 年內贈與配偶及特定親屬之財產，視為遺產（同法第 15 條）。</li>
-      <li>本試算未計入未成年子女加扣、身心障礙扣除、配偶剩餘財產差額分配請求權等項目。</li>
+      <li>未成年子女：每人 56 萬外，再按距滿 18 歲的年數每年加扣 56 萬，不滿一年以一年計（同法第 17 條）。</li>
+      <li>本試算未計入身心障礙扣除、配偶剩餘財產差額分配請求權等項目。</li>
     </ol>
     <p style="margin:8px 0 0">實際稅額以國稅局核定為準。</p>
   </details>
@@ -269,7 +274,7 @@ var LAW={
  116:{ex:1492,gift:273}
 };
 var D_SP=553,D_KID=56,D_PAR=138,D_FUN=138,B1=5621,B2=11242;
-var DEF={step:0,yr:'116',sp:1,kids:2,par:0,re:4000,dep:200,stk:500,oth:0,debt:0,ins:0,gyr:10,gamt:273,gAuto:1};
+var DEF={step:0,yr:'116',sp:1,kids:2,ages:[30,30],par:0,re:4000,dep:200,stk:500,oth:0,debt:0,ins:0,gyr:10,gamt:273,gAuto:1};
 var KEY='estateV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
@@ -291,7 +296,7 @@ function taxOf(net){
 function calc(gift){
  var L=LAW[S.yr],R={};
  R.ex=L.ex;R.giftEx=L.gift;
- R.dSp=+S.sp?D_SP:0;R.dKid=num(S.kids)*D_KID;R.dPar=num(S.par)*D_PAR;R.dFun=D_FUN;
+ R.dSp=+S.sp?D_SP:0;R.dKidBase=num(S.kids)*D_KID;R.minor=0;R.dKidExtra=0;for(var q=0;q<num(S.kids);q++){var ag=S.ages[q];if(ag!==''&&ag!=null&&+ag<18){R.minor++;R.dKidExtra+=Math.ceil(18-Math.max(0,+ag))*D_KID}}R.dKid=R.dKidBase+R.dKidExtra;R.dPar=num(S.par)*D_PAR;R.dFun=D_FUN;
  R.ded=R.dSp+R.dKid+R.dPar+R.dFun;
  R.assets=num(S.re)+num(S.dep)+num(S.stk)+num(S.oth);
  R.gross=Math.max(0,R.assets-num(S.debt));
@@ -310,10 +315,12 @@ function update(){
  for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
  setSeg('yrPick',S.yr);setSeg('spSeg',S.sp);setSeg('parSeg',S.par);setSeg('gyrSeg',S.gyr);
  // step 2
+ if(!S.ages||!S.ages.length&&S.ages.length!==0)S.ages=[];while(S.ages.length<num(S.kids))S.ages.push(30);
  $('kidsOut').innerHTML=num(S.kids)+'<small>位</small>';
  var kb=document.querySelectorAll('[data-c="kids"]');kb[0].disabled=num(S.kids)<=0;kb[1].disabled=num(S.kids)>=10;
  $('d_sp').textContent=+S.sp?'可扣 553 萬':'';
- $('d_kid').textContent=num(S.kids)?'每人 56 萬，共 '+wan(R.dKid):'';
+ $('d_kid').textContent=num(S.kids)?('每人 56 萬'+(R.minor?'，未成年再加扣 '+wan(R.dKidExtra):'')+'，共 '+wan(R.dKid)):'';
+ buildAges();
  $('d_par').textContent=num(S.par)?'每人 138 萬，共 '+wan(R.dPar):'';
  $('o_ded').textContent=wan(R.ex+R.ded);
  $('p_ded').innerHTML=rows([['免稅額（'+S.yr+(S.yr==='116'?' 年起':' 年')+'）',wan(R.ex),1],['配偶',wan(R.dSp)],['子女',wan(R.dKid)],['父母',wan(R.dPar)],['喪葬費',wan(R.dFun),1]].filter(function(r){return r[2]||r[1]!=='0 萬'}));
@@ -351,6 +358,12 @@ function update(){
  $('s_saveE').textContent=num(S.gamt)>R.giftEx?'每年超過免稅額，超過部分要繳贈與稅':(saved>0?'只算這一位長輩的遺產':'');
  dots();save();
 }
+var agesBuilt=-1;
+function buildAges(){
+ var n=num(S.kids),box=$('kidAges');
+ if(agesBuilt!==n){var h='';for(var i=0;i<n;i++)h+='<div><label for="ka'+i+'">第 '+(i+1)+' 位幾歲</label><div class="unit"><input type="number" id="ka'+i+'" inputmode="numeric" data-ka="'+i+'"><span>歲</span></div></div>';box.innerHTML=h;agesBuilt=n}
+ for(var j=0;j<n;j++){var el=$('ka'+j);if(document.activeElement!==el)el.value=S.ages[j]===''?'':S.ages[j]}
+}
 function dots(){
  var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
  $('dots').innerHTML=h;
@@ -362,7 +375,8 @@ function go(n){
  try{window.scrollTo(0,0)}catch(e){}
 }
 document.addEventListener('input',function(e){
- var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ var t=e.target;if(t.getAttribute&&t.getAttribute('data-ka')!=null){S.ages[+t.getAttribute('data-ka')]=t.value===''?'':+t.value;update();return}
+ var k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
  S[k]=t.value===''?'':+t.value;
  if(k==='gamt')S.gAuto=0;
  update();
