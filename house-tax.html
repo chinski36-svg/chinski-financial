@@ -34,7 +34,7 @@ header p{margin:6px 0 0;color:var(--mut);font-size:15px}
 
 .wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
 @media (min-width:900px){.wrap{max-width:680px}}
-.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px -6px 0}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px -6px 0}
 .dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 0;text-align:center;min-height:52px}
 .dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
 .dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
@@ -215,12 +215,45 @@ table.w td.sv{color:#2f7a4f;font-weight:900}
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
-<!-- 3 土地 -->
+<!-- 3 金額 -->
 <section class="card step" data-s="2">
   <div class="kick">第 3 步</div>
-  <h2>土地的政府價格</h2>
-  <p class="sub">拿出<b>土地登記謄本</b>，照著抄就好</p>
-  <div class="seg" id="lmSeg"><button data-v="deed">照謄本填</button><button data-v="sum">已知總額</button><button data-v="skip">先跳過</button></div>
+  <h2>賣多少？成本多少？</h2>
+  <p class="sub">單位都是「萬」</p>
+  <label for="price">預計賣價</label>
+  <div class="unit"><input type="number" id="price" inputmode="decimal" data-k="price"><span>萬</span></div>
+  <div id="buyBox">
+    <label for="buy">當初買價</label>
+    <div class="unit"><input type="number" id="buy" inputmode="decimal" data-k="buy"><span>萬</span></div>
+  </div>
+  <div id="valBox">
+    <label for="v0" id="valLb"></label>
+    <div class="unit"><input type="number" id="v0" inputmode="decimal" data-k="v0"><span>萬</span></div>
+    <div class="mini" id="valNote"></div>
+  </div>
+  <label for="fee">相關費用<small>仲介費、代書費、裝潢等</small></label>
+  <div class="seg" id="docSeg"><button data-v="1">有單據</button><button data-v="0">沒有單據</button></div>
+  <div class="unit" id="feeBox" style="margin-top:8px"><input type="number" id="fee" inputmode="decimal" data-k="fee"><span>萬</span></div>
+  <div class="ded" id="d_fee"></div>
+  <div class="big"><small>帳面上賺了</small><strong id="o_gain"></strong><em id="o_gainE"></em></div>
+
+  <div id="oldBox">
+    <div class="sec">舊制要多填的（房屋部分）</div>
+    <label for="hv1">房屋評定現值<small>房屋稅單上有</small></label>
+    <div class="unit"><input type="number" id="hv1" inputmode="decimal" data-k="hv1"><span>萬</span></div>
+    <div class="row2">
+      <div><label for="city">縣市</label><select id="city" data-k="city"></select></div>
+      <div id="distBox"><label for="dist">區</label><select id="dist" data-k="dist"></select></div>
+    </div>
+    <div id="pctBox"><label for="pct">所得標準<small>房屋評定現值的幾 %</small></label><div class="unit"><input type="number" id="pct" inputmode="decimal" data-k="pct"><span>%</span></div></div>
+    <div class="mini" id="pctNote"></div>
+    <span class="lb">綜合所得稅率</span>
+    <div class="seg" id="mrSeg"><button data-v="5">5%</button><button data-v="12">12%</button><button data-v="20">20%</button><button data-v="30">30%</button><button data-v="40">40%</button></div>
+  </div>
+
+  <div class="sec">土地增值稅（進階，可不填）</div>
+  <p class="mini" style="margin-top:6px">土地增值稅另外繳，要看土地謄本才算得出來，不確定可以先不算，或請代書估。</p>
+  <div class="seg" id="lmSeg" style="margin-top:8px"><button data-v="skip">先不算</button><button data-v="deed">照謄本填</button><button data-v="sum">已知總額</button></div>
   <div id="deedBox">
     <div class="row2">
       <div><label for="larea">土地面積<small>標示部</small></label><div class="unit"><input type="number" id="larea" inputmode="decimal" data-k="larea"><span>㎡</span></div></div>
@@ -238,55 +271,17 @@ table.w td.sv{color:#2f7a4f;font-weight:900}
       <div><label for="lv1">現在（總額）</label><div class="unit"><input type="number" id="lv1" inputmode="decimal" data-k="lv1"><span>萬</span></div></div>
     </div>
   </div>
-  <div class="note" id="skipNote"></div>
   <div id="lvtBox">
     <div class="big"><small>預估土地增值稅</small><strong id="o_lvt"></strong><em id="o_lvtE"></em></div>
-    <span class="lb">土地增值稅可以用「自用住宅」10% 嗎？<small>設籍、出售前 1 年沒出租營業、都市土地 3 公畝內，一生一次</small></span>
+    <span class="lb">可以用「自用住宅」10% 嗎？<small>設籍、出售前 1 年沒出租營業、都市土地 3 公畝內，一生一次</small></span>
     <div class="seg" id="lsSeg"><button data-v="1">可以</button><button data-v="0">不行／不確定</button></div>
   </div>
-  <div class="src"><b>哪裡拿謄本？</b>地政事務所、超商機台或「全國地政電子謄本」網站都可以申請。也可以直接請代書查。</div>
-  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
-</section>
-
-<!-- 4 金額 -->
-<section class="card step" data-s="3">
-  <div class="kick">第 4 步</div>
-  <h2>賣多少？成本多少？</h2>
-  <p class="sub">單位都是「萬」</p>
-  <label for="price">預計賣價</label>
-  <div class="unit"><input type="number" id="price" inputmode="decimal" data-k="price"><span>萬</span></div>
-  <div id="buyBox">
-    <label for="buy">當初買價</label>
-    <div class="unit"><input type="number" id="buy" inputmode="decimal" data-k="buy"><span>萬</span></div>
-  </div>
-  <div id="valBox">
-    <label for="hv0" id="valLb"></label>
-    <div class="unit"><input type="number" id="hv0" inputmode="decimal" data-k="hv0"><span>萬</span></div>
-    <div class="mini" id="valNote"></div>
-  </div>
-  <label for="fee">相關費用<small>仲介費、代書費、裝潢、取得時繳的契稅等</small></label>
-  <div class="seg" id="docSeg"><button data-v="1">有單據</button><button data-v="0">沒有單據</button></div>
-  <div class="unit" id="feeBox" style="margin-top:8px"><input type="number" id="fee" inputmode="decimal" data-k="fee"><span>萬</span></div>
-  <div class="ded" id="d_fee"></div>
-  <div class="big"><small>帳面上賺了</small><strong id="o_gain"></strong><em id="o_gainE"></em></div>
-
-  <div class="sec">舊制對照用（房屋部分）</div>
-  <label for="hv1">房屋評定現值（現在）<small>房屋稅單上有</small></label>
-  <div class="unit"><input type="number" id="hv1" inputmode="decimal" data-k="hv1"><span>萬</span></div>
-  <div class="row2">
-    <div><label for="city">縣市</label><select id="city" data-k="city"></select></div>
-    <div id="distBox"><label for="dist">區</label><select id="dist" data-k="dist"></select></div>
-  </div>
-  <div id="pctBox"><label for="pct">所得標準<small>房屋評定現值的幾 %</small></label><div class="unit"><input type="number" id="pct" inputmode="decimal" data-k="pct"><span>%</span></div></div>
-  <div class="mini" id="pctNote"></div>
-  <span class="lb">賣方的綜合所得稅率</span>
-  <div class="seg" id="mrSeg"><button data-v="5">5%</button><button data-v="12">12%</button><button data-v="20">20%</button><button data-v="30">30%</button><button data-v="40">40%</button></div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
 <!-- 5 自住 -->
-<section class="card step" data-s="4">
-  <div class="kick">第 5 步</div>
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
   <h2>是自住的房子嗎？</h2>
   <p class="sub">新制自住優惠：賺 400 萬以內免稅，超過的部分只課 10%</p>
   <div class="chk" id="chk">
@@ -300,8 +295,8 @@ table.w td.sv{color:#2f7a4f;font-weight:900}
 </section>
 
 <!-- 6 結果 -->
-<section class="card step" data-s="5">
-  <div class="kick">第 6 步</div>
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步</div>
   <h2>新制、舊制比一比</h2>
   <p class="sub" id="resSub"></p>
   <div class="vs">
@@ -320,8 +315,8 @@ table.w td.sv{color:#2f7a4f;font-weight:900}
 </section>
 
 <!-- 7 總結 -->
-<section class="card step" data-s="6">
-  <div class="kick">第 7 步・總結</div>
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步・總結</div>
   <h2>要繳多少？實拿多少？</h2>
   <div class="first"><small>預估要繳的稅</small><strong id="s_tax"></strong><p id="s_taxP"></p></div>
   <div class="row2">
@@ -351,7 +346,7 @@ table.w td.sv{color:#2f7a4f;font-weight:900}
       <li>舊制：土地交易所得免所得稅，只算房屋部分併入綜合所得稅。房屋所得按「114 年度個人出售房屋之財產交易所得計算規定」（財政部 115/3/4 台財稅字第 11400690240 號令）各區標準 × 房屋評定現值；達高價門檻者，以房屋部分賣價的 20% 計算。</li>
       <li>舊制繼承、受贈房屋若以實際成交價申報，可用「房屋部分賣價－取得時房屋評定現值（按物價指數調整）」計算（財政部 115/7/15 解釋令），結果可能與標準算法不同。</li>
       <li>土地增值稅依土地稅法第 33 條：一般 20%／30%／40%，持有超過 20 年起遞減；自用住宅 10%。物價指數以主計總處 CPI 年增率逐年粗估。</li>
-      <li>土地公告現值總額＝土地面積 × 權利範圍 × 每平方公尺公告土地現值；前次移轉現值同樣依謄本所有權部計算。</li>
+      <li>（進階）土地公告現值總額＝土地面積 × 權利範圍 × 每平方公尺公告土地現值；前次移轉現值同樣依謄本所有權部計算。</li>
       <li>本試算未計入：重購退稅、非自願出售 20%、繼承房貸未償債務、以前年度交易損失、高價宅每坪單價門檻等。</li>
     </ol>
     <p style="margin:8px 0 0">本試算僅供參考，實際稅額以國稅局核定為準，建議諮詢地政士或會計師。</p>
@@ -381,8 +376,8 @@ var INF={1981:16.3,1982:3.0,1983:1.4,1984:0.0,1985:-0.2,1986:0.7,1987:0.5,1988:1
 function cpiIdx(roc){var y=roc+1911,v=1;for(var k=1981;k<=y;k++){v*=1+((INF[k]!=null?INF[k]:(k<1981?3:1.5))/100)}return v}
 function cpiRatio(fromRoc,toRoc){if(toRoc<=fromRoc)return 1;return Math.max(1,cpiIdx(toRoc)/cpiIdx(fromRoc))}
 
-var DEF={step:0,how:'buy',py:90,pm:6,ay:110,am:6,sy:115,sm:12,price:2200,buy:1500,hv0:60,fee:60,doc:1,lm:'deed',larea:1000,lnum:25,lden:1000,lnow:60000,lprev:50000,lvA:125,lv1:150,ls:0,hv1:55,city:'tc',dist:'北屯區',pct:34,mr:12,c1:0,c2:0,c3:0,c4:0};
-var KEY='houseTaxV2';
+var DEF={step:0,how:'buy',py:90,pm:6,ay:110,am:6,sy:115,sm:12,price:2200,buy:1500,v0:600,fee:60,doc:1,lm:'skip',larea:1000,lnum:25,lden:1000,lnow:60000,lprev:50000,lvA:125,lv1:150,ls:0,hv1:55,city:'tc',dist:'北屯區',pct:34,mr:12,c1:0,c2:0,c3:0,c4:0};
+var KEY='houseTaxV3';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
@@ -395,7 +390,7 @@ function wan0(w){return w>0.05?wan(w):'0 元'}
 function ym(y,m){return (+y)*12+(+m)-1}
 function ymTxt(i){return Math.floor(i/12)+' 年 '+(i%12+1)+' 月'}
 function holdTxt(mo){if(mo<0)return '—';var y=Math.floor(mo/12),m=mo%12;return (y?y+' 年':'')+(m?(y?' ':'')+m+' 個月':(y?'':'未滿 1 個月'))}
-var NAMES=['取得','日期','土地','金額','自住','稅額','總結'];
+var NAMES=['取得','日期','金額','自住','稅額','總結'];
 var steps=document.querySelectorAll('.step');
 
 function rateOf(mo){if(mo<=24)return 45;if(mo<=60)return 35;if(mo<=120)return 20;return 15}
@@ -439,7 +434,7 @@ function calc(sellIdx){
  R.fee=+S.doc?num(S.fee):Math.min(P*0.03,30);
  // 成本
  if(S.how==='buy'){R.cost=num(S.buy);R.cpi=1}
- else{R.cpi=cpiRatio(Math.floor(R.a/12),R.saleRoc);R.cost=(num(S.hv0)+LD.B0)*R.cpi}
+ else{R.cpi=cpiRatio(Math.floor(R.a/12),R.saleRoc);R.cost=num(S.v0)*R.cpi}
  // 土地增值稅
  R.B0=LD.B0;
  R.lcpi=cpiRatio(Math.floor(R.a/12),R.saleRoc);
@@ -519,29 +514,25 @@ function update(){
  else dn='105 年以前取得，適用<b>舊制</b>：土地不課所得稅，只算房屋部分。';
  if(R.reg==='new'&&(R.hold===24||R.hold===60||R.hold===120))dn+='<br>剛好在稅率門檻上，以實際買賣日期為準。';
  $('dateNote').innerHTML=dn;
- // 3 土地
- var LD=R.land,acqW=isB?'買進時':(isI?'繼承時':'受贈時');
- $('deedBox').className=S.lm==='deed'?'':'hide';
- $('sumBox').className=S.lm==='sum'?'':'hide';
- $('lvtBox').className=S.lm==='skip'?'hide':'';
- $('lprevLb').innerHTML='前次移轉現值<small>所有權部（每㎡，'+acqW+'）</small>';
- $('lvALb').textContent=acqW+'（總額）';
- if(S.lm==='deed')$('p_land').innerHTML=rows([['持分面積',(Math.round(LD.share*100)/100)+' ㎡（約 '+(Math.round(LD.share*0.3025*100)/100)+' 坪）'],['現在公告現值總額',wan(LD.A)],[acqW+'現值總額',wan(LD.B0)]]);
- var sk=$('skipNote');
- if(S.lm==='skip'){sk.className='note';sk.innerHTML=isB?'先跳過：不算土地增值稅，新制也不扣「土地漲價」，所得稅會<b>稍微算多</b>。':'繼承、受贈的成本要加上<b>土地現值</b>，跳過的話成本變很低，稅金會<b>算多很多</b>，建議還是填。'}
- else if(S.lm==='deed'){sk.className='note';sk.innerHTML='照謄本抄 4 個數字，總額由這裡自動算：面積 × 權利範圍 × 每㎡ 單價。'}
- else{sk.className='hide'}
- $('o_lvt').textContent=wan0(R.lvt);
- $('o_lvtE').textContent=R.inc>0?'土地漲價約 '+wan(R.inc)+'（已扣物價上漲，'+(+S.ls?'自用 10%':'一般稅率')+'）':'扣掉物價上漲後沒有漲價，不用繳';
- // 4 金額
+ // 3 金額
+ var LD=R.land,acqW=isB?'買進時':(isI?'繼承時':'受贈時'),noL=S.lm==='skip';
  $('buyBox').className=isB?'':'hide';
  $('valBox').className=isB?'hide':'';
- $('valLb').innerHTML=acqW+'房屋評定現值<small>遺產稅／贈與稅核定書上有</small>';
- $('valNote').textContent='成本＝房屋 '+wan(num(S.hv0))+'＋土地 '+wan(LD.B0)+'（第 3 步）';
+ $('valLb').innerHTML=acqW+'的房屋＋土地現值<small>'+(isI?'遺產稅':'贈與稅')+'核定通知書上，這間房子的房屋、土地兩項加起來</small>';
+ $('valNote').textContent=R.cpi>1.0005?'會依物價上漲調整為 '+wan(R.cost)+'（×'+R.cpi.toFixed(3)+'）':'';
  $('feeBox').className='unit'+(+S.doc?'':' hide');
  $('d_fee').textContent=+S.doc?'':'沒有單據，用賣價 3% 估，最多 30 萬：'+wan(R.fee);
  $('o_gain').textContent=wan(R.gain);
- $('o_gainE').textContent=isB?'賣價－買價－費用':('賣價－取得時現值'+(R.cpi>1.0005?'（物價調整 ×'+R.cpi.toFixed(3)+'）':'')+'－費用');
+ $('o_gainE').textContent=isB?'賣價－買價－費用':'賣價－取得時現值－費用';
+ $('oldBox').className=R.reg==='old'?'':'hide';
+ $('deedBox').className=S.lm==='deed'?'':'hide';
+ $('sumBox').className=S.lm==='sum'?'':'hide';
+ $('lvtBox').className=noL?'hide':'';
+ $('lprevLb').innerHTML='前次移轉現值<small>所有權部（每㎡，'+acqW+'）</small>';
+ $('lvALb').textContent=acqW+'（總額）';
+ if(S.lm==='deed')$('p_land').innerHTML=rows([['持分面積',(Math.round(LD.share*100)/100)+' ㎡（約 '+(Math.round(LD.share*0.3025*100)/100)+' 坪）'],['現在公告現值總額',wan(LD.A)],[acqW+'現值總額',wan(LD.B0)]]);
+ $('o_lvt').textContent=wan0(R.lvt);
+ $('o_lvtE').textContent=R.inc>0?'土地漲價約 '+wan(R.inc)+'（已扣物價上漲，'+(+S.ls?'自用 10%':'一般稅率')+'）':'扣掉物價上漲後沒有漲價，不用繳';
  var c=CITY[S.city]||CITY.oth;
  $('distBox').className=c.d?'':'hide';
  $('pctBox').className=c.d?'hide':'';
@@ -556,14 +547,14 @@ function update(){
  var useN=R.use==='new';
  $('colN').className='col'+(useN?' use':' dim');$('colO').className='col'+(useN?' dim':' use');
  $('tgN').innerHTML=useN?'<span class="tag">適用</span>':'<span class="tag off">對照用</span>';
- $('tgO').innerHTML=useN?'<span class="tag off">對照用</span>':'<span class="tag">適用</span>';
- $('p_new').innerHTML=rows([['賺的錢',wan(R.gain)],R.inc>0?['減土地漲價','－'+wan(R.inc)]:null,['課稅所得',wan(R.taxable)],R.self?['自住免稅','－'+wan(Math.min(400,R.taxable))]:null,['稅率',R.rateN+'%'],['所得稅',wan0(R.itN)],['土地增值稅',wan0(R.lvt)]]);
- $('p_old').innerHTML=rows([['土地所得','免稅'],['房屋所得',wan(R.oldInc)],['綜所稅率',num(S.mr)+'%'],['所得稅',wan0(R.itO)],['土地增值稅',wan0(R.lvt)]]);
- $('o_newT').textContent=wan0(R.totN);$('o_oldT').textContent=wan0(R.totO);
+ $('tgO').innerHTML=useN?'<span class="tag off">'+(R.reg==='new'?'不適用':'對照用')+'</span>':'<span class="tag">適用</span>';
+ $('p_new').innerHTML=rows([['賺的錢',wan(R.gain)],R.inc>0?['減土地漲價','－'+wan(R.inc)]:null,['課稅所得',wan(R.taxable)],R.self?['自住免稅','－'+wan(Math.min(400,R.taxable))]:null,['稅率',R.rateN+'%'],['所得稅',wan0(R.itN)],['土地增值稅',noL?'另計':wan0(R.lvt)]]);
+ $('p_old').innerHTML=R.reg==='new'?'<div style="display:block;text-align:center;border:0;padding:14px 2px;line-height:1.6">105 年以後取得<br>不適用舊制</div>':rows([['土地所得','免稅'],['房屋所得',wan(R.oldInc)],['綜所稅率',num(S.mr)+'%'],['所得稅',wan0(R.itO)],['土地增值稅',noL?'另計':wan0(R.lvt)]]);
+ $('o_newT').textContent=wan0(R.totN);$('o_oldT').textContent=R.reg==='new'?'—':wan0(R.totO);
  $('resSub').textContent='持有 '+holdTxt(R.hold)+'・賣價 '+wan(R.P);
  var rn='';
  if(R.canChoose)rn='繼承舊制的房子，符合自住條件，<b>可以選新制</b>。這裡自動選比較少的：<b>'+(useN?'新制':'舊制')+'</b>。';
- else if(R.reg==='new')rn='105 年以後取得，依法用<b>新制</b>；舊制只是讓你看看差多少。';
+ else if(R.reg==='new')rn='105 年以後取得，依法用<b>新制</b>。';
  else rn='這間適用<b>舊制</b>，土地不課所得稅；舊制房屋所得算法：'+R.oldWay+'。新制只是對照。';
  $('resNote').innerHTML=rn;
  var lb=useN?(R.self?10:R.rate):-1;
@@ -571,7 +562,7 @@ function update(){
  $('lad').className='lad'+(useN?'':' hide');
  // 7
  $('s_tax').textContent=wan0(R.tot);
- $('s_taxP').textContent=(useN?'新制所得稅 ':'舊制所得稅 ')+wan0(useN?R.itN:R.itO)+'＋土地增值稅 '+wan0(R.lvt);
+ $('s_taxP').textContent=(useN?'新制所得稅 ':'舊制所得稅 ')+wan0(useN?R.itN:R.itO)+(noL?'（土地增值稅另計）':'＋土地增值稅 '+wan0(R.lvt));
  $('s_price').textContent=wan(R.P);$('s_net').textContent=wan(R.P-R.tot);
  $('s_file').innerHTML=useN?'新制要在<b>過戶完成後 30 天內</b>申報，賠錢或免稅也要報。':'舊制在<b>隔年 5 月</b>報綜合所得稅時一起申報。';
  // 等待表
@@ -630,8 +621,8 @@ document.addEventListener('click',function(e){
   case 'howPick':
    if(S.how!==v){S.how=v;
     if(v==='buy'){S.ay=110;S.am=6;S.lprev=50000}
-    else if(v==='inh'){S.py=88;S.pm=6;S.ay=112;S.am=3;S.hv0=55;S.lprev=52000}
-    else{S.ay=113;S.am=9;S.hv0=55;S.lprev=56000}
+    else if(v==='inh'){S.py=88;S.pm=6;S.ay=112;S.am=3;S.v0=600;S.lprev=52000}
+    else{S.ay=113;S.am=9;S.v0=600;S.lprev=56000}
    }break;
   case 'docSeg':S.doc=+v;break;
   case 'lmSeg':S.lm=v;break;
