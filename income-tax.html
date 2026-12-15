@@ -289,13 +289,13 @@ html:not(.pro) [data-proonly]{display:none!important}
   <h2>哪些做法可以少繳？</h2>
   <p class="sub">每一項都和「現在」比較</p>
   <div id="opts"></div>
-  <div class="opt" id="shBox" data-proonly><h3><i>6</i><span>股利改成海外基金收益</span><span id="shTag"></span></h3>
-    <p>收益種類不同，課稅方式也不同：國內股利併入綜合所得；海外基金的配息、獲利屬<b>海外所得</b>，全戶一年未達 100 萬不用計入，超過才進最低稅負制（基本所得額超過 750 萬的部分課 20%）。</p>
-    <label for="shIn">每年約有多少股利改成海外基金收益？<small id="shMax"></small></label>
+  <div class="opt" id="shBox" data-proonly><h3><i>6</i><span>股利改放海外基金</span><span id="shTag"></span></h3>
+    <p>國內股利要<b>併入所得</b>算稅；海外基金的收益，全家一年<b>未滿 100 萬不用算進去</b>。</p>
+    <label for="shIn">打算把多少股利改放海外基金？<small id="shMax"></small></label>
     <div class="unit"><input type="number" id="shIn" inputmode="decimal" data-k="shift"><span>萬</span></div>
-    <div class="mini"><div id="shA">目前<b></b></div><div id="shB">改成海外基金收益<b></b></div></div>
+    <div class="big" id="shRes"><small>一年的稅</small><strong id="shResV"></strong><em id="shResE"></em></div>
     <p id="shNote"></p>
-    <div class="note">海外基金有<b>匯率、市場風險</b>，配息可能來自本金，過去績效不代表未來；試算假設收益金額相同，只比較稅負差異。</div>
+    <div class="note">海外基金有<b>匯率、市場風險</b>，配息可能來自本金；這裡假設收益一樣多，只比較稅。</div>
     <div class="proBox" id="proBox">
       <span class="lb">用什麼方式持有？<span class="pro-tag">面談版</span></span>
       <div class="seg" id="toolSeg"><button data-v="self">自行申購</button><button data-v="UOS">UOS</button></div>
@@ -304,7 +304,7 @@ html:not(.pro) [data-proonly]{display:none!important}
       <div class="big"><small id="o_capL">約需投入的本金</small><strong id="o_cap"></strong><em id="o_capE"></em></div>
       <span class="lb">可連結的基金</span>
       <div class="tags2"><span>DSP5</span><span>JFP11</span><span>FRP4</span><span>ACP4</span></div>
-      <p>是不是海外所得，以基金註冊地與配息來源為準（境外基金、或境內基金的海外來源配息，屬海外所得）。</p>
+      <p>算不算海外收益，要看基金在哪裡註冊、配息從哪裡來。</p>
       <div class="note" id="uosNote"><b>UOS 為投資型保單：</b>投資風險由要保人承擔，不保本；最低保險費 20 萬元。保單帳戶的收益依財政部 98/11/6 台財稅字第 09800542850 號令，計入要保人當年度所得，<b>連結境外基金的收益同樣屬海外所得，稅負與自行申購相同</b>。實際內容以保單條款、建議書為準。</div>
     </div>
   </div>
@@ -468,6 +468,7 @@ function cntOut(id,v,u){$(id).innerHTML=v+'<small>'+(u||'位')+'</small>'}
 
 function update(){
  var mar=+S.mar;
+ var dT=W('div1')+(mar?W('div2'):0);if(num(S.shift)*10000>dT&&document.activeElement!==$('shIn'))S.shift=dT/10000;
  document.getElementById('app').className='wrap'+(mar?'':' solo');
  var ins=document.querySelectorAll('input[data-k]');
  for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
@@ -583,20 +584,22 @@ function renderOpts(P){
   $('o_capL').textContent=S.tool==='UOS'?'UOS 約需投入的保險費':'約需投入的本金';
   $('o_cap').textContent=P.shA&&y?wan(cap):'—';
   $('o_capE').textContent=P.shA&&y?'每年收益 '+wan(P.shA)+' ÷ 年配息率 '+y+'%'+(S.tool==='UOS'&&cap<200000?'（低於 UOS 最低保險費 20 萬）':''):'請填金額與配息率';}
- if(!P.divT){$('shTag').innerHTML=tag('na','沒有國內股利');$('shMax').textContent='';$('shA').style.display=$('shB').style.display='none';$('shNote').textContent='第 2 步沒有填股利，這一項不用比較。';return}
- $('shA').style.display=$('shB').style.display='';
- $('shMax').textContent='目前國內股利一年 '+wan(P.divT);
- if(!P.E){$('shTag').innerHTML=tag('na','請填金額');$('shA').querySelector('b').textContent=tot(D.total);$('shB').querySelector('b').textContent='—';$('shNote').textContent='';sb.className='opt';return}
+ var res=$('shRes');
+ if(!P.divT){$('shTag').innerHTML=tag('na','沒有國內股利');$('shMax').textContent='';res.style.display='none';$('shNote').textContent='第 2 步沒有填股利，這一項不用比較。';return}
+ res.style.display='';
+ $('shMax').textContent='最多 '+wan(P.divT)+'（目前一年的國內股利）';
+ if(!P.E){$('shTag').innerHTML='';res.className='big';$('shResV').textContent='請填金額';$('shResE').textContent='';$('shNote').textContent='';sb.className='opt';return}
  var dE=D.total-P.E.total,nhi=Math.round(P.shA*NHI);
- $('shTag').innerHTML=dE>0?tag('save','少繳 '+yuan(dE)):(dE<0?tag('na','反而多繳 '+yuan(-dE)):tag('na','沒有差別'));
+ $('shTag').innerHTML=dE>0?tag('save','少繳 '+yuan(dE)):(dE<0?tag('na','多繳 '+yuan(-dE)):tag('na','沒有差別'));
  sb.className='opt'+(dE>0?' win':'');
- $('shA').querySelector('b').textContent=tot(D.total);$('shB').querySelector('b').textContent=tot(P.E.total);
- $('shA').className=dE>0?'':'best';$('shB').className=dE>0?'best':'';
- var t='';
- if(dE<0)t='稅率 5%、12% 的家庭，國內股利合併計稅有 8.5% 抵減，留在國內股利反而比較划算。';
- else if(P.E.ovsIn)t='全戶海外所得 '+wan(P.E.ovs)+'，已達 100 萬，要計入基本所得額'+(P.E.amt?'，最低稅負制要再補 '+yuan(P.E.amt)+'（已算進去）。':'；基本稅額沒有超過一般稅額，不用多繳。');
- else t='全戶海外所得 '+wan(P.E.ovs)+'，未達 100 萬，不用計入基本所得額。';
- t+=' 另外，國內股利單次 2 萬以上會先扣 2.11% 健保補充保費，海外基金收益不扣，一年約少扣 '+yuan(nhi)+'（不算進上面的稅）。';
+ res.className='big'+(dE>0?' good':'');
+ $('shResV').textContent=dE>0?'少繳 '+yuan(dE):(dE<0?'多繳 '+yuan(-dE):'差不多');
+ $('shResE').textContent=tot(D.total)+' → '+tot(P.E.total);
+ var r=Math.round(Math.max(D.rate||0,0)*100),t;
+ if(dE<0)t='稅率 '+r+'% 的家庭，國內股利有 8.5% 抵減，留在國內反而比較省。';
+ else if(P.E.ovsIn)t='全家海外收益 '+wan(P.E.ovs)+'，超過 100 萬，要算進最低稅負制'+(P.E.amt?'，已多算 '+yuan(P.E.amt)+'。':'，但還不用多繳。');
+ else t='這 '+wan(P.shA)+' 原本要按 '+r+'% 稅率算稅'+(D.divSep?'':'（扣掉 8.5% 抵減）')+'；改放海外基金後，全家海外收益 '+wan(P.E.ovs)+'，未滿 100 萬，不用算稅。';
+ if(nhi>0)t+='健保補充保費一年也少扣約 '+yuan(nhi)+'。';
  $('shNote').textContent=t;
 }
 function renderSum(P){
