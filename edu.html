@@ -328,12 +328,19 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <p class="sub">沒有就填 0</p>
   <label for="sav">現在已存的教育金（存款、基金等）</label>
   <div class="unit"><input type="number" id="sav" inputmode="decimal" data-k="sav"><span>萬</span></div>
+  <div id="splitW">
+    <span class="lb">這筆錢怎麼分給孩子？</span>
+    <div class="seg sm" id="splitSeg"><button data-v="need">依需要分<small>建議</small></button><button data-v="eq">平均分</button><button data-v="own">自己分</button></div>
+    <div id="ownBox" class="row3"></div>
+    <p class="why" id="ownMsg"></p>
+  </div>
   <div class="proOnly" id="lumpW">
     <span class="lb">這筆錢怎麼放？</span>
     <div class="seg sm" id="lumpSeg"><button data-v="dep">放定存</button><button data-v="PFK">美金分紅保單<small>一次繳清</small></button><button data-v="P3">美金分紅保單<small>3 年繳完</small></button><button data-v="UOS">月配息<small>投資型保單・單筆</small></button></div>
     <div id="uyBox"><label for="uy">預估年化配息率（假設值，非保證）</label><div class="unit"><input type="number" id="uy" inputmode="decimal" data-k="uy"><span>%</span></div></div>
     <div class="lumpOut" id="lumpOut"></div>
   </div>
+  <div class="kres" id="splitOut"></div>
   <label for="mon">每月已經在存（含教育保單保費）</label>
   <div class="unit"><input type="number" id="mon" inputmode="numeric" data-k="mon"><span>元</span></div>
   <div id="polBox"></div>
@@ -479,7 +486,7 @@ var AB={
 function kidDef(){return {uT:0,sx:'F',born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
 var DEF={step:0,n:1,tab:0,kids:[kidDef(),kidDef(),kidDef()],
  art:{on:0,m:3000,a:4,b:12},tut:{on:0,m:5000,a:12,b:17},trip:{on:0,w:15,a:16},
- gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0,cName:'',adv:'',lump:'dep',uy:9};
+ gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0,cName:'',adv:'',lump:'dep',uy:9,split:'need',sp:[0,0,0]};
 DEF.kids[1].age=0;DEF.kids[1].born=0;DEF.kids[1].wait=2;DEF.kids[2].born=0;DEF.kids[2].wait=4;
 var KEY='eduV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -565,7 +572,7 @@ function plan(){
  var n=S.n,R={kids:[],X:0,Xab:0,need:0,noY:0,Y:0},P=[],pv=[],tot=0,i,k;
  for(i=0;i<n;i++){P[i]=prep(i,false);var pp=Math.max(0,pvOf(P[i])-num(S.pol[i])*1e4/Math.pow(1+mi(),P[i].N));pv[i]=pp;tot+=pp}
  for(i=0;i<n;i++){
-  var sh=tot>0?pv[i]/tot:1/n,S0=num(S.sav)*1e4*sh,pol=num(S.pol[i])*1e4;
+  var sh=S.split==='eq'?1/n:tot>0?pv[i]/tot:1/n,S0=S.split==='own'?num(S.sp[i])*1e4:num(S.sav)*1e4*sh,pol=num(S.pol[i])*1e4;
   var C=solve(P[i],S0,pol,0);if(C==null)C=0;
   var r1=sim(P[i].W,P[i].N,P[i].maxM,C,S0,pol,0),r0=sim(P[i].W,P[i].N,P[i].maxM,0,S0,pol,0);
   var Pa=prep(i,true),pvA=pvOf(Pa),pvAll=pvOf(P[i]);
@@ -579,6 +586,7 @@ function plan(){
 /* ---------- 畫面 ---------- */
 function setSeg(id,val){var el=$(id);if(!el)return;var b=el.querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
 
+function ownHTML(){var h='';for(var i=0;i<3;i++)h+='<div id="spW'+i+'"><label for="sp'+i+'" id="spL'+i+'"></label><div class="unit"><input type="number" id="sp'+i+'" inputmode="decimal" data-k="sp.'+i+'"><span>萬</span></div></div>';$('ownBox').innerHTML=h}
 function kidBoxHTML(){
  var h='';for(var i=0;i<3;i++){
   h+='<div class="kidc" id="kc'+i+'"><h3 id="kn'+i+'"></h3><div class="seg sm" id="bornSeg'+i+'" data-kid="'+i+'"><button data-v="1">已出生</button><button data-v="0">還沒出生</button></div>'+
@@ -675,6 +683,13 @@ function update(){
  need();
  var R=plan();R.T=S.pro?toolPlan(R):null;
  setSeg('lumpSeg',S.lump);$('uyBox').style.display=S.lump==='UOS'?'':'none';var lt=R.T?lumpText(R.T):'';$('lumpOut').innerHTML=lt||'填了上面的金額，這裡會算出到孩子 18 歲時的結果';
+ var multi=S.n>1&&num(S.sav)>0;$('splitW').style.display=multi?'':'none';setSeg('splitSeg',S.split);$('ownBox').style.display=S.split==='own'?'':'none';
+ for(var q=0;q<3;q++){$('spW'+q).style.display=q<S.n?'':'none';$('spL'+q).textContent=kname(q)}
+ var ssum=0;for(q=0;q<S.n;q++)ssum+=num(S.sp[q]);$('ownMsg').innerHTML=S.split==='own'&&multi?('合計 <b>'+(Math.round(ssum*10)/10)+' 萬</b>'+(Math.abs(ssum-num(S.sav))>0.05?'，跟上面填的 '+num(S.sav)+' 萬不一樣，試算以這裡為準':'')):S.split==='need'&&multi?'依每個孩子還需要的金額比例分':'';
+ var so='';if(num(S.sav)>0||ssum>0){for(q=0;q<R.kids.length;q++){var kq=R.kids[q],v18=R.T?R.T.kids[q].lp.v18:kq.S0*Math.pow(1+rate()/100,kq.N/12),lq=R.T?R.T.kids[q].lp:null;
+  so+='<div><span>'+kname(q)+'：<b>'+wan(kq.S0)+'</b>'+(lq&&lq.parts&&lq.parts.length&&(S.lump==='PFK'||S.lump==='P3')?'<br><small style="color:var(--mut)">'+(S.lump==='PFK'?'一次繳':'年繳')+' US$ '+fmt(lq.parts.reduce(function(a,x){return a+x.usd},0))+'</small>':'')+'</span><span>'+kq.yr18+' 年（18 歲）約 <b>'+wan(v18)+'</b></span></div>'}
+  if(S.n>1&&S.pro&&S.lump!=='dep')so+='<p class="why" style="text-align:left">每個孩子各自一份'+(S.lump==='UOS'?'':'，各一張保單')+'，到時候各自用。</p>'}
+ $('splitOut').innerHTML=S.n>1?so:'';
  monthly(R);tools(R);summary(R);
  dots();save();
 }
@@ -961,7 +976,7 @@ function buildReport(){
  h+='<div class="chart">'+$('o_chart').innerHTML+'</div>';
  // 怎麼準備
  h+='<h3><i></i>'+(T?'用'+TN[S.tool]+'準備':'每月怎麼存')+'</h3>';
- if(T){var lsR=lumpSum(T);if(lsR.P>0)h+='<div class="asm" style="margin:0 0 6px;background:#fff8ea">已有的一筆 <b>'+wan(lsR.P)+'</b>：'+LUMPN[S.lump]+'。'+lumpText(T).replace(/<br>/g,'；').replace(/<\/?small>/g,'')+'。下表已先扣掉這部分。</div>'}
+ if(T){var lsR=lumpSum(T);if(lsR.P>0)h+='<div class="asm" style="margin:0 0 6px;background:#fff8ea">已有的一筆 <b>'+wan(lsR.P)+'</b>：'+LUMPN[S.lump]+'。'+lumpText(T).replace(/<br>/g,'；').replace(/<\/?small>/g,'')+'。'+(S.n>1?'分給'+T.kids.map(function(o,q){return kname(q)+' '+wan(o.lp.P)}).join('、')+'。':'')+'下表已先扣掉這部分。</div>'}
  if(!T){h+='<table><tr><th>孩子</th><th>每月存</th><th>存到</th><th>18 歲時準備好</th></tr>';
   for(i=0;i<R.kids.length;i++){var k=R.kids[i];h+='<tr><td><b>'+kname(i)+'</b></td><td><b>'+yuan(k.C)+'</b></td><td>'+k.yr18+' 年</td><td><b>'+wan(k.Y)+'</b></td></tr>'}
   h+='</table><p style="font-size:9pt;color:#6b5866;margin:4px 0 0">報酬率假設每年 '+rate()+'%（非保證）。</p>'}
@@ -1016,7 +1031,7 @@ function shareImg(){
 function dots(){var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}$('dots').innerHTML=h}
 function go(n){S.step=Math.max(0,Math.min(steps.length-1,n));for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');update();try{window.scrollTo(0,0)}catch(e){}}
 
-kidBoxHTML();stagesHTML();
+kidBoxHTML();stagesHTML();ownHTML();
 document.addEventListener('input',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;setP(k,t.type==='text'?t.value:(t.value===''?'':+t.value));update()});
 document.addEventListener('click',function(e){
  var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
@@ -1044,7 +1059,7 @@ document.addEventListener('click',function(e){
   case 'gSeg':K.g=v;break;case 'gcSeg':K.gc=v;break;case 'gtSeg':K.gt=v;break;case 'glSeg':K.gl=v;break;
   case 'artSeg':S.art.on=+v;break;case 'tutSeg':S.tut.on=+v;break;case 'tripSeg':S.trip.on=+v;break;
   case 'gdSeg':S.gD=+v;break;case 'gaSeg':S.gA=+v;break;
-  case 'scSeg':S.scope=v;break;case 'lumpSeg':S.lump=v;break;case 'pctPick':S.pct=v;break;case 'toolPick':S.tool=v;break;case 'termSeg':S.uT=+v;for(var z=0;z<3;z++)S.kids[z].uT=0;break;case 'insSeg':S.ins=v;break;case 'uRSeg':S.uR=v;break;case 'uSvSeg':S.uSv=v;break;case 'psSeg':S.ps=v;break;case 'rPick':S.rSel=v;break;case 'usdSeg':S.usd=+v;break;
+  case 'scSeg':S.scope=v;break;case 'splitSeg':if(v==='own'&&S.split!=='own'){var Rq=plan();for(var z=0;z<3;z++)S.sp[z]=z<Rq.kids.length?Math.round(Rq.kids[z].S0/1e3)/10:0}S.split=v;break;case 'lumpSeg':S.lump=v;break;case 'pctPick':S.pct=v;break;case 'toolPick':S.tool=v;break;case 'termSeg':S.uT=+v;for(var z=0;z<3;z++)S.kids[z].uT=0;break;case 'insSeg':S.ins=v;break;case 'uRSeg':S.uR=v;break;case 'uSvSeg':S.uSv=v;break;case 'psSeg':S.ps=v;break;case 'rPick':S.rSel=v;break;case 'usdSeg':S.usd=+v;break;
   default:return;
  }
  update();
