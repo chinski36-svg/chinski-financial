@@ -282,12 +282,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
     <div id="pfBox">
       <span class="lb">繳費年期</span>
       <div class="seg sm" id="termSeg"><button data-v="6">6 年</button><button data-v="10">10 年</button><button data-v="20">20 年</button></div>
-      <span class="lb">被保險人</span>
-      <div class="seg sm" id="insSeg"><button data-v="p">父母<small>建議</small></button><button data-v="c">小孩<small>父母無法投保時</small></button></div>
     </div>
-    <div id="paBox" class="row2">
-      <div><label for="pa">父或母的年齡</label><div class="unit"><input type="number" id="pa" inputmode="numeric" data-k="pa"><span>歲</span></div></div>
-      <div><span class="lb">性別</span><div class="seg sm" id="psSeg"><button data-v="女">女</button><button data-v="男">男</button></div></div>
+    <div id="insBox">
+      <span class="lb">被保險人</span>
+      <div class="seg sm" id="insSeg"><button data-v="b">父母都保<small>建議</small></button><button data-v="f">只保爸爸</button><button data-v="m">只保媽媽</button><button data-v="c">小孩<small>父母無法投保</small></button></div>
+      <p class="why">單親家庭選「只保爸爸」或「只保媽媽」。</p>
+      <div class="row2">
+        <div id="faW"><label for="fa">爸爸年齡</label><div class="unit"><input type="number" id="fa" inputmode="numeric" data-k="fa"><span>歲</span></div></div>
+        <div id="maW"><label for="ma">媽媽年齡</label><div class="unit"><input type="number" id="ma" inputmode="numeric" data-k="ma"><span>歲</span></div></div>
+      </div>
+      <div id="fsW"><label for="fs">爸爸負擔幾 %（其餘由媽媽）</label><div class="unit"><input type="number" id="fs" inputmode="numeric" data-k="fs"><span>%</span></div></div>
     </div>
     <div id="unBox">
       <span class="lb">用哪個報酬率情境來算？</span>
@@ -373,7 +377,7 @@ var AB={
 function kidDef(){return {uT:0,sx:'F',born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
 var DEF={step:0,n:1,tab:0,kids:[kidDef(),kidDef(),kidDef()],
  art:{on:0,m:3000,a:4,b:12},tut:{on:0,m:5000,a:12,b:17},trip:{on:0,w:15,a:16},
- gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'p',uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0};
+ gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0};
 DEF.kids[1].age=0;DEF.kids[1].born=0;DEF.kids[1].wait=2;DEF.kids[2].born=0;DEF.kids[2].wait=4;
 var KEY='eduV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -383,7 +387,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 var qs=location.search||'';if(/[?&]pro=1/.test(qs))S.pro=1;if(/[?&]pro=0/.test(qs))S.pro=0;
 function PRO(){return !!S.pro}
 if(S.tool!=='USD'&&S.tool!=='UNDA')S.tool='USD';if(['6','2','0','c'].indexOf(String(S.uR))<0)S.uR='6';S.uR=String(S.uR);if(S.uSv!=='max')S.uSv='min';
-function uRv(){return S.uR==='c'?Math.max(-10,Math.min(15,+S.uRC||0)):+S.uR}if([6,10,20].indexOf(+S.uT)<0)S.uT=6;if(S.ins!=='c')S.ins='p';
+function uRv(){return S.uR==='c'?Math.max(-10,Math.min(15,+S.uRC||0)):+S.uR}if([6,10,20].indexOf(+S.uT)<0)S.uT=6;if(['b','f','m','c'].indexOf(S.ins)<0)S.ins='b';
 function pctv(){return S.pct==='c'?Math.max(1,Math.min(100,+S.pctC||0)):+S.pct}
 function $(id){return document.getElementById(id)}
 function num(v){v=+v;return isFinite(v)&&v>0?v:0}
@@ -560,8 +564,8 @@ function update(){
  $('exArt').className='ex'+(S.art.on?'':' off');$('exTut').className='ex'+(S.tut.on?'':' off');$('exTrip').className='ex'+(S.trip.on?'':' off');
  setSeg('gdSeg',S.gD);setSeg('gaSeg',S.gA);setSeg('scSeg',S.scope);setSeg('pctPick',S.pct);$('pctBox').style.display=S.pct==='c'?'':'none';$('pctCus').textContent=S.pct==='c'?pctv()+'%':'自填';
  var tl=S.pro?S.tool:'self';$('toolW').style.display=S.pro?'':'none';setSeg('toolPick',tl);
- $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('paBox').style.display=(tl==='UNDA'||(tl==='USD'&&S.ins==='p'))?'':'none';
- setSeg('termSeg',S.uT);setSeg('insSeg',S.ins);setSeg('uRSeg',S.uR);setSeg('uSvSeg',S.uSv);$('uRBox').style.display=S.uR==='c'?'':'none';setSeg('psSeg',S.ps);
+ $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('insBox').style.display=tl==='self'?'none':'';$('faW').style.display=(S.ins==='b'||S.ins==='f')?'':'none';$('maW').style.display=(S.ins==='b'||S.ins==='m')?'':'none';$('fsW').style.display=S.ins==='b'?'':'none';
+ setSeg('termSeg',S.uT);setSeg('insSeg',S.ins);setSeg('uRSeg',S.uR);setSeg('uSvSeg',S.uSv);$('uRBox').style.display=S.uR==='c'?'':'none';
  $('toolWhy').innerHTML=tl==='self'?'':tl==='USD'?'規劃教育金，<b>父母的壽險很重要</b>：萬一父母發生事情，孩子還是有錢讀書。孩子最後沒用到的部分，還可以當父母的退休金。':'每月定期定額投資，同時有壽險保障，萬一父母發生事情，孩子還是有錢讀書；投資有賺有賠，不保本。';
  $('rW').style.display=tl==='self'?'':'none';
  $('selfOut').style.display=tl==='self'?'':'none';setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
@@ -659,34 +663,43 @@ function coiR(a,sx){return (sx==='男'?COIM:COIF)[cl(a,0,110)]||0}
 function uMulMin(a,sx){var t=UMUL[sx==='男'?'M':'F'][cl(a,0,110)];return (t[0]+t[1])/2}
 function nFee(y){return [.6,.35,.25,.15,.15][y-1]||0}
 function nDisc(T){return T>=5e5?.035:T>=3e5?.03:T>=2e5?.02:T>=15e4?.015:T>=1e5?.01:T>=6e4?.005:0}
-function undSim(P,n,r){var a0=Math.round(num(S.pa)||35),sx=S.ps,T=Math.min(P,a0<15?7500:24000),t=UMUL[sx==='男'?'M':'F'][cl(a0,0,110)],
+function undSim(P,n,r,a0,sx){a0=Math.round(a0);var T=Math.min(P,a0<15?7500:24000),t=UMUL[sx==='M'?'M':'F'][cl(a0,0,110)],
  lo=Math.round(T*(t[0]+t[1])/2/1e3)*1e3,hi=Math.round(T*t[1]/1e3)*1e3,Sv=S.uSv==='max'?hi:lo,av=0,fee=0,adm=0,ci=0;
- for(var y=1;y<=n;y++){var fr=nFee(y);fr=fr?Math.max(0,fr-nDisc(T)):0;av+=T*(1-fr)+(P-T)*0.95;fee+=T*fr+(P-T)*0.05;av-=1200;adm+=1200;var nar=Math.max(0,Sv-av),c=nar*coiR(a0+y-1,sx)*12/1e4;av-=c;ci+=c;if(av<0)av=0;av*=1+r/100}
+ for(var y=1;y<=n;y++){var fr=nFee(y);fr=fr?Math.max(0,fr-nDisc(T)):0;av+=T*(1-fr)+(P-T)*0.95;fee+=T*fr+(P-T)*0.05;av-=1200;adm+=1200;var nar=Math.max(0,Sv-av),c=nar*coiR(a0+y-1,sx==='M'?'男':'女')*12/1e4;av-=c;ci+=c;if(av<0)av=0;av*=1+r/100}
  return {av:av,Sv:Sv,lo:lo,hi:hi,T:T,fee:fee,adm:adm,ci:ci}}
 var TN={USD:'含壽險的美金分紅保單',UNDA:'含壽險的台幣投資型保單'};
+function insureds(K,a0,born){
+ if(S.ins==='c')return [{who:'小孩',sx:K.sx||'F',age:born?a0:0,sh:1,child:1}];
+ var fa=Math.round(num(S.fa)||35),ma=Math.round(num(S.ma)||33),fs=S.fs===''?.5:cl(+S.fs||0,0,100)/100;
+ if(S.ins==='f')return [{who:'爸爸',sx:'M',age:fa,sh:1}];
+ if(S.ins==='m')return [{who:'媽媽',sx:'F',age:ma,sh:1}];
+ return [{who:'爸爸',sx:'M',age:fa,sh:fs},{who:'媽媽',sx:'F',age:ma,sh:1-fs}].filter(function(x){return x.sh>0});
+}
 function toolPlan(R){
  var O={kids:[],usd:0,nt:0,mon:0,pre:0},iM=mi(),ur=uRv();
  for(var i=0;i<R.kids.length;i++){
   var kd=R.kids[i],K=S.kids[i],a0=a0of(K),born=!!K.born,Pp=prep(i,false,'post'),need18=needAt18(Pp),
-   cov=kd.S0*Math.pow(1+iM,Pp.N)+kd.pol,tgt=Math.max(0,need18-cov),Pr=prep(i,false,'pre'),pre=0,o={need18:need18,cov:cov,tgt:tgt,yr18:kd.yr18};
+   cov=kd.S0*Math.pow(1+iM,Pp.N)+kd.pol,tgt=Math.max(0,need18-cov),Pr=prep(i,false,'pre'),pre=0,o={need18:need18,cov:cov,tgt:tgt,yr18:kd.yr18},
+   L=insureds(K,a0,born),child=S.ins==='c',n=child?(born?18-a0:18):18-a0,st=child&&!born?Y0-a0:Y0;
   for(var m in Pr.W){pre=solve(Pr,0,0,0)||0;break}
-  o.pre=pre;O.pre+=pre;
-  if(S.tool==='UNDA'){var n=18-a0;o.n=n;var lo=0,hi=1e5;
-   if(tgt>0){while(undSim(hi,n,ur).av<tgt&&hi<1e9)hi*=2;for(var q=0;q<40;q++){var md=(lo+hi)/2;if(undSim(md,n,ur).av>=tgt)hi=md;else lo=md}}
-   o.P=tgt>0?Math.ceil(hi/1200)*1200:0;o.mon=o.P/12;var z=undSim(o.P,n,ur);o.z=z;
-   var scs=[6,2,0,-6];if(scs.indexOf(ur)<0)scs.unshift(ur);
-   o.sc=scs.map(function(r){return [r,undSim(o.P,n,r).av]});o.val=z.av;O.mon+=o.mon;O.nt+=o.P;o.dbE=Math.max(z.Sv,z.av);
+  o.pre=pre;O.pre+=pre;o.child=child;o.parts=[];o.n=n;o.nn=n;o.start=st;
+  if(S.tool==='UNDA'){
+   var scs=[6,2,0,-6];if(scs.indexOf(ur)<0)scs.unshift(ur);o.sc=scs.map(function(r){return [r,0]});o.P=0;o.val=0;o.fee=0;o.ci=0;o.adm=0;
+   for(var j=0;j<L.length;j++){var x=L[j],tj=tgt*x.sh,lo=0,hi=1e5;
+    if(tj>0){while(undSim(hi,n,ur,x.age,x.sx).av<tj&&hi<1e9)hi*=2;for(var q=0;q<40;q++){var md=(lo+hi)/2;if(undSim(md,n,ur,x.age,x.sx).av>=tj)hi=md;else lo=md}}
+    var P=tj>0?Math.ceil(hi/1200)*1200:0,z=undSim(P,n,ur,x.age,x.sx);
+    for(var k=0;k<scs.length;k++)o.sc[k][1]+=undSim(P,n,scs[k],x.age,x.sx).av;
+    o.parts.push({who:x.who,age:x.age,P:P,z:z});o.P+=P;o.val+=z.av;o.fee+=z.fee;o.ci+=z.ci;o.adm+=z.adm}
+   o.mon=o.P/12;O.mon+=o.mon;O.nt+=o.P;
   }else{
-   var term=+(K.uT||S.uT),par=S.ins==='p',age,sx,nn,st;
-   if(par){age=Math.round(num(S.pa)||35);sx=S.ps==='男'?'M':'F';nn=18-a0;st=Y0}
-   else{age=born?a0:0;sx=K.sx||'F';nn=born?18-a0:18;st=born?Y0:Y0-a0}
-   var d=PFT[term+sx+age];o.nn=nn;o.term=term;o.start=st;o.par=par;
-   if(!d||nn<1||nn>25){o.bad=1}else{
-    var mr=d[1][nn-1]/1000,lr=d[2][nn-1]/1000,gr=d[3][nn-1]/1000,dbM=0,dbY=1,u;
-    for(var y=0;y<nn;y++)if(d[4][y]>dbM){dbM=d[4][y];dbY=y+1}
-    o.usd=tgt>0?Math.ceil(tgt/FX.USD/mr/10)*10:0;u=o.usd*FX.USD/1000;o.nt=o.usd*FX.USD;o.mid=u*d[1][nn-1];o.low=u*d[2][nn-1];o.gua=u*d[3][nn-1];o.paid=o.usd*Math.min(term,nn)*FX.USD;
-    o.db1=u*d[4][0];o.dbM=u*dbM;o.dbY=dbY;o.db18=u*d[5][nn-1];o.db25=u*d[5][24];
-    o.face=o.usd/d[0]*10;o.val=o.mid;O.usd+=o.usd;O.nt+=o.nt}
+   var term=+(K.uT||S.uT);o.term=term;o.usd=0;o.mid=0;o.low=0;o.gua=0;o.paid=0;
+   for(var j2=0;j2<L.length;j2++){var y2=L[j2],d=PFT[term+y2.sx+y2.age];
+    if(!d||n<1||n>25){o.bad=1;break}
+    var mr=d[1][n-1]/1000,dbM=0,dbY=1,usd=tgt*y2.sh>0?Math.ceil(tgt*y2.sh/FX.USD/mr/10)*10:0,u=usd*FX.USD/1000;
+    for(var yy=0;yy<n;yy++)if(d[4][yy]>dbM){dbM=d[4][yy];dbY=yy+1}
+    o.parts.push({who:y2.who,age:y2.age,usd:usd,face:usd/d[0]*10,db1:u*d[4][0],dbM:u*dbM,dbY:dbY,db18:u*d[5][n-1],db25:u*d[5][24]});
+    o.usd+=usd;o.mid+=u*d[1][n-1];o.low+=u*d[2][n-1];o.gua+=u*d[3][n-1];o.paid+=usd*Math.min(term,n)*FX.USD}
+   if(!o.bad){o.nt=o.usd*FX.USD;o.val=o.mid;O.usd+=o.usd;O.nt+=o.nt}
   }
   o.Y=cov+(o.val||0);O.kids.push(o);
  }
@@ -697,41 +710,48 @@ function tools(R){
  var T=R.T;$('toolOut').innerHTML='';if(!T)return;
  var isU=S.tool==='UNDA',ur=uRv(),h='';
  if(T.kids.length>1)h+='<div class="big"><small>全家合計・'+TN[S.tool]+'</small><strong>'+(isU?'每月約 '+yuan(T.mon):'年繳約 US$ '+fmt(T.usd))+'</strong><em>'+(isU?'存到每個孩子 18 歲':'約台幣 '+yuan(T.nt)+'（以美元 '+FX.USD+' 換算）')+'</em></div>';
- for(var i=0;i<T.kids.length;i++){var o=T.kids[i];
+ for(var i=0;i<T.kids.length;i++){var o=T.kids[i],pp=o.parts,two=pp.length>1;
   h+='<div class="tk"><h3>'+(S.n>1?kname(i)+'・':'')+o.yr18+' 年 18 歲</h3>';
   if(o.tgt<=0){h+='<p class="bigP">已有的準備已經夠了，不用另外存</p></div>';continue}
-  if(isU){var z=o.z;
-   h+='<div class="bigP">每月約<strong>'+yuan(o.mon)+'</strong>年繳 '+yuan(o.P)+'・存 '+o.n+' 年</div>'+
-    '<div class="peak" style="text-align:center">萬一父母發生事情，家人可領約 <b>'+wan(z.Sv)+'</b><br><small>保額與帳戶價值取較高的；這個保費，保額可以設 '+wan(z.lo)+'～'+wan(z.hi)+'</small></div>'+
-    '<table class="tbl"><tr><th>假設投資報酬率</th><th>18 歲時帳戶價值</th><th>達成目標</th></tr>';
+  if(isU){
+   h+='<div class="bigP">每月約<strong>'+yuan(o.mon)+'</strong>年繳 '+yuan(o.P)+'・存 '+o.n+' 年</div>';
+   h+='<table class="tbl"><tr><th>被保險人</th><th>每月</th><th>保額</th></tr>';
+   for(var j=0;j<pp.length;j++){var x=pp[j];h+='<tr><td>'+x.who+'（'+x.age+' 歲）<br><small style="color:var(--mut)">可設 '+wan(x.z.lo)+'～'+wan(x.z.hi)+'</small></td><td>'+fmt(x.P/12)+'</td><td>'+wan(x.z.Sv)+'</td></tr>'}
+   h+='</table>';
+   if(!o.child){h+='<div class="peak" style="text-align:center">';for(var j1=0;j1<pp.length;j1++)h+='萬一'+pp[j1].who+'發生事情，家人可領約 <b>'+wan(pp[j1].z.Sv)+'</b><br>';h+='<small>保額與帳戶價值取較高的</small></div>'}
+   h+='<table class="tbl"><tr><th>假設投資報酬率</th><th>18 歲時帳戶價值</th><th>達成目標</th></tr>';
    for(var k=0;k<o.sc.length;k++){var sc=o.sc[k],on=sc[0]===ur;h+='<tr'+(on?' style="font-weight:700"':'')+'><td>'+sc[0]+'%'+(on?'（用這個算）':'')+'</td><td>'+wan(sc[1])+'</td><td>'+pc(sc[1],o.tgt)+'</td></tr>'}
    h+='</table><table class="tbl"><tr><th>'+o.n+' 年合計（已扣除）</th><th></th><th>金額</th></tr>'+
     '<tr><td>累計繳的保費</td><td></td><td>'+wan(o.P*o.n)+'</td></tr>'+
-    '<tr><td>前置費用<br><small style="color:var(--mut)">目標保費前 5 年＋超額保費 5%</small></td><td></td><td>'+wan(z.fee)+'</td></tr>'+
-    '<tr><td>保險成本<br><small style="color:var(--mut)">壽險保障的費用</small></td><td></td><td>'+wan(z.ci)+'</td></tr>'+
-    '<tr><td>保單管理費<br><small style="color:var(--mut)">每月 100 元</small></td><td></td><td>'+wan(z.adm)+'</td></tr></table>';
-  }else if(o.bad){h+='<p class="warn2">這個年齡不在建議書可試算範圍，請用正式建議書試算</p>'}
+    '<tr><td>前置費用<br><small style="color:var(--mut)">目標保費前 5 年＋超額保費 5%</small></td><td></td><td>'+wan(o.fee)+'</td></tr>'+
+    '<tr><td>保險成本<br><small style="color:var(--mut)">壽險保障的費用</small></td><td></td><td>'+wan(o.ci)+'</td></tr>'+
+    '<tr><td>保單管理費<br><small style="color:var(--mut)">每張每月 100 元</small></td><td></td><td>'+wan(o.adm)+'</td></tr></table>';
+  }else if(o.bad){h+='<p class="warn2">這個年齡不在建議書可試算範圍（20～55 歲），請用正式建議書試算</p>'}
   else{
    h+='<div class="seg sm" id="ktSeg'+i+'" data-kid="'+i+'" style="margin:2px 0 8px">'+[6,10,20].map(function(t){return '<button data-v="'+t+'"'+(t===o.term?' class="on"':'')+'>繳 '+t+' 年</button>'}).join('')+'</div>';
-   h+='<div class="bigP">年繳約<strong>US$ '+fmt(o.usd)+'</strong>約 '+yuan(o.nt)+'・繳 '+o.term+' 年（'+o.start+'～'+(o.start+o.term-1)+' 年）</div>'+
-    '<table class="tbl"><tr><th>18 歲時解約可領</th><th>預估金額</th><th>達成目標</th></tr>'+
+   h+='<div class="bigP">年繳約<strong>US$ '+fmt(o.usd)+'</strong>約 '+yuan(o.nt)+'・繳 '+o.term+' 年（'+o.start+'～'+(o.start+o.term-1)+' 年）</div>';
+   if(two){h+='<table class="tbl"><tr><th>被保險人</th><th>年繳</th><th>保額</th></tr>';for(var j3=0;j3<pp.length;j3++){var x3=pp[j3];h+='<tr><td>'+x3.who+'（'+x3.age+' 歲）</td><td>US$ '+fmt(x3.usd)+'</td><td>US$ '+(Math.round(x3.face*10)/10)+' 萬</td></tr>'}h+='</table>'}
+   h+='<table class="tbl"><tr><th>18 歲時解約可領</th><th>預估金額</th><th>達成目標</th></tr>'+
     '<tr style="font-weight:700"><td>中分紅（假設 5.5%）</td><td>'+wan(o.mid)+'</td><td>'+pc(o.mid,o.tgt)+'</td></tr>'+
     '<tr><td>較低紅利（假設 3%）</td><td>'+wan(o.low)+'</td><td>'+pc(o.low,o.tgt)+'</td></tr>'+
     '<tr><td>保證部分（紅利為 0）</td><td>'+wan(o.gua)+'</td><td>'+pc(o.gua,o.tgt)+'</td></tr>'+
     '<tr><td>累計繳的保費</td><td>'+wan(o.paid)+'</td><td></td></tr></table>';
-   if(o.par)h+='<div class="peak"><b style="display:block;text-align:center;margin-bottom:4px">萬一父母發生事情，留給孩子的錢</b>'+
-     '<table class="tbl" style="margin-top:0"><tr><td>第 1 年</td><td>保證約 '+wan(o.db1)+'</td></tr>'+
-     (o.dbY>1?'<tr><td>第 '+o.dbY+' 年起（繳完後）</td><td>保證約 <b>'+wan(o.dbM)+'</b></td></tr>':'')+
-     '<tr><td>孩子 18 歲時</td><td>預估約 <b>'+wan(o.db18)+'</b></td></tr>'+
-     '<tr><td>第 25 年（不解約）</td><td>預估約 <b>'+wan(o.db25)+'</b></td></tr></table>'+
+   if(!o.child){
+    var hd='<tr><th></th>'+pp.map(function(x){return '<th>'+x.who+'</th>'}).join('')+'</tr>',
+     row=function(lab,f){return '<tr><td>'+lab+'</td>'+pp.map(function(x){return '<td>'+f(x)+'</td>'}).join('')+'</tr>'};
+    h+='<div class="peak"><b style="display:block;text-align:center;margin-bottom:4px">萬一'+pp.map(function(x){return x.who}).join('或')+'發生事情，留給孩子的錢</b>'+
+     '<table class="tbl" style="margin-top:0">'+(two?hd:'')+row('第 1 年（保證）',function(x){return wan(x.db1)})+
+     row('繳完後（保證）',function(x){return '<b>'+wan(x.dbM)+'</b>'})+row('孩子 18 歲時（預估）',function(x){return '<b>'+wan(x.db18)+'</b>'})+
+     row('第 25 年（預估，不解約）',function(x){return '<b>'+wan(x.db25)+'</b>'})+'</table>'+
      '<small style="display:block;text-align:center;margin-top:4px">前幾年保障較少，繳完後變大；「預估」含紅利（中分紅），非保證。教育金沒用完繼續留著，保障也會留給孩子。</small></div>';
-   h+='<p class="bigP" style="margin-top:6px">被保險人：'+(o.par?'父母（'+Math.round(num(S.pa)||35)+' 歲'+S.ps+'）':'小孩'+(S.kids[i].born?'':'（出生後投保）'))+'・保額約 US$ '+(Math.round(o.face*10)/10)+' 萬</p>';
+   }
+   h+='<p class="bigP" style="margin-top:6px">被保險人：'+(o.child?'小孩'+(S.kids[i].born?'':'（出生後投保）'):pp.map(function(x){return x.who+'（'+x.age+' 歲）'}).join('、'))+(two?'':'・保額約 US$ '+(Math.round(pp[0].face*10)/10)+' 萬')+'</p>';
    if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議在上方改短年期</p>';
   }
   if(o.pre>0)h+='<p class="bigP" style="margin-top:6px">18 歲前的費用（幼兒園～高中、遊學）另外每月約 <b>'+yuan(o.pre)+'</b></p>';
   h+='</div>';
  }
- if(T.kids.length>1)h+='<p class="why">每個孩子各一張；金額不一樣，是因為離 18 歲的時間長短不同，每個孩子都會準備到自己讀書要用的錢。</p>';
+ if(T.kids.length>1)h+='<p class="why">每個孩子各自準備；金額不一樣，是因為離 18 歲的時間長短不同，每個孩子都會準備到自己讀書要用的錢。</p>';
  h+='<div class="note">'+(isU?'投資型保單的投資報酬率為假設值，非保證，可能為負，不保本；前幾年前置費用較高，提早解約不利。帳戶價值已扣除前置費用、保險成本與管理費，依公司建議書的費用結構估算，以正式建議書為準。'
   :'分紅保險的保單紅利非保證，可能為零；表中「保證部分」為紅利為零時的解約金與身故保障。本試算依公司建議書（試算日 115/06/30）的數字，以保額 10 萬美元的比例換算，實際保費、保額與給付以正式建議書為準。美元保單有匯率變動，台幣金額僅供參考。')+
   ' 這是終身壽險，不會在 18 歲自動給付；用錢時可部分解約或保單借款，解約後保障會跟著減少；提前解約可能領回少於所繳保費。孩子沒用到的部分可以繼續留著，當父母的退休金。已存的錢以定存 1.5% 估。</div>';
@@ -748,7 +768,7 @@ function summary(R){
    else if(o.bad){L='<small>美金分紅保單</small><strong>請用建議書試算</strong>';Rt='<small>'+who+'</small><strong class="up">—</strong>'}
    else{L='<small>現在年繳（美金分紅保單，繳 '+o.term+' 年）</small><strong>US$ '+fmt(o.usd)+'</strong><small>約 '+yuan(o.nt)+'</small>';Rt='<small>'+who+'預估（中分紅，非保證）</small><strong class="up">'+wan(o.Y)+'</strong>'}
    h+='<div class="dl"><div>'+L+'</div><i>➜</i><div>'+Rt+'</div></div>';
-   if(o.tgt>0&&!o.bad){var dbt=S.tool==='UNDA'?'萬一父母發生事情，家人可領約 <b>'+wan(o.z.Sv)+'</b>':(o.par?'萬一父母發生事情，繳完後保證約 <b>'+wan(o.dbM)+'</b>，孩子 18 歲時預估約 <b>'+wan(o.db18)+'</b>':'');if(dbt)h+='<p class="tot">'+dbt+'</p>'}
+   if(o.tgt>0&&!o.bad&&!o.child){var dbt=o.parts.map(function(x){return '萬一'+x.who+'發生事情，'+(S.tool==='UNDA'?'家人可領約 <b>'+wan(x.z.Sv)+'</b>':'繳完後保證約 <b>'+wan(x.dbM)+'</b>、孩子 18 歲時預估約 <b>'+wan(x.db18)+'</b>')}).join('<br>');h+='<p class="tot">'+dbt+'</p>'}
    if(o.pre>0)h+='<p class="tot">18 歲前的費用另外每月約 <b>'+yuan(o.pre)+'</b></p>';
   }else h+='<div class="dl"><div><small>現在每月存</small><strong>'+yuan(k.C)+'</strong></div><i>➜</i><div><small>'+who+'準備好</small><strong class="up">'+wan(k.Y)+'</strong></div></div>'}
  if(S.n>1)h+='<p class="why">每個孩子要存的金額不一樣，是因為離 18 歲的時間長短不同；每個孩子都會準備到自己讀書要用的錢。</p>';
