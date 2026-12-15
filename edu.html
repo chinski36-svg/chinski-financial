@@ -173,7 +173,78 @@ summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-heigh
 details ol{margin:8px 0 0;padding-left:20px}
 details li{margin-bottom:6px;word-break:break-all}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+
+.cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
+.cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
+.cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
+.cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+html.pro .cta{display:none}
+html.pro .me{display:none!important}
+.repbox{display:none;margin-top:18px;border:2px dashed var(--sand);border-radius:16px;padding:6px 14px 16px}
+html.pro .repbox{display:block}
+.repbox .lb2{text-align:center;font-weight:900;font-size:17px;color:var(--deep);margin:10px 0 0}
+input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:18px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none}
+.pdf{display:block;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
+.repbox small{display:block;text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
+.hint{display:block;margin:8px auto 0;border:0;background:none;color:var(--acc);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;min-height:36px}
+#report{display:none}
+#report.cap{display:block;position:absolute;left:-10000px;top:0;width:794px;padding:34px 38px 30px;background:#fff;color:#2a1626;font-size:11pt;line-height:1.55}
+.ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(42,22,38,.82);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+.ov.on{display:block}
+.ovin{max-width:620px;margin:0 auto;text-align:center;color:#fff}
+.ovin p{margin:4px 0 10px;font-weight:700}
+.ovin img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;-webkit-touch-callout:default}
+.ovb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px;margin-top:12px}
+.ovb button,.ovb a{min-height:52px;line-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;background:#fff;color:#6f1f5b;display:block}
+.ovb .sh{background:#06c755;color:#fff;grid-column:1/-1}
+.busy{display:none;position:fixed;left:50%;top:45%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);background:rgba(42,22,38,.9);color:#fff;padding:14px 22px;border-radius:14px;z-index:60;font-weight:700}
+.busy.on{display:block}
+@media print{
+ @page{size:A4;margin:14mm 14mm 16mm}
+ html,body{background:#fff!important}
+ body>*{display:none!important}
+ #report{display:block!important;position:static!important;color:#2a1626;font-size:10pt;line-height:1.5;zoom:.86;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+#report{font-family:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif}
+#report .cover{position:relative;background:linear-gradient(135deg,#a3388a 0%,#5e1a50 60%,#3a0f32 100%);color:#fff;border-radius:16px;padding:18px 22px;overflow:hidden;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+#report .cover .stars{position:absolute;right:30px;top:10px;width:120px;height:60px;opacity:.9}
+#report .cover .ic{width:62px;height:62px;-webkit-box-flex:0;flex:none;margin-right:14px}
+#report .cover small{display:block;color:#f3d2ea;font-size:9.5pt;letter-spacing:.15em}
+#report .cover h1{margin:2px 0 0;font-size:21pt;font-weight:900;color:#fff;line-height:1.2}
+#report .cover h1 em{font-style:normal;color:#ffd98a}
+#report .cover p{margin:4px 0 0;font-size:9.5pt;color:#f3d2ea}
+#report .basic{display:-webkit-box;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;margin-top:10px;background:#f8e6f2;border-radius:12px;padding:8px 12px;font-size:9.5pt;color:#4a3846}
+#report .basic span{padding:1px 14px 1px 0}
+#report .basic b{color:#6f1f5b}
+#report h3{font-size:12pt;color:#6f1f5b;margin:14px 0 7px;font-weight:900}
+#report h3 i{display:inline-block;width:18px;height:4px;background:#d9a43a;border-radius:2px;vertical-align:middle;margin-right:8px}
+#report table{width:100%;border-collapse:collapse;font-size:9.3pt}
+#report th{background:#f8e6f2;color:#6f1f5b;font-weight:700;padding:5px 6px;text-align:center;font-size:8.8pt}
+#report td{padding:5px 6px;border-bottom:1px solid #efdeea;text-align:center}
+#report td:first-child,#report th:first-child{text-align:left}
+#report td b{color:#6f1f5b}
+#report .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);grid-gap:9px;margin-bottom:6px}
+#report .stat{border:1px solid #efdeea;border-radius:12px;padding:8px 12px;background:#fff}
+#report .stat small{display:block;color:#6b5866;font-size:8.8pt}
+#report .stat strong{display:block;font-size:17pt;font-weight:900;color:#6f1f5b;line-height:1.2}
+#report .stat.pk{background:#fff8ea;border-color:#ecd9b0;font-size:9pt}
+#report .chart svg{display:block;width:100%;height:auto}
+#report .lgd{text-align:center;font-size:8.5pt;color:#6b5866}
+#report .lgd i{display:inline-block;width:12px;height:9px;border-radius:2px;margin:0 4px 0 10px}
+#report .db{background:#fff8ea;border:1px solid #ecd9b0;border-radius:12px;padding:6px 10px}
+#report .db th{background:transparent;border-bottom:1px solid #ecd9b0}
+#report .bars{margin-top:4px}
+#report .bars .bh{font-size:10pt}
+#report .bar{grid-template-columns:80px minmax(0,1fr) 80px;margin-top:6px}
+#report .bar .bt{height:20px}
+#report .bar b{font-size:10.5pt}
+#report .msg2{margin-top:12px;background:#6f1f5b;color:#fff;border-radius:14px;padding:12px 16px;text-align:center;font-weight:700;font-size:11.5pt}
+#report .asm{margin-top:10px;font-size:8.5pt;color:#6b5866;background:#f8e6f2;border-radius:10px;padding:7px 10px}
+#report .srcs{font-size:7.3pt;line-height:1.35;color:#8a7886;margin:0;padding-left:14px;-webkit-columns:2;columns:2;-webkit-column-gap:16px;column-gap:16px}
+#report .srcs li{margin-bottom:1px;word-break:break-all;-webkit-column-break-inside:avoid;break-inside:avoid}
+#report .ft{margin-top:8px;border-top:1px solid #efdeea;padding-top:5px;font-size:8pt;color:#6b5866;display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between}
 </style>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
 </head>
 <body>
 <header>
@@ -356,11 +427,29 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
     </ol>
     <p style="margin:8px 0 0">以上為公開資料的平均值或代表學校的收費，實際費用依各校公告、科系與生活方式而不同。</p>
   </details>
+  <div class="cta">
+    <b>想知道可以怎麼準備？</b>
+    <p>每個家庭的情況不一樣，歡迎跟我聊聊，一起看看適合的做法。</p>
+    <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
+  </div>
+  <div class="repbox">
+    <div class="lb2">產出報告給客戶</div>
+    <label for="cName">客戶稱呼（可不填）</label>
+    <input type="text" id="cName" data-k="cName" placeholder="例如：王小姐">
+    <label for="adv">顧問姓名（可不填）</label>
+    <input type="text" id="adv" data-k="adv" placeholder="例如：連汝卿">
+    <button class="pdf" id="imgBtn">產出報告圖片</button>
+    <small>產出一張圖片，可以直接用 LINE 傳給客戶</small>
+    <button class="hint" id="pdfBtn">要列印或存 PDF，請按這裡</button>
+  </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
 
-<footer>本試算僅供參考，實際費用依學校公告為準<br>報酬率、匯率皆為假設值，非保證<br>Chinski 汝卿團隊</footer>
+<footer>本試算僅供參考，實際費用依學校公告為準<br>報酬率、匯率皆為假設值，非保證<span class="me"><br>Chinski 汝卿團隊</span></footer>
 </div>
+<div id="report"></div>
+<div class="busy" id="busy">報告製作中…</div>
+<div class="ov" id="imgOv"><div class="ovin"><p>長按圖片可以儲存或分享</p><img id="repImg" alt="子女教育基金規劃報告"><div class="ovb"><button class="sh" id="shareImg">分享／用 LINE 傳給客戶</button><a id="dlImg" href="#" download="report.png">下載圖片</a><button id="closeOv">關閉</button></div></div></div>
 
 <script>
 (function(){
@@ -377,14 +466,14 @@ var AB={
 function kidDef(){return {uT:0,sx:'F',born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
 var DEF={step:0,n:1,tab:0,kids:[kidDef(),kidDef(),kidDef()],
  art:{on:0,m:3000,a:4,b:12},tut:{on:0,m:5000,a:12,b:17},trip:{on:0,w:15,a:16},
- gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0};
+ gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0,cName:'',adv:''};
 DEF.kids[1].age=0;DEF.kids[1].born=0;DEF.kids[1].wait=2;DEF.kids[2].born=0;DEF.kids[2].wait=4;
 var KEY='eduV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-var qs=location.search||'';if(/[?&]pro=1/.test(qs))S.pro=1;if(/[?&]pro=0/.test(qs))S.pro=0;
+S.pro=window.CHINSKI_PRO?1:0;
 function PRO(){return !!S.pro}
 if(S.tool!=='USD'&&S.tool!=='UNDA')S.tool='USD';if(['6','2','0','c'].indexOf(String(S.uR))<0)S.uR='6';S.uR=String(S.uR);if(S.uSv!=='max')S.uSv='min';
 function uRv(){return S.uR==='c'?Math.max(-10,Math.min(15,+S.uRC||0)):+S.uR}if([6,10,20].indexOf(+S.uT)<0)S.uT=6;if(['b','f','m','c'].indexOf(S.ins)<0)S.ins='b';
@@ -589,7 +678,7 @@ function need(){
   if(!order.length)h+='<tr><td colspan="3" style="color:var(--mut)">明年起沒有要付的費用</td></tr>';
  }
  h+='<tr class="sum"><td>合計（今天的錢）</td><td></td><td>'+wan(tToday)+'</td></tr>';
- $('o_stg').innerHTML=h;$('o_today').textContent=wan(tToday);$('o_fut').textContent=wan(tFut);
+ $('o_stg').innerHTML=h;NEEDV={today:tToday,fut:tFut};$('o_today').textContent=wan(tToday);$('o_fut').textContent=wan(tFut);
  var lg='';if(S.n>1)for(var q=0;q<S.n;q++)lg+='<span><i style="background:'+COL[q]+'"></i>'+kname(q)+'</span>';
  $('o_leg').innerHTML=lg;$('o_leg').style.display=S.n>1?'':'none';
  chart(years,minY,maxY);
@@ -784,11 +873,89 @@ function summary(R){
  $('o_assume').innerHTML='試算假設：'+(T?(S.tool==='UNDA'?'台幣投資型保單假設投資報酬率 '+uRv()+'%（非保證，可能為負）；':'美金分紅保單以中分紅（假設 5.5%）估算，紅利非保證；')+'已存的錢以定存 ':'報酬率每年 ')+rate()+'%、國內學費每年漲 '+S.gD+'%、國外 '+S.gA+'%，皆為假設值，非保證；匯率以臺灣銀行 2026/12/15 牌告換算，會變動。本試算僅供參考，實際費用依學校公告為準。';
 }
 
+/* ---------- 報告 ---------- */
+var NEEDV={today:0,fut:0};
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function stageCell(K,cat,a0){var end={k:5,e:11,j:14,h:17}[cat];if(end!=null&&end<a0+1)return '<span style="color:#8a7886">已讀完</span>';
+ if(cat==='k'&&K.k==='none')return '不讀';if((cat==='u'&&K.u==='none')||(cat==='g'&&(K.g==='none'||K.u==='none')))return '不讀';return stageDesc(K,cat)}
+function buildReport(){
+ var R=plan();R.T=S.pro?toolPlan(R):null;var T=R.T,d=new Date(),ds=d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate(),i,j;
+ var nm=String(S.cName||'').replace(/^\s+|\s+$/g,''),adv=String(S.adv||'').replace(/^\s+|\s+$/g,'');
+ var star=function(x,y,r){return '<path d="M'+x+' '+(y-r)+'L'+(x+r*.22)+' '+(y-r*.22)+'L'+(x+r)+' '+y+'L'+(x+r*.22)+' '+(y+r*.22)+'L'+x+' '+(y+r)+'L'+(x-r*.22)+' '+(y+r*.22)+'L'+(x-r)+' '+y+'L'+(x-r*.22)+' '+(y-r*.22)+'Z" fill="#fff"/>'};
+ var h='<div class="cover"><svg class="stars" viewBox="0 0 120 60">'+star(14,16,7)+star(70,10,4)+star(104,34,6)+star(46,46,3.5)+'</svg>'+
+  '<svg class="ic" viewBox="0 0 64 64"><path d="M20 36v8c0 3 5.5 6 12 6s12-3 12-6v-8l-12 5z" fill="#d18f2c"/><path d="M32 22l24 9-24 9-24-9z" fill="#f2bd5c"/><path d="M50 33.3v11" stroke="#d18f2c" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="46" r="2.4" fill="#d18f2c"/><path d="M32 22v-8" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 16c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 15c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>'+
+  '<div class="tt"><small>EDUCATION FUND REPORT</small><h1>'+(nm?'<em>'+esc(nm)+'</em> 的':'')+'子女教育基金規劃報告</h1><p>製作日期 '+ds+(adv?'　｜　顧問 '+esc(adv):'')+'<span class="me">　｜　Chinski 汝卿團隊</span></p></div></div>';
+ h+='<div class="basic">';
+ for(i=0;i<S.n;i++){var K=S.kids[i];h+='<span>'+kname(i)+' <b>'+(K.born?a0of(K)+' 歲':'預計 '+(-a0of(K))+' 年後出生')+'</b></span>'}
+ h+='<span>準備 <b>'+pctv()+'%</b></span><span>支付範圍 <b>'+(S.scope==='all'?'明年起全部':'大學以後＋遊學')+'</b></span></div>';
+ // 讀書規劃
+ h+='<h3><i></i>孩子的讀書規劃</h3><table><tr><th>孩子</th><th>幼兒園</th><th>國小</th><th>國中</th><th>高中</th><th>大學</th><th>研究所</th></tr>';
+ for(i=0;i<S.n;i++){var K2=S.kids[i],a=a0of(K2);h+='<tr><td><b>'+kname(i)+'</b></td>';['k','e','j','h','u','g'].forEach(function(c){h+='<td>'+stageCell(K2,c,a)+'</td>'});h+='</tr>'}
+ h+='</table>';
+ var ex=[];if(S.art.on)ex.push('才藝每月 '+fmt(num(S.art.m))+' 元');if(S.tut.on)ex.push('補習每月 '+fmt(num(S.tut.m))+' 元');if(S.trip.on)ex.push('出國遊學 '+num(S.trip.w)+' 萬');
+ if(ex.length)h+='<p style="font-size:9pt;color:#6b5866;margin:4px 0 0">其他花費：'+ex.join('、')+'</p>';
+ // 需要多少
+ h+='<h3><i></i>總共需要多少</h3><div class="two"><div class="stat"><small>今天的錢</small><strong>'+wan(NEEDV.today)+'</strong></div><div class="stat"><small>加上學費上漲，未來要準備</small><strong>'+wan(NEEDV.fut)+'</strong></div><div class="stat pk">'+$('o_peak').innerHTML+'</div></div>';
+ if(S.n>1){h+='<div class="lgd">';for(i=0;i<S.n;i++)h+='<i style="background:'+COLH[i]+'"></i>'+kname(i);h+='</div>'}
+ h+='<div class="chart">'+$('o_chart').innerHTML+'</div>';
+ // 怎麼準備
+ h+='<h3><i></i>'+(T?'用'+TN[S.tool]+'準備':'每月怎麼存')+'</h3>';
+ if(!T){h+='<table><tr><th>孩子</th><th>每月存</th><th>存到</th><th>18 歲時準備好</th></tr>';
+  for(i=0;i<R.kids.length;i++){var k=R.kids[i];h+='<tr><td><b>'+kname(i)+'</b></td><td><b>'+yuan(k.C)+'</b></td><td>'+k.yr18+' 年</td><td><b>'+wan(k.Y)+'</b></td></tr>'}
+  h+='</table><p style="font-size:9pt;color:#6b5866;margin:4px 0 0">報酬率假設每年 '+rate()+'%（非保證）。</p>'}
+ else if(S.tool==='UNDA'){var ur=uRv();h+='<table><tr><th>孩子</th><th>每月</th><th>存幾年</th>';T.kids[0].sc.forEach(function(sc){h+='<th>'+sc[0]+'%</th>'});h+='</tr>';
+  for(i=0;i<T.kids.length;i++){var o=T.kids[i];h+='<tr><td><b>'+kname(i)+'</b></td><td><b>'+yuan(o.mon)+'</b></td><td>'+o.n+' 年</td>';o.sc.forEach(function(sc){h+='<td>'+(sc[0]===ur?'<b>'+wan(sc[1])+'</b>':wan(sc[1]))+'</td>'});h+='</tr>'}
+  h+='</table><p style="font-size:9pt;color:#6b5866;margin:4px 0 0">表中為孩子 18 歲時的帳戶價值（已扣除前置費用、保險成本、管理費），以 '+ur+'% 計算每月金額；投資報酬率為假設值，非保證，可能為負，不保本。</p>'}
+ else{h+='<table><tr><th>孩子</th><th>年繳</th><th>繳費</th><th>18 歲時 中分紅</th><th>較低紅利</th><th>保證部分</th></tr>';
+  for(i=0;i<T.kids.length;i++){var o2=T.kids[i];if(o2.bad){h+='<tr><td><b>'+kname(i)+'</b></td><td colspan="5">請以正式建議書試算</td></tr>';continue}
+   h+='<tr><td><b>'+kname(i)+'</b></td><td><b>US$ '+fmt(o2.usd)+'</b><br><small>約 '+yuan(o2.nt)+'</small></td><td>'+o2.term+' 年</td><td><b>'+wan(o2.mid)+'</b></td><td>'+wan(o2.low)+'</td><td>'+wan(o2.gua)+'</td></tr>'}
+  h+='</table><p style="font-size:9pt;color:#6b5866;margin:4px 0 0">表中為孩子 18 歲時解約可領的預估金額；中分紅假設 5.5%、較低紅利假設 3%，保單紅利非保證，可能為零。</p>'}
+ // 萬一
+ if(T&&S.ins!=='c'){var rows='';
+  for(i=0;i<T.kids.length;i++){var o3=T.kids[i];if(o3.bad||o3.tgt<=0)continue;
+   o3.parts.forEach(function(x){rows+='<tr><td>'+kname(i)+'・'+x.who+'（'+x.age+' 歲）</td>'+(S.tool==='UNDA'?'<td><b>'+wan(x.z.Sv)+'</b></td>':'<td>'+wan(x.db1)+'</td><td><b>'+wan(x.dbM)+'</b></td><td><b>'+wan(x.db18)+'</b></td>')+'</tr>'})}
+  if(rows)h+='<h3><i></i>萬一父母發生事情，留給孩子的錢</h3><div class="db"><table><tr><th>保單</th>'+(S.tool==='UNDA'?'<th>身故保障（保額與帳戶價值取較高）</th>':'<th>第 1 年（保證）</th><th>繳完後（保證）</th><th>孩子 18 歲時（預估）</th>')+'</tr>'+rows+'</table>'+
+   (S.tool==='UNDA'?'':'<p style="font-size:8.5pt;color:#6b5866;margin:4px 0 0">前幾年保障較少，繳完後變大；「預估」含紅利，非保證。教育金沒用完繼續留著，保障也會留給孩子，也可以當父母的退休金。</p>')+'</div>'}
+ h+='<h3><i></i>準備前後比一比</h3><div class="bars">'+$('o_bars').innerHTML+'</div>';
+ h+='<div class="msg2">先從現在存得起的金額開始，之後收入增加時，我會定期跟您聯絡，一起調整。</div>';
+ h+='<div class="asm">'+$('o_assume').innerHTML+(T?' 保費、保額與給付以正式建議書為準；這是終身壽險，不會在 18 歲自動給付，用錢時可部分解約或保單借款，解約後保障會減少。':'')+'</div>';
+ var src=document.querySelector('details ol');
+ h+='<h3><i></i>資料出處</h3><ol class="srcs">'+(src?src.innerHTML:'')+'</ol>';
+ h+='<div class="ft"><span>本試算僅供參考，實際費用依學校公告為準。</span><span>報酬率、紅利、匯率皆為假設值，非保證</span></div>';
+ $('report').innerHTML=h;
+ return '子女教育基金規劃報告'+(nm?'-'+nm:'')+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate();
+}
+var H2C='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',IMG=null;
+function loadH2C(cb){if(window.html2canvas)return cb();var sc=document.createElement('script');sc.src=H2C;sc.onload=function(){cb()};sc.onerror=function(){cb('err')};document.head.appendChild(sc)}
+function makeImg(){
+ var name=buildReport();
+ $('busy').className='busy on';
+ loadH2C(function(err){
+  if(err||!window.html2canvas){$('busy').className='busy';alert('網路不穩，請再按一次');return}
+  var el=$('report');el.className='cap';
+  var go2=function(){window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false}).then(function(cv){
+   el.className='';$('busy').className='busy';
+   var url=cv.toDataURL('image/png');IMG={url:url,name:name+'.png'};
+   $('repImg').src=url;$('dlImg').href=url;$('dlImg').setAttribute('download',name+'.png');
+   $('shareImg').style.display=(navigator.share?'':'none');
+   $('imgOv').className='ov on';
+  })['catch'](function(){el.className='';$('busy').className='busy';alert('產出失敗，請再試一次')})};
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(go2,60)});else setTimeout(go2,200);
+ });
+}
+function shareImg(){
+ if(!IMG)return;
+ try{var b=atob(IMG.url.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  var f=new File([a],IMG.name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'子女教育基金規劃報告'})['catch'](function(){});return}
+ }catch(e){}
+ alert('這台裝置不支援直接分享，請長按圖片儲存後再傳');
+}
 function dots(){var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}$('dots').innerHTML=h}
 function go(n){S.step=Math.max(0,Math.min(steps.length-1,n));for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');update();try{window.scrollTo(0,0)}catch(e){}}
 
 kidBoxHTML();stagesHTML();
-document.addEventListener('input',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;setP(k,t.value===''?'':+t.value);update()});
+document.addEventListener('input',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;setP(k,t.type==='text'?t.value:(t.value===''?'':+t.value));update()});
 document.addEventListener('click',function(e){
  var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
  if(!t||t===document)return;
@@ -798,6 +965,10 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-next')){go(S.step+1);return}
  if(t.hasAttribute('data-prev')){go(S.step-1);return}
  if(t.id==='copyBtn'){var f=['k','e','j','h','u','uc','ut','ul','g','gc','gt','gl'];for(var i=0;i<S.n;i++){if(i===S.tab)continue;for(var j=0;j<f.length;j++)S.kids[i][f[j]]=K[f[j]]}t.textContent='已套用 ✓';setTimeout(update,900);save();return}
+ if(t.id==='imgBtn'){makeImg();return}
+ if(t.id==='closeOv'){$('imgOv').className='ov';return}
+ if(t.id==='shareImg'){shareImg();return}
+ if(t.id==='pdfBtn'){var ot=document.title;document.title=buildReport();setTimeout(function(){window.print();setTimeout(function(){document.title=ot},1500)},50);return}
  if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
  var pid=p.id;
