@@ -182,6 +182,8 @@ html.pro .cta{display:none}
 html.pro .me{display:none!important}
 .repbox{display:none;margin-top:18px;border:2px dashed var(--sand);border-radius:16px;padding:6px 14px 16px}
 html.pro .repbox{display:block}
+.key{margin-top:16px;background:var(--deep);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-size:15px;font-weight:700;line-height:1.6}
+#report .key2{margin-top:10px;background:#fff8ea;border:1px solid #ecd9b0;border-left:5px solid #d9a43a;border-radius:12px;padding:9px 14px;font-size:10.5pt;font-weight:700;color:#5e1a50;text-align:center}
 .proOnly{display:none}
 html.pro .proOnly{display:block}
 .lumpOut{background:var(--hi);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:14px;text-align:center;line-height:1.6}
@@ -354,6 +356,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   </div>
   <div id="pctBox"><label for="pctC">準備幾 %</label><div class="unit"><input type="number" id="pctC" inputmode="numeric" data-k="pctC"><span>%</span></div></div>
   <div id="toolW">
+    <div class="key">同樣是幫孩子存的錢，換一個地方放，一樣有機會成長，還多了一份保障。萬一爸媽發生事情，孩子的教育金還在，能更安心地陪孩子長大。</div>
     <span class="lb">想用什麼工具存？</span>
     <div class="tools" id="toolPick">
       <button data-v="USD"><b>含壽險的美金分紅保單</b><span>繳 6／10／20 年</span></button>
@@ -917,6 +920,7 @@ function summary(R){
    if(o.pre>0)h+='<p class="tot">18 歲前的費用另外每月約 <b>'+yuan(o.pre)+'</b></p>';
   }else h+='<div class="dl"><div><small>現在每月存</small><strong>'+yuan(k.C)+'</strong></div><i>➜</i><div><small>'+who+'準備好</small><strong class="up">'+wan(k.Y)+'</strong></div></div>'}
  if(S.n>1)h+='<p class="why">每個孩子要存的金額不一樣，是因為離 18 歲的時間長短不同；每個孩子都會準備到自己讀書要用的錢。</p>';
+ if(T)h='<div class="key" style="margin-top:10px">同樣是幫孩子存的錢，換一個地方放，一樣有機會成長，還多了一份保障。萬一爸媽發生事情，孩子的教育金還在，能更安心地陪孩子長大。</div>'+h;
  $('o_dl').innerHTML=h;
  if(T){$('o_tot').innerHTML=S.n>1?'全家合計'+(S.tool==='UNDA'?'每月 <b>'+yuan(T.mon)+'</b>':'年繳 <b>US$ '+fmt(T.usd)+'</b>（約 '+yuan(T.nt)+'）'):''}else
  $('o_tot').innerHTML=(S.n>1?'全家合計每月 <b>'+yuan(R.X)+'</b>':'')+(E>0?(S.n>1?'，':'')+'已在存 '+yuan(E)+'，'+(R.X>E?'還要多存 <b>'+yuan(R.X-E)+'</b>':'目前已足夠'):'');
@@ -941,6 +945,7 @@ function buildReport(){
  var h='<div class="cover"><svg class="stars" viewBox="0 0 120 60">'+star(14,16,7)+star(70,10,4)+star(104,34,6)+star(46,46,3.5)+'</svg>'+
   '<svg class="ic" viewBox="0 0 64 64"><path d="M20 36v8c0 3 5.5 6 12 6s12-3 12-6v-8l-12 5z" fill="#d18f2c"/><path d="M32 22l24 9-24 9-24-9z" fill="#f2bd5c"/><path d="M50 33.3v11" stroke="#d18f2c" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="46" r="2.4" fill="#d18f2c"/><path d="M32 22v-8" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 16c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 15c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>'+
   '<div class="tt"><small>EDUCATION FUND REPORT</small><h1>'+(nm?'<em>'+esc(nm)+'</em> 的':'')+'子女教育基金規劃報告</h1><p>製作日期 '+ds+(adv?'　｜　顧問 '+esc(adv):'')+'<span class="me">　｜　Chinski 汝卿團隊</span></p></div></div>';
+ if(T)h+='<div class="key2">同樣是幫孩子存的錢，換一個地方放，一樣有機會成長，還多了一份保障。萬一爸媽發生事情，孩子的教育金還在，能更安心地陪孩子長大。</div>';
  h+='<div class="basic">';
  for(i=0;i<S.n;i++){var K=S.kids[i];h+='<span>'+kname(i)+' <b>'+(K.born?a0of(K)+' 歲':'預計 '+(-a0of(K))+' 年後出生')+'</b></span>'}
  h+='<span>準備 <b>'+pctv()+'%</b></span><span>支付範圍 <b>'+(S.scope==='all'?'明年起全部':'大學以後＋遊學')+'</b></span></div>';
@@ -971,7 +976,7 @@ function buildReport(){
  if(T&&S.ins!=='c'){var rows='';
   for(i=0;i<T.kids.length;i++){var o3=T.kids[i];if(o3.bad||o3.tgt<=0)continue;
    o3.parts.forEach(function(x){rows+='<tr><td>'+kname(i)+'・'+x.who+'（'+x.age+' 歲）</td>'+(S.tool==='UNDA'?'<td><b>'+wan(x.z.Sv)+'</b></td>':'<td>'+wan(x.db1)+'</td><td><b>'+wan(x.dbM)+'</b></td><td><b>'+wan(x.db18)+'</b></td>')+'</tr>'})}
-  if(rows)h+='<h3><i></i>萬一父母發生事情，留給孩子的錢</h3><div class="db"><table><tr><th>保單</th>'+(S.tool==='UNDA'?'<th>身故保障（保額與帳戶價值取較高）</th>':'<th>第 1 年（保證）</th><th>繳完後（保證）</th><th>孩子 18 歲時（預估）</th>')+'</tr>'+rows+'</table>'+
+  if(rows)h+='<h3><i></i>萬一父母發生事情，留給孩子的錢</h3><p style="font-size:9.5pt;color:#5e1a50;font-weight:700;margin:-2px 0 6px">存教育金，也幫孩子把保障一起存好。</p><div class="db"><table><tr><th>保單</th>'+(S.tool==='UNDA'?'<th>身故保障（保額與帳戶價值取較高）</th>':'<th>第 1 年（保證）</th><th>繳完後（保證）</th><th>孩子 18 歲時（預估）</th>')+'</tr>'+rows+'</table>'+
    (S.tool==='UNDA'?'':'<p style="font-size:8.5pt;color:#6b5866;margin:4px 0 0">前幾年保障較少，繳完後變大；「預估」含紅利，非保證。教育金沒用完繼續留著，保障也會留給孩子，也可以當父母的退休金。</p>')+'</div>'}
  h+='<h3><i></i>準備前後比一比</h3><div class="bars">'+$('o_bars').innerHTML+'</div>';
  h+='<div class="msg2">先從現在存得起的金額開始，之後收入增加時，我會定期跟您聯絡，一起調整。</div>';
