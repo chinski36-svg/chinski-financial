@@ -119,10 +119,24 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tl .bar{position:relative;height:26px;border-radius:8px;background:var(--soft);overflow:hidden}
 .tl .bar i{position:absolute;top:0;bottom:0;left:0;display:-webkit-box;display:flex}
 .tl .bar i s{display:block;-webkit-box-flex:1;flex:1;background:var(--main);margin-right:2px}
-.tl .bar i s:last-child{margin-right:0;border-radius:0 8px 8px 0}
+.tl .bar i{border-radius:8px;overflow:hidden}
+.tl .bar i s:last-child{margin-right:0}
 .tl .bar u{position:absolute;top:0;bottom:0;left:0;background:var(--gold);text-decoration:none}
 .tl .lab{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
 .tl .lab b{color:var(--ink)}
+.lump{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;grid-gap:8px;align-items:center;margin-top:8px}
+.lump .unit input[type=number]{min-height:46px;font-size:18px;padding-right:34px}
+.lump .unit span{right:10px;font-size:13px}
+.lump .del{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mut);font-size:18px;cursor:pointer;line-height:1}
+.lhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) 40px;grid-gap:8px;font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+.add{display:block;width:100%;min-height:46px;margin-top:8px;border:2px dashed var(--sand);background:none;border-radius:12px;color:var(--main);font-weight:700;cursor:pointer}
+.add:disabled{opacity:.4}
+.tl .bar{overflow:visible}
+.tl .bar b.mk{position:absolute;top:3px;width:20px;height:20px;margin-left:-10px;background:#f2bf5a;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px var(--gold);z-index:2}
+.lst{margin-top:10px}
+.lst div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:14px;padding:6px 4px;border-bottom:1px dashed var(--line)}
+.lst div b{color:var(--gold)}
+.lst div.ng b{color:var(--red)}
 .fee{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
 
 /* step 4 */
@@ -145,7 +159,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 /* step 5 */
 .first{margin-top:14px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
 .first small{display:block;color:#cbe7ee;font-size:14px}
-.first strong{display:block;font-size:30px;font-weight:900;margin-top:2px;line-height:1.25;color:#ffe3a3}
+.first strong{display:block;font-size:26px;font-weight:900;margin-top:2px;line-height:1.25;color:#ffe3a3}
 .first p{margin:6px 0 0;font-size:14px;color:#cbe7ee}
 .tags{display:-webkit-box;display:flex;flex-wrap:wrap;-webkit-box-pack:center;justify-content:center;margin:10px -3px 0}
 .tags span{background:#fff;border:1px solid var(--sand);color:var(--deep);border-radius:999px;padding:3px 12px;margin:3px;font-size:14px;font-weight:700}
@@ -228,7 +242,12 @@ html:not(.pro) [data-proonly]{display:none!important}
   <div class="unit"><input type="number" id="amt" inputmode="decimal" data-k="amt"><span>萬</span></div>
   <label for="first">一開始先給一筆<small>例如學費、生活準備金；沒有就填 0</small></label>
   <div class="unit"><input type="number" id="first" inputmode="decimal" data-k="first"><span>萬</span></div>
-  <span class="lb">多久給一次</span>
+  <label for="age">要照顧的人現在幾歲<small>可不填；填了可以用「幾歲」來設定</small></label>
+  <div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div>
+  <span class="lb">特定時間再給一筆<small>例如上大學、結婚、買房</small></span>
+  <div id="lumps"></div>
+  <button class="add" id="addLump">＋ 新增一筆</button>
+  <span class="lb">平常多久給一次</span>
   <div class="seg" id="freqSeg"><button data-v="m">每月</button><button data-v="y">每年</button></div>
   <span class="lb">我想知道</span>
   <div class="seg" id="modeSeg"><button data-v="a">可以給幾年<small>先決定每次給多少</small></button><button data-v="b">每次給多少<small>先決定要給幾年</small></button></div>
@@ -240,13 +259,12 @@ html:not(.pro) [data-proonly]{display:none!important}
     <label for="yrs">要給幾年</label>
     <div class="unit"><input type="number" id="yrs" inputmode="numeric" data-k="yrs"><span>年</span></div>
   </div>
-  <label for="age">要照顧的人現在幾歲<small>可不填</small></label>
-  <div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div>
   <div class="big" id="bRes"><small id="rL"></small><strong id="rV"></strong><em id="rE"></em></div>
   <div class="tl">
     <div class="bar"><u id="tlF"></u><i id="tlB"></i></div>
     <div class="lab"><span id="tl0"></span><span id="tl1"></span></div>
   </div>
+  <div class="lst" id="lumpRes"></div>
   <div class="fee" id="feeT"></div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
@@ -320,7 +338,7 @@ html:not(.pro) [data-proonly]{display:none!important}
       <li>信託財產獨立於委託人及受託人自有財產之外（信託法），可降低被挪用的風險，但仍依契約約定執行。</li>
       <li>保險金分期給付：開始分期後給付方式通常無法調整，也無法增設監察人。（Smart 智富，2024）</li>
       <li>金管會 2026/4/28 預告修正金控子公司共同行銷辦法，放寬保險金信託可由金控旗下更多子公司共同行銷；簽約仍由客戶與信託業（銀行）辦理。截至 2025 年底，19 家銀行辦理保險金信託。</li>
-      <li>試算：未計利息；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
+      <li>試算：未計利息；特定時間的給付會先保留，平常的給付用剩下的錢計算；管理費以年 <span id="feeRate"></span>% 粗估<span id="feeMin"></span>，實際依各銀行契約。</li>
     </ol>
     <p style="margin:8px 0 0">本頁僅供說明參考，實際內容以信託契約及保險契約為準。</p>
   </details>
@@ -339,7 +357,7 @@ html:not(.pro) [data-proonly]{display:none!important}
 (function(){
 var PRO=!!window.CHINSKI_PRO;
 var FEE_RATE=PRO?0.0018:0.002,FEE_MIN=PRO?120:0; // 每年費率；每月最低（元）
-var DEF={step:0,needs:{},amt:1000,first:0,freq:'m',mode:'a',pay:3,payY:36,yrs:15,age:''};
+var DEF={step:0,needs:{},amt:1000,first:0,freq:'m',mode:'a',pay:3,payY:36,yrs:15,age:'',lumps:[]};
 var KEY='trustV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
@@ -354,30 +372,49 @@ var NAMES=['情況','運作','試算','注意','總結'];
 var NEEDS={kid:['孩子還小','照孩子長大的節奏，每月給生活費、每年給學費'],lump:['擔心一次拿到太多','分次給，不會一下子花完'],care:['需要長期照顧','照顧費、醫療費可以按月給，或直接付給機構'],guard:['擔心被別人拿走','錢放在信託專戶，專款專用，改約可約定要監察人同意']};
 var steps=document.querySelectorAll('.step');
 
-// 逐月模擬：每次給付 p（萬）、頻率、扣管理費、不計利息；回傳可給的月數與累計管理費（萬）
-function sim(bal,p,freq,maxM){
- var m=0,fee=0,feeY1=0,every=freq==='y'?12:1;
- if(p<=0)return {months:Infinity,fee:0,feeY1:0};
- while(m<(maxM||1200)){
-  if(m%every===0){if(bal+1e-9<p)break;bal-=p}
-  var f=Math.max(bal*FEE_RATE/12,bal>0?FEE_MIN/10000:0);f=Math.min(f,bal);bal-=f;fee+=f;if(m<12)feeY1+=f;
+// 逐月模擬（不計利息、扣管理費）。p：平常每次給（萬）；L：特定時間的給付 [{m:月份,a:金額}]
+// 平常給付會先保留之後特定給付要用的錢；regLimit：平常給付最多幾個月
+// 在第 m 個月平常給付之後，至少要留多少，才付得起之後每一筆（含途中管理費）
+function reserve(L,m,lastL){
+ var X=0,rm=FEE_RATE/12,mn=FEE_MIN/10000,k,i;
+ for(k=lastL;k>m;k--){for(i=0;i<L.length;i++)if(L[i].m===k)X+=L[i].a;if(X>0)X=Math.max(X/(1-rm),X+mn)}
+ return X;
+}
+function sim(bal,p,freq,L,regLimit){
+ var every=freq==='y'?12:1,m=0,cnt=0,reg=p>0,fee=0,feeY1=0,lastL=-1,paid=[],i;
+ for(i=0;i<L.length;i++){paid.push(0);if(L[i].m>lastL)lastL=L[i].m}
+ while(m<1200){
+  for(i=0;i<L.length;i++){if(L[i].m===m){var g=Math.min(bal,L[i].a);paid[i]=g;bal-=g}}
+  if(reg&&m%every===0){
+   if(regLimit!=null&&m>=regLimit)reg=false;
+   else{var res=reserve(L,m,lastL);
+    if(bal-p-res+1e-9>=0){bal-=p;cnt++}else reg=false}
+  }
+  var f=bal>0?Math.min(bal,Math.max(bal*FEE_RATE/12,FEE_MIN/10000)):0;bal-=f;fee+=f;if(m<12)feeY1+=f;
   m++;
-  if(bal<=1e-9)break;
+  if(!reg&&m>lastL)break;
+  if(bal<=1e-9&&m>lastL)break;
  }
- return {months:m,fee:fee,feeY1:feeY1,left:bal};
+ var ok=true;for(i=0;i<L.length;i++)if(paid[i]+1e-6<L[i].a)ok=false;
+ return {months:cnt*every,paid:paid,ok:ok,fee:fee,feeY1:feeY1};
+}
+function lumpList(){
+ var age=num(S.age),L=[],i,t,o;
+ for(i=0;i<S.lumps.length;i++){t=S.lumps[i].t;if(t===''||t==null||!num(S.lumps[i].a))continue;t=+t;o=age?t-age:t;if(!(o>=0))continue;L.push({m:Math.round(o*12),a:num(S.lumps[i].a),idx:i,o:o})}
+ return L;
 }
 function calc(){
- var R={},bal=Math.max(0,num(S.amt)-num(S.first));
- R.bal=bal;R.freq=S.freq;
+ var R={},bal=Math.max(0,num(S.amt)-num(S.first)),L=lumpList(),r;
+ R.bal=bal;R.freq=S.freq;R.L=L;
  if(S.mode==='a'){
   R.p=S.freq==='y'?num(S.payY):num(S.pay);
-  var r=sim(bal,R.p,S.freq);R.months=r.months;R.feeY1=r.feeY1;R.fee=r.fee;
-  if(S.freq==='y')R.months=Math.ceil(R.months/12)*12; // 以給付次數計
+  r=sim(bal,R.p,S.freq,L);R.months=r.months;
  }else{
   var target=Math.max(1,num(S.yrs))*12,lo=0,hi=bal;
-  for(var i=0;i<60;i++){var mid=(lo+hi)/2,t=sim(bal,mid,S.freq,target+12);if(t.months>=target)lo=mid;else hi=mid}
-  R.p=Math.floor(lo*1000)/1000;var r2=sim(bal,R.p,S.freq,target);R.months=target;R.feeY1=r2.feeY1;R.fee=r2.fee;
+  for(var i=0;i<60;i++){var mid=(lo+hi)/2,t=sim(bal,mid,S.freq,L,target);if(t.months>=target&&t.ok)lo=mid;else hi=mid}
+  R.p=Math.floor(lo*1000)/1000;r=sim(bal,R.p,S.freq,L,target);R.months=R.p>0?target:0;
  }
+ R.paid=r.paid;R.ok=r.ok;R.feeY1=r.feeY1;R.fee=r.fee;
  return R;
 }
 function setSeg(id,val){var b=$(id).querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
@@ -400,27 +437,44 @@ function update(){
  else if(S.mode==='a'){
   $('rL').textContent=unitT+'給 '+wan(R.p)+'，大約可以給';
   if(R.p<=0){$('rV').textContent='—';$('rE').textContent='輸入'+unitT+'要給多少';}
+  else if(R.months===0){$('rV').textContent='給不出來';$('rE').textContent='錢要先留給特定時間那幾筆，可以調低金額';$('bRes').className='big bad'}
   else{$('rV').textContent=ym(R.months);$('rE').textContent=age?'大約給到 '+endAge+' 歲':'';if(R.months<12)$('bRes').className='big bad'}
  }else{
   $('rL').textContent='要給 '+num(S.yrs)+' 年，'+unitT+'大約可以給';
   $('rV').textContent=wan(R.p);$('rE').textContent=(age?'給到 '+Math.floor(age+num(S.yrs))+' 歲':'')+(S.freq==='m'&&R.p>0?(age?'・':'')+'一年約 '+wan(R.p*12):'');
  }
- var tot=Math.max(num(S.amt),0.0001),fp=Math.min(100,num(S.first)/tot*100);
- $('tlF').style.width=fp+'%';$('tlB').style.left=fp+'%';$('tlB').style.width=(R.bal>0?Math.max(0,100-fp):0)+'%';
- var ny=R.bal>0&&isFinite(R.months)?Math.ceil(R.months/12):0,sh='';if(ny<=40){for(i=0;i<ny;i++)sh+='<s></s>'}else sh='<s></s>';$('tlB').innerHTML=sh;
+ buildLumps();
+ var ny=R.bal>0?Math.ceil(R.months/12):0,span=ny;for(i=0;i<R.L.length;i++)span=Math.max(span,Math.floor(R.L[i].o)+1);span=Math.max(span,1);
+ var sh='';if(ny<=40){for(i=0;i<ny;i++)sh+='<s></s>'}else sh='<s></s>';
+ $('tlF').style.width='0';$('tlB').style.width=(ny/span*100)+'%';$('tlB').innerHTML=sh;
+ var mk='';for(i=0;i<R.L.length;i++)mk+='<b class="mk" style="left:'+Math.min(99,Math.max(1,R.L[i].o/span*100))+'%"></b>';
+ var bar=$('tlB').parentNode,old=bar.querySelectorAll('b.mk');for(i=0;i<old.length;i++)bar.removeChild(old[i]);bar.insertAdjacentHTML('beforeend',mk);
+ var lr='';for(i=0;i<R.L.length;i++){var Li=R.L[i],full=R.paid[i]+1e-6>=Li.a;lr+='<div'+(full?'':' class="ng"')+'><span>'+(age?Math.round((age+Li.o)*10)/10+' 歲':(Li.o?Li.o+' 年後':'現在'))+' 給一筆</span><b>'+(full?wan(Li.a):'錢不夠，只剩 '+wan(R.paid[i]))+'</b></div>'}
+ $('lumpRes').innerHTML=lr;
  $('tl0').innerHTML=num(S.first)?'先給 <b>'+wan(num(S.first))+'</b>':'<b>現在</b>'+(age?'（'+age+' 歲）':'');
- $('tl1').innerHTML=R.bal>0&&isFinite(R.months)?'第 <b>'+Math.ceil(R.months/12)+'</b> 年'+(age?'（'+(S.mode==='a'?endAge:Math.floor(age+num(S.yrs)))+' 歲）':''):'';
- $('feeT').textContent=R.bal>0&&isFinite(R.months)?'已粗估扣掉管理費（第一年約 '+fmt(R.feeY1*10000)+' 元），沒算利息':'';
+ $('tl1').innerHTML=R.bal>0&&span?'第 <b>'+span+'</b> 年'+(age?'（'+Math.floor(age+span-1)+' 歲）':''):'';
+ $('feeT').textContent=R.bal>0?'已粗估扣掉管理費（第一年約 '+fmt(R.feeY1*10000)+' 元），沒算利息':'';
  $('feeRate').textContent=(FEE_RATE*100).toFixed(2).replace(/0$/,'');
  $('feeMin').textContent=FEE_MIN?'、每月最低 '+FEE_MIN+' 元':'';
  // step 5
- if(R.bal>0&&R.p>0&&isFinite(R.months)){
+ if(R.bal>0&&R.p>0&&R.months>0){
   $('sL').textContent='保險金 '+wan(num(S.amt))+(num(S.first)?'，先給 '+wan(num(S.first)):'');
   $('sV').textContent=unitT+' '+wan(R.p)+' × '+ym(R.months);
-  $('sP').textContent=age?'從 '+age+' 歲照顧到約 '+(S.mode==='a'?endAge:Math.floor(age+num(S.yrs)))+' 歲':'照約定的方式，慢慢給';
+  $('sP').textContent=(R.L.length?'另外 '+R.L.map(function(x){return (age?Math.round((age+x.o)*10)/10+' 歲':(x.o?x.o+' 年後':'現在'))+'給 '+wan(x.a)}).join('、')+'。':'')+(age?'從 '+age+' 歲照顧到約 '+(S.mode==='a'?endAge:Math.floor(age+num(S.yrs)))+' 歲':(R.L.length?'':'照約定的方式，慢慢給'));
  }else{$('sL').textContent='保險金信託';$('sV').textContent='照你的心意慢慢給';$('sP').textContent='回到第 3 步，可以試算看看'}
  var tg='';for(i=0;i<sel.length;i++)tg+='<span>'+NEEDS[sel[i]][0]+'</span>';$('sTags').innerHTML=tg;
  dots();save();
+}
+var lumpsBuilt=-1,lumpsAgeMode=null;
+function buildLumps(){
+ var n=S.lumps.length,box=$('lumps'),am=!!num(S.age),i;
+ if(lumpsBuilt!==n||lumpsAgeMode!==am){
+  var h=n?'<div class="lhead"><span>'+(am?'幾歲時':'幾年後')+'</span><span>給多少</span><span></span></div>':'';
+  for(i=0;i<n;i++)h+='<div class="lump"><div class="unit"><input type="number" inputmode="decimal" data-li="'+i+'" data-lf="t" aria-label="第 '+(i+1)+' 筆時間"><span>'+(am?'歲':'年後')+'</span></div><div class="unit"><input type="number" inputmode="decimal" data-li="'+i+'" data-lf="a" aria-label="第 '+(i+1)+' 筆金額"><span>萬</span></div><button class="del" data-ld="'+i+'" aria-label="刪除">×</button></div>';
+  box.innerHTML=h;lumpsBuilt=n;lumpsAgeMode=am;
+ }
+ var ins=box.querySelectorAll('input');for(i=0;i<ins.length;i++){if(document.activeElement===ins[i])continue;var v=S.lumps[+ins[i].getAttribute('data-li')][ins[i].getAttribute('data-lf')];ins[i].value=v===''||v==null?'':v}
+ $('addLump').disabled=n>=5;
 }
 function dots(){
  var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
@@ -433,7 +487,9 @@ function go(n){
  try{window.scrollTo(0,0)}catch(e){}
 }
 document.addEventListener('input',function(e){
- var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ var t=e.target;
+ if(t.getAttribute&&t.getAttribute('data-lf')){var li=+t.getAttribute('data-li');S.lumps[li][t.getAttribute('data-lf')]=t.value===''?'':+t.value;update();return}
+ var k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
  if(k==='pay'&&S.freq==='y')k='payY';
  S[k]=t.value===''?'':+t.value;
  update();
@@ -446,7 +502,9 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-next')){go(S.step+1);return}
  if(t.hasAttribute('data-prev')){go(S.step-1);return}
  if(t.getAttribute('data-n')){var n=t.getAttribute('data-n');S.needs[n]=!S.needs[n];update();return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(t.id==='addLump'){if(S.lumps.length<5){S.lumps.push({t:'',a:''});lumpsBuilt=-1}update();return}
+ if(t.getAttribute('data-ld')!=null){S.lumps.splice(+t.getAttribute('data-ld'),1);lumpsBuilt=-1;update();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);lumpsBuilt=-1;try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
  switch(p.id){
   case 'freqSeg':S.freq=v;break;
