@@ -111,11 +111,23 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
 .pdf{display:block;width:100%;min-height:54px;margin-top:16px;border:0;border-radius:14px;background:var(--deep);color:#fff;font-weight:700;font-size:17px;cursor:pointer}
 .repbox small{display:block;text-align:center;color:var(--mut);font-size:13px;margin-top:8px}
 #report{display:none}
+#report.cap{display:block;position:absolute;left:-10000px;top:0;width:794px;padding:34px 38px 30px;background:#fff;color:#2a1820;font-size:11pt;line-height:1.55}
+#report .pri .l strong{white-space:nowrap}
+.ov{display:none;position:fixed;left:0;top:0;right:0;bottom:0;background:rgba(42,24,32,.82);z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px}
+.ov.on{display:block}
+.ovin{max-width:620px;margin:0 auto;text-align:center;color:#fff}
+.ovin p{margin:4px 0 10px;font-weight:700}
+.ovin img{display:block;width:100%;height:auto;border-radius:10px;background:#fff;-webkit-touch-callout:default}
+.ovb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px;margin-top:12px}
+.ovb button,.ovb a{min-height:52px;line-height:52px;border-radius:14px;border:0;font-weight:700;font-size:16px;text-decoration:none;cursor:pointer;background:#fff;color:#7a2743;display:block}
+.ovb .sh{background:#06c755;color:#fff;grid-column:1/-1}
+.busy{display:none;position:fixed;left:50%;top:45%;-webkit-transform:translate(-50%,-50%);transform:translate(-50%,-50%);background:rgba(42,24,32,.9);color:#fff;padding:14px 22px;border-radius:14px;z-index:60;font-weight:700}
+.busy.on{display:block}
 @media print{
  @page{size:A4;margin:14mm 14mm 16mm}
  html,body{background:#fff!important}
  body>*{display:none!important}
- #report{display:block!important;color:#2a1820;font-size:11pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ #report{display:block!important;position:static!important;color:#2a1820;font-size:10pt;line-height:1.5;zoom:.86;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 #report{font-family:"Noto Sans TC","PingFang TC","Heiti TC",sans-serif}
 #report .cover{position:relative;background:linear-gradient(135deg,#9c3a5e 0%,#5a1a38 60%,#3a1026 100%);color:#fff;border-radius:16px;padding:18px 22px;overflow:hidden;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
@@ -339,13 +351,14 @@ html:not(.pro) [data-proonly]{display:none!important}
     <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
   </div>
   <div class="repbox">
-    <div class="lb2">產出 PDF 報告給客戶</div>
+    <div class="lb2">產出報告給客戶</div>
     <label for="cName">客戶稱呼（可不填）</label>
     <input type="text" id="cName" data-k="cName" placeholder="例如：王小姐">
     <label for="adv">顧問姓名（可不填）</label>
     <input type="text" id="adv" data-k="adv" placeholder="例如：連汝卿">
-    <button class="pdf" id="pdfBtn">產出 PDF 報告</button>
-    <small>按下後選「列印」，再選「儲存為 PDF」或直接分享</small>
+    <button class="pdf" id="imgBtn">產出報告圖片</button>
+    <small>產出一張圖片，可以直接用 LINE 傳給客戶</small>
+    <button class="hint" id="pdfBtn">要列印或存 PDF，請按這裡</button>
   </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
@@ -353,6 +366,8 @@ html:not(.pro) [data-proonly]{display:none!important}
 <footer>本試算僅供說明參考，實際保障內容以保單條款為準<span class="me"><br>Chinski 汝卿團隊</span></footer>
 </div>
 <div id="report"></div>
+<div class="busy" id="busy">報告製作中…</div>
+<div class="ov" id="imgOv"><div class="ovin"><p>長按圖片可以儲存或分享</p><img id="repImg" alt="保障規劃報告"><div class="ovb"><button class="sh" id="shareImg">分享／用 LINE 傳給客戶</button><a id="dlImg" href="#" download="report.png">下載圖片</a><button id="closeOv">關閉</button></div></div></div>
 
 <script>
 (function(){
@@ -505,6 +520,32 @@ function buildReport(){
  $('report').innerHTML=h;
  return 'protection-report'+(nm?'-'+nm:'')+'-'+d.getFullYear()+(d.getMonth()+1)+d.getDate();
 }
+var H2C='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',IMG=null;
+function loadH2C(cb){if(window.html2canvas)return cb();var sc=document.createElement('script');sc.src=H2C;sc.onload=function(){cb()};sc.onerror=function(){cb('err')};document.head.appendChild(sc)}
+function makeImg(){
+ var name=buildReport().replace(/protection-report/,'保障規劃報告');
+ $('busy').className='busy on';
+ loadH2C(function(err){
+  if(err||!window.html2canvas){$('busy').className='busy';alert('網路不穩，請再按一次');return}
+  var el=$('report');el.className='cap';
+  var go2=function(){window.html2canvas(el,{scale:2,backgroundColor:'#ffffff',logging:false}).then(function(cv){
+   el.className='';$('busy').className='busy';
+   var url=cv.toDataURL('image/png');IMG={url:url,name:name+'.png'};
+   $('repImg').src=url;$('dlImg').href=url;$('dlImg').setAttribute('download',name+'.png');
+   $('shareImg').style.display=(navigator.share?'':'none');
+   $('imgOv').className='ov on';
+  })['catch'](function(){el.className='';$('busy').className='busy';alert('產出失敗，請再試一次')})};
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(go2,60)});else setTimeout(go2,200);
+ });
+}
+function shareImg(){
+ if(!IMG)return;
+ try{var b=atob(IMG.url.split(',')[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);
+  var f=new File([a],IMG.name,{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'保障規劃報告'})['catch'](function(){});return}
+ }catch(e){}
+ alert('這台裝置不支援直接分享，請長按圖片儲存後再傳');
+}
 function dots(){
  var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
  $('dots').innerHTML=h;
@@ -532,6 +573,9 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-prev')){go(S.step-1);return}
  if(t.id==='yrsHint'){if(!S.yrsAuto)S.yrsAuto=1;update();return}
  if(t.id==='disHint'){if(!S.disAuto)S.disAuto=1;update();return}
+ if(t.id==='imgBtn'){makeImg();return}
+ if(t.id==='closeOv'){$('imgOv').className='ov';return}
+ if(t.id==='shareImg'){shareImg();return}
  if(t.id==='pdfBtn'){var ot=document.title;document.title=buildReport().replace(/protection-report/,'保障規劃報告');setTimeout(function(){window.print();setTimeout(function(){document.title=ot},1500)},50);return}
  if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
