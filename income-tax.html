@@ -111,8 +111,8 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tag.save{background:var(--ok);color:#2f7a4f}
 .tag.used{background:var(--hi);color:var(--deep)}
 .pro-tag{display:inline-block;background:var(--deep);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px;vertical-align:middle}
-.fund{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
-.fund b{display:inline-block;min-width:58px;color:var(--deep);font-size:15px}
+.tags2{display:-webkit-box;display:flex;flex-wrap:wrap;-webkit-box-pack:center;justify-content:center;margin:0 -4px}
+.tags2 span{background:var(--soft);color:var(--deep);border-radius:999px;padding:4px 14px;margin:4px;font-weight:900;font-size:15px}
 .proBox{border-top:2px dashed var(--sand);margin-top:16px;padding-top:4px}
 .tag.na{background:var(--soft);color:var(--mut)}
 .opt.win{border-color:#9bcfae}
@@ -298,15 +298,12 @@ html:not(.pro) [data-proonly]{display:none!important}
     <div class="note">海外基金有<b>匯率、市場風險</b>，配息可能來自本金，過去績效不代表未來；試算假設收益金額相同，只比較稅負差異。</div>
     <div class="proBox" id="proBox">
       <span class="lb">用什麼方式持有？<span class="pro-tag">面談版</span></span>
-      <div class="seg" id="toolSeg"><button data-v="self">自行申購<small>境外基金</small></button><button data-v="UOS">UOS<small>月配息投資型保單</small></button></div>
+      <div class="seg" id="toolSeg"><button data-v="self">自行申購</button><button data-v="UOS">UOS</button></div>
       <label for="yIn">假設年配息率<small>非保證，配息可能來自本金</small></label>
       <div class="unit"><input type="number" id="yIn" inputmode="decimal" data-k="yld"><span>%</span></div>
       <div class="big"><small id="o_capL">約需投入的本金</small><strong id="o_cap"></strong><em id="o_capE"></em></div>
-      <span class="lb">可連結的月配息基金</span>
-      <div class="fund"><b>DSP5</b><span>安聯收益成長基金</span></div>
-      <div class="fund"><b>JFP11</b><span>摩根 JPM 多重收益</span></div>
-      <div class="fund"><b>FRP4</b><span>富蘭克林穩定月收（美元）</span></div>
-      <div class="fund"><b>ACP4</b><span>聯博全球多重收益基金</span></div>
+      <span class="lb">可連結的基金</span>
+      <div class="tags2"><span>DSP5</span><span>JFP11</span><span>FRP4</span><span>ACP4</span></div>
       <p>是不是海外所得，以基金註冊地與配息來源為準（境外基金、或境內基金的海外來源配息，屬海外所得）。</p>
       <div class="note" id="uosNote"><b>UOS 為投資型保單：</b>投資風險由要保人承擔，不保本；最低保險費 20 萬元。保單帳戶的收益依財政部 98/11/6 台財稅字第 09800542850 號令，計入要保人當年度所得，<b>連結境外基金的收益同樣屬海外所得，稅負與自行申購相同</b>。實際內容以保單條款、建議書為準。</div>
     </div>
