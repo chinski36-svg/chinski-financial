@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>子女教育基金試算</title>
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/edu-icon.png?v=1">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/edu-icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="教育基金">
+<meta name="application-name" content="教育基金">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fcebdc">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#fdf7f2;--card:#fff;--soft:#fbefe4;--ink:#2b1c12;--mut:#6f5c4e;--main:#b4561b;--deep:#82390c;--acc:#c9672a;--sand:#f5d8bf;--line:#f0e0d1;--hi:#fcebdc;--gold:#b07d2c;--goldL:#f7e7c6;--warn:#fff8ea;--c2:#d99a3a;--c3:#8a6e5a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media (min-width:700px){body{font-size:17px}}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hi);color:var(--deep);padding:22px 18px 18px;text-align:center}
+header svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+header h1{font-size:30px;font-weight:900;letter-spacing:.04em}
+@media (min-width:700px){header h1{font-size:38px}header svg{width:76px;height:76px}}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
+@media (min-width:900px){.wrap{max-width:700px}}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px -6px 0}
+.dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:12px;padding:4px 0;text-align:center;min-height:52px;line-height:1.3}
+.dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
+.dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.dots button.on{color:var(--ink);font-weight:700}
+.dots button.on i{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.card{background:var(--card);border-radius:20px;padding:22px 16px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+@media (min-width:700px){.card{padding:28px 28px}}
+.card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+@media (min-width:700px){.card h2{font-size:28px}}
+.kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
+input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
+.row3{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);grid-gap:8px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;min-height:46px;cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);line-height:1.25;padding:4px 2px}
+.seg button small{display:block;font-size:11.5px;font-weight:500}
+.seg button.on{background:var(--main);color:#fff}
+.seg.sm button{min-height:40px;font-size:14px}
+.pick{display:grid;grid-gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pick button{border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:10px 2px;cursor:pointer;text-align:center;line-height:1.25}
+.pick button strong{display:block;font-size:18px;font-weight:900;color:var(--main)}
+.pick button span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.pick button.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--sand)}
+
+.kidc{border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;margin-top:14px}
+.kidc h3{font-size:17px;text-align:center;color:var(--deep)}
+.kidc label{margin-top:10px}
+.tabs{display:-webkit-box;display:flex;-webkit-box-pack:center;justify-content:center;margin:6px 0 4px}
+.tabs button{border:2px solid var(--line);background:var(--card);border-radius:999px;padding:6px 18px;margin:0 4px;font-weight:700;cursor:pointer;min-height:42px;color:var(--mut)}
+.tabs button.on{background:var(--main);border-color:var(--main);color:#fff}
+.copy{display:block;margin:2px auto 0;border:0;background:none;color:var(--acc);font-weight:700;font-size:14px;text-decoration:underline;cursor:pointer;min-height:36px}
+.stg{padding:12px 0;border-bottom:1px dashed var(--line)}
+.stg:last-of-type{border-bottom:0}
+.stg .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:baseline;align-items:baseline;margin-bottom:6px}
+.stg .t b{font-size:17px}
+.stg .t span{font-size:13px;color:var(--mut)}
+.stg .seg+.seg{margin-top:6px}
+.stg .amt{text-align:center;font-size:13px;color:var(--mut);margin-top:5px}
+.stg .amt b{color:var(--deep)}
+.stg.past{opacity:.5}
+.stg.past .seg{display:none}
+
+.ex{border:1px solid var(--line);border-radius:16px;padding:12px 12px 14px;margin-top:12px}
+.ex .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:center;align-items:center}
+.ex .t b{font-size:17px}
+.ex .t .seg{width:150px;padding:4px}
+.ex .t .seg button{min-height:38px;font-size:14px}
+.ex .body{margin-top:4px}
+.ex .body label{margin:10px 0 4px;font-size:14px}
+.ex .body input{font-size:18px;min-height:46px}
+.ex.off .body{display:none}
+
+.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:16px}
+.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.big strong{display:block;font-size:32px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.row2 .big strong{font-size:24px}
+.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+.tbl th{font-size:12.5px;color:var(--mut);font-weight:700;padding:6px 4px;text-align:right;border-bottom:2px solid var(--line)}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl td{padding:7px 4px;border-bottom:1px dashed var(--line);text-align:right;white-space:nowrap}
+.tbl td:first-child{white-space:normal}
+.tbl tr.kh td{background:var(--soft);font-weight:900;color:var(--deep);border-bottom:0;padding-top:8px}
+.tbl tr.sum td{font-weight:900;border-bottom:0}
+@media (min-width:700px){.tbl{font-size:16px}.tbl th{font-size:14px}}
+.chartBox{margin-top:16px}
+.chartBox h3{font-size:17px;text-align:center}
+.chartBox svg{display:block;width:100%;height:auto;margin-top:6px}
+.legend{display:-webkit-box;display:flex;-webkit-box-pack:center;justify-content:center;-ms-flex-wrap:wrap;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:4px 0 0}
+.legend span{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;margin:0 8px}
+.legend i{display:inline-block;width:14px;height:12px;border-radius:3px;margin-right:6px}
+.peak{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14.5px;margin-top:10px}
+.peak b{color:var(--deep)}
+.src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
+.src b{color:var(--deep)}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-gap:10px;margin-top:22px}
+.btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
+.step{display:none}.step.on{display:block}
+
+.kres{margin-top:10px;font-size:14.5px}
+.kres div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 2px}
+.kres div b{color:var(--ink)}
+.usd{border:2px solid var(--sand);border-radius:16px;padding:12px;margin-top:16px}
+.usd h3{font-size:17px;text-align:center;margin-bottom:8px}
+.usd .o{text-align:center;margin-top:10px;font-size:15px}
+.usd .o strong{display:block;font-size:26px;font-weight:900;color:var(--deep)}
+.usd p{font-size:13.5px;color:var(--mut);margin:8px 0 0}
+.wt td.now{color:var(--main);font-weight:900}
+.wt td.late{color:#a0422a;font-weight:900}
+
+.dl{background:var(--hi);border-radius:16px;padding:14px 10px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);-webkit-box-align:center;align-items:center;text-align:center}
+.dl small{display:block;font-size:13px;color:var(--mut)}
+.dl strong{display:block;font-size:22px;font-weight:900;color:var(--ink);line-height:1.3}
+.dl strong.up{color:var(--main);font-size:24px}
+.dl i{font-style:normal;color:var(--gold);font-size:22px;font-weight:900}
+@media (min-width:700px){.dl strong{font-size:26px}.dl strong.up{font-size:30px}}
+.tot{text-align:center;font-size:14px;color:var(--mut);margin-top:8px}
+.tot b{color:var(--deep)}
+.bars{margin-top:16px}
+.bars .bh{text-align:center;font-weight:700;font-size:15px}
+.bars .bh span{color:var(--mut);font-weight:500;font-size:13px}
+.bar{display:grid;grid-template-columns:76px minmax(0,1fr) 72px;-webkit-box-align:center;align-items:center;margin-top:10px;grid-gap:8px}
+.bar .bl{font-size:14px;font-weight:700;color:var(--mut)}
+.bar .bt{height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar .bt i{display:block;height:100%;border-radius:8px}
+.bar b{font-size:16px;text-align:right}
+.bar.a .bt i{background:#cdbcae}
+.bar.b .bt i{background:var(--main)}
+.bar.n .bt i{background:repeating-linear-gradient(135deg,var(--goldL),var(--goldL) 6px,#fbf1dc 6px,#fbf1dc 12px);border:1px solid #ecd9b0}
+@media (min-width:700px){.bar{grid-template-columns:100px minmax(0,1fr) 90px}.bar .bl{font-size:15px}.bar b{font-size:18px}}
+.msg{margin-top:18px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center;font-size:17px;font-weight:700;line-height:1.6}
+details{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-height:28px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px;word-break:break-all}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset="1" stop-color="#df9f36"/></linearGradient></defs><path d="M20 36v8c0 3 5.5 6 12 6s12-3 12-6v-8l-12 5z" fill="#d18f2c"/><path d="M32 22l24 9-24 9-24-9z" fill="url(#hg)"/><path d="M50 33.3v11" stroke="#d18f2c" stroke-width="2" stroke-linecap="round"/><circle cx="50" cy="46" r="2.4" fill="#d18f2c"/><path d="M32 22v-8" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 16c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 15c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>
+  <h1>子女教育基金試算</h1>
+  <p>一步一步，看看孩子的教育費要準備多少</p>
+</header>
+<div class="wrap">
+<div class="dots" id="dots"></div>
+
+<!-- 1 小孩 -->
+<section class="card step" data-s="0">
+  <div class="kick">第 1 步</div>
+  <h2>家裡的小孩</h2>
+  <span class="lb">幾個小孩（含準備生的）</span>
+  <div class="seg" id="nSeg"><button data-v="1">1 位</button><button data-v="2">2 位</button><button data-v="3">3 位</button></div>
+  <div id="kidBox"></div>
+  <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 2 想讀到哪 -->
+<section class="card step" data-s="1">
+  <div class="kick">第 2 步</div>
+  <h2>想讓孩子讀到哪裡？</h2>
+  <p class="sub">每個階段選一個，金額是今天的錢、一年的費用</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="stages"></div>
+  <button class="copy" id="copyBtn"></button>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 3 其他花費 -->
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步・可不填</div>
+  <h2>其他花費</h2>
+  <p class="sub">每個小孩都算一份，金額可依家裡情況修改</p>
+  <div class="ex" id="exArt"><div class="t"><b>才藝</b><div class="seg" id="artSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
+    <div class="body"><div class="row3"><div><label for="artM">每月</label><div class="unit"><input type="number" id="artM" inputmode="numeric" data-k="art.m"><span>元</span></div></div><div><label for="artA">從</label><div class="unit"><input type="number" id="artA" inputmode="numeric" data-k="art.a"><span>歲</span></div></div><div><label for="artB">到</label><div class="unit"><input type="number" id="artB" inputmode="numeric" data-k="art.b"><span>歲</span></div></div></div></div></div>
+  <div class="ex" id="exTut"><div class="t"><b>補習</b><div class="seg" id="tutSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
+    <div class="body"><div class="row3"><div><label for="tutM">每月</label><div class="unit"><input type="number" id="tutM" inputmode="numeric" data-k="tut.m"><span>元</span></div></div><div><label for="tutA">從</label><div class="unit"><input type="number" id="tutA" inputmode="numeric" data-k="tut.a"><span>歲</span></div></div><div><label for="tutB">到</label><div class="unit"><input type="number" id="tutB" inputmode="numeric" data-k="tut.b"><span>歲</span></div></div></div></div></div>
+  <div class="ex" id="exTrip"><div class="t"><b>出國遊學</b><div class="seg" id="tripSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
+    <div class="body"><div class="row2"><div><label for="tripW">一次</label><div class="unit"><input type="number" id="tripW" inputmode="decimal" data-k="trip.w"><span>萬</span></div></div><div><label for="tripA">在幾歲</label><div class="unit"><input type="number" id="tripA" inputmode="numeric" data-k="trip.a"><span>歲</span></div></div></div></div></div>
+  <div class="note">這裡的金額是常見價位的估計，不是公開統計，請依孩子的實際安排調整。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>算出需要多少</button></div>
+</section>
+
+<!-- 4 需要多少 -->
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
+  <h2>總共需要多少？</h2>
+  <span class="lb">學費每年會漲多少（假設）</span>
+  <div class="row2">
+    <div><div class="sub" style="margin:0 0 4px;font-size:13px">國內</div><div class="seg sm" id="gdSeg"><button data-v="1">1%</button><button data-v="2">2%</button><button data-v="3">3%</button></div></div>
+    <div><div class="sub" style="margin:0 0 4px;font-size:13px">國外</div><div class="seg sm" id="gaSeg"><button data-v="2">2%</button><button data-v="3">3%</button><button data-v="4">4%</button></div></div>
+  </div>
+  <div class="row2">
+    <div class="big"><small>今天的錢</small><strong id="o_today"></strong></div>
+    <div class="big"><small>加上學費上漲，未來要準備</small><strong id="o_fut"></strong></div>
+  </div>
+  <table class="tbl" id="o_stg"></table>
+  <div class="chartBox">
+    <h3>哪一年要用多少錢？</h3>
+    <div class="legend" id="o_leg"></div>
+    <div id="o_chart"></div>
+    <div class="peak" id="o_peak"></div>
+  </div>
+  <div class="src"><b>說明：</b>金額已扣掉今年；柱狀圖是加上學費上漲後「當年實際要付」的錢。學費上漲率為假設值；參考：美國 2025-26 學年公立四年制州內學費上漲 2.9%、私立 4.0%（College Board）；台灣 115 學年大專學雜費調幅基準 0.62%（教育部）。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 5 已準備 -->
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步</div>
+  <h2>已經準備了多少？</h2>
+  <p class="sub">沒有就填 0</p>
+  <label for="sav">現在已存的教育金（存款、基金等）</label>
+  <div class="unit"><input type="number" id="sav" inputmode="decimal" data-k="sav"><span>萬</span></div>
+  <label for="mon">每月已經在存（含教育保單保費）</label>
+  <div class="unit"><input type="number" id="mon" inputmode="numeric" data-k="mon"><span>元</span></div>
+  <div id="polBox"></div>
+  <div class="note">保單「18 歲時可領」請看保單上的預估金額；若含非保證的紅利或配息，建議用較保守的數字。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 6 每月存多少 -->
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步</div>
+  <h2>每個月要存多少？</h2>
+  <span class="lb">這筆錢要支付</span>
+  <div class="seg" id="scSeg"><button data-v="big">大學以後＋遊學<small>高中以前用每月收入付</small></button><button data-v="all">明年起全部<small>幼兒園到研究所</small></button></div>
+  <span class="lb">每年報酬率（假設值，非保證）</span>
+  <div class="pick" id="rPick">
+    <button data-v="1.5"><strong>1.5%</strong><span>約定存</span></button>
+    <button data-v="3"><strong>3%</strong><span>保守</span></button>
+    <button data-v="4"><strong>4%</strong><span>穩健</span></button>
+    <button data-v="6"><strong>6%</strong><span>積極</span></button>
+    <button data-v="c"><strong id="rCus">自填</strong><span>自己輸入</span></button>
+  </div>
+  <div id="rBox"><label for="rC">每年報酬率</label><div class="unit"><input type="number" id="rC" inputmode="decimal" data-k="rC"><span>%</span></div></div>
+  <div class="big"><small>從現在起，每月要存</small><strong id="o_mon"></strong><em id="o_monE"></em></div>
+  <div class="kres" id="o_kres"></div>
+  <div id="o_waitB"><span class="lb">晚幾年開始，差多少？</span><table class="tbl wt" id="o_wait"></table></div>
+  <div class="usd" id="usdBox">
+    <h3>出國的部分，可以用美元準備</h3>
+    <div class="seg sm" id="usdSeg"><button data-v="0">用台幣算</button><button data-v="1">換算美元</button></div>
+    <div class="o" id="o_usd"></div>
+    <p id="o_fx"></p>
+  </div>
+  <div class="note">報酬率與匯率都是假設值，非保證；實際結果會隨市場變動，可能高於或低於試算。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
+</section>
+
+<!-- 7 總結 -->
+<section class="card step" data-s="6">
+  <div class="kick">第 7 步・總結</div>
+  <h2>從現在開始，一步一步準備</h2>
+  <div id="o_dl"></div>
+  <div class="tot" id="o_tot"></div>
+  <div class="bars" id="o_bars"></div>
+  <div class="msg">先從現在存得起的金額開始，之後收入增加時，我會定期跟您聯絡，一起調整。</div>
+  <div class="note" id="o_assume"></div>
+  <details>
+    <summary>資料出處</summary>
+    <ol>
+      <li>大學學雜費：114 學年度公立大專平均每學期 25,503 元、私立 49,615 元（教育部資料，公視新聞 2025/5）：news.pts.org.tw/article/751419；115 學年調幅基準 0.62%，受「精進校務經營計畫」補助學校 114–116 學年不調漲（聯合報 2026/5）：udn.com/news/story/6885/9476955</li>
+      <li>私立大專學士班每學年減免學雜費 3.5 萬元、公私立高中職免學費（教育部，經濟日報）：money.udn.com/money/story/7307/9306879 —— 本試算私立大學以原價計，未扣減免，較保守</li>
+      <li>研究所：國立臺灣大學 115 學年度碩士班每學期學雜費 25,640～39,170 元；元智大學 115 學年度研究所每學期 52,619～61,259 元（兩校收費標準）</li>
+      <li>大學外宿：小雞上工 2025 開學打工調查，北部外宿生每月約 2 萬元（含房租），其他地區約少 5,000 元（時報資訊 2025/9/2）</li>
+      <li>高中：115 學年度教育部主管高級中等學校雜費，國立普通科每學期 1,740 元、私立 4,510 元（臺教授國部字第 1155403484A 號公告）；另加書籍等代收費估算</li>
+      <li>國中小：公立免學雜費，以台中市公立國小一年約 12,510 元（註冊、午餐）估算；私立國小一學期學雜費常見約 5 萬元；私立國中以東山國中部每學期學雜費約 53,000 元為例（uptogo 整理）</li>
+      <li>幼兒園：公立每月最多繳 1,000 元、非營利 2,000 元、準公共 3,000 元（第 1 胎）；未讀公共化或準公共者，育兒津貼第 1 胎每月 5,000 元（教育部施政報告）；私立幼兒園月費常見約 7,500～25,000 元，取 1.5 萬元扣津貼估算</li>
+      <li>美國：College Board「Trends in College Pricing 2025」，2025-26 公立四年制州外學費 $31,880、私立非營利 $45,000；住宿與餐費公立 $13,900、私立 $15,920</li>
+      <li>英國：IDP 整理國際生平均學費，大學部 £17,946、研究所 £19,102（2025/7）；生活費以英國簽證標準，倫敦以外每月 £1,171 × 12 個月（gov.uk/student-visa/money）</li>
+      <li>日本：國立大學標準授業料 535,800 円、入學金 282,000 円；私立大學令和 7 年度平均授業料 968,069 円、施設設備費 172,550 円、入學料 240,365 円；私立碩士授業料 811,006 円（文部科學省）；生活費以全國大學生協連第 60 回學生生活實態調查，一人暮らし每月支出約 117,470 円（131,720 円扣除儲蓄 14,250 円）</li>
+      <li>澳洲：國際生大學部學費約 A$20,000～45,000（Times Higher Education），取中間值 A$32,500；生活費以澳洲內政部學生簽證標準每年 A$29,710</li>
+      <li>匯率：臺灣銀行 2026/12/15 即期賣出，美元 33.115、英鎊 42.785、日圓 0.2069、澳幣 21.5</li>
+    </ol>
+    <p style="margin:8px 0 0">以上為公開資料的平均值或代表學校的收費，實際費用依各校公告、科系與生活方式而不同。</p>
+  </details>
+  <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
+</section>
+
+<footer>本試算僅供參考，實際費用依學校公告為準<br>報酬率、匯率皆為假設值，非保證<br>Chinski 汝卿團隊</footer>
+</div>
+
+<script>
+(function(){
+var Y0=new Date().getFullYear();
+var FX={USD:33.115,GBP:42.785,JPY:0.2069,AUD:21.5};
+var DOM={k:{pub:12000,qp:36000,pri:120000,none:0},e:{pub:13000,pri:113000},j:{pub:15000,pri:116000},h:{pub:10000,pri:30000},
+ u:{dpub:51000,dpri:99000},g:{dpub:60000,dpri:114000},live:{home:0,out:180000,north:240000}};
+var AB={
+ us:{n:'美國',cur:'USD',sym:'US$',ug:4,pg:2,t:{pub:{n:'公立',ug:45780,pg:45780},pri:{n:'私立',ug:60920,pg:60920}}},
+ uk:{n:'英國',cur:'GBP',sym:'£',ug:3,pg:1,t:{std:{n:'',ug:31998,pg:33154}}},
+ jp:{n:'日本',cur:'JPY',sym:'¥',ug:4,pg:2,t:{pub:{n:'國立',ug:2015940,pg:2086440},pri:{n:'私立',ug:2610350,pg:2395861}}},
+ au:{n:'澳洲',cur:'AUD',sym:'A$',ug:3,pg:2,t:{std:{n:'',ug:62210,pg:62210}}}
+};
+function kidDef(){return {born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
+var DEF={step:0,n:1,tab:0,kids:[kidDef(),kidDef(),kidDef()],
+ art:{on:0,m:3000,a:4,b:12},tut:{on:0,m:5000,a:12,b:17},trip:{on:0,w:15,a:16},
+ gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0};
+DEF.kids[1].age=0;DEF.kids[1].born=0;DEF.kids[1].wait=2;DEF.kids[2].born=0;DEF.kids[2].wait=4;
+var KEY='eduV1';
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(DEF);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function num(v){v=+v;return isFinite(v)&&v>0?v:0}
+function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function wan(v){var w=v/1e4;if(w>=100)return fmt(w)+' 萬';return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬'}
+function yuan(v){return fmt(v)+' 元'}
+function getP(p){var a=p.split('.'),o=S;for(var i=0;i<a.length;i++)o=o[a[i]];return o}
+function setP(p,v){var a=p.split('.'),o=S;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
+var NAMES=['小孩','讀到哪','其他','需要','已準備','每月存','總結'];
+var steps=document.querySelectorAll('.step');
+function kname(i){return S.n>1?['老大','老二','老三'][i]:'孩子'}
+function a0of(K){return K.born?Math.min(17,Math.floor(num(K.age))):-Math.max(1,Math.round(num(K.wait)||1))}
+function rate(){return S.rSel==='c'?Math.max(0,Math.min(15,+S.rC||0)):+S.rSel}
+
+/* ---------- 費用 ---------- */
+function abAmt(c,tier,lev){var d=AB[c],t=d.t[tier]||d.t.std||d.t.pub;return t[lev]*FX[d.cur]}
+function tierOf(c,t){return AB[c].t[t]?t:(AB[c].t.std?'std':'pub')}
+function costs(i){
+ var K=S.kids[i],a0=a0of(K),L=[];
+ function add(a,b,amt,cat,ab,lab){for(var x=a;x<=b;x++)L.push({a:x,amt:amt,cat:cat,ab:ab,lab:lab})}
+ if(K.k!=='none')add(3,5,DOM.k[K.k],'k',0,'幼兒園');
+ add(6,11,DOM.e[K.e],'e',0,'國小');
+ add(12,14,DOM.j[K.j],'j',0,'國中');
+ add(15,17,DOM.h[K.h],'h',0,'高中');
+ var uEnd=18;
+ if(K.u!=='none'){
+  if(K.u==='abr'){var tu=tierOf(K.uc,K.ut);uEnd=18+AB[K.uc].ug;add(18,uEnd-1,abAmt(K.uc,tu,'ug'),'u',1,'大學')}
+  else{uEnd=22;add(18,21,DOM.u[K.u]+DOM.live[K.ul],'u',0,'大學')}
+  if(K.g!=='none'){
+   if(K.g==='abr'){var tg=tierOf(K.gc,K.gt);add(uEnd,uEnd+AB[K.gc].pg-1,abAmt(K.gc,tg,'pg'),'g',1,'研究所')}
+   else add(uEnd,uEnd+1,DOM.g[K.g]+DOM.live[K.gl],'g',0,'研究所');
+  }
+ }
+ if(S.art.on&&num(S.art.m))add(Math.max(0,Math.round(num(S.art.a))),Math.round(num(S.art.b)),num(S.art.m)*12,'art',0,'才藝');
+ if(S.tut.on&&num(S.tut.m))add(Math.max(0,Math.round(num(S.tut.a))),Math.round(num(S.tut.b)),num(S.tut.m)*12,'tut',0,'補習');
+ if(S.trip.on&&num(S.trip.w))add(Math.round(num(S.trip.a)),Math.round(num(S.trip.a)),num(S.trip.w)*1e4,'trip',1,'出國遊學');
+ var out=[];
+ for(var j=0;j<L.length;j++){var it=L[j],t=it.a-a0;if(t<1||!(it.amt>0))continue;
+  it.t=t;it.yr=Y0+t;it.fv=it.amt*Math.pow(1+(it.ab?S.gA:S.gD)/100,t);out.push(it)}
+ return out;
+}
+function inScope(it){return S.scope==='all'||it.a>=18||it.cat==='trip'}
+
+/* ---------- 存錢模擬 ---------- */
+function mi(){return Math.pow(1+rate()/100,1/12)-1}
+function sim(W,N,maxM,C,S0,pol,delay){
+ var i=mi(),bal=S0,Y=0,ok=true;
+ for(var m=0;m<=maxM;m++){
+  if(m===N){bal+=pol;Y=bal}
+  if(W[m]){bal-=W[m];if(bal<-0.5)ok=false}
+  if(m>=delay&&m<N)bal+=C;
+  bal*=1+i;
+ }
+ return {ok:ok,Y:Y};
+}
+function prep(i,onlyAb){
+ var K=S.kids[i],a0=a0of(K),N=(18-a0)*12,W={},maxM=N,L=costs(i);
+ for(var j=0;j<L.length;j++){var it=L[j];if(!inScope(it))continue;if(onlyAb&&!it.ab)continue;var m=it.t*12;W[m]=(W[m]||0)+it.fv;if(m>maxM)maxM=m}
+ return {W:W,N:N,maxM:maxM,a0:a0};
+}
+function solve(P,S0,pol,delay){
+ if(delay>=P.N)return null;
+ if(sim(P.W,P.N,P.maxM,0,S0,pol,delay).ok)return 0;
+ var lo=0,hi=20000;
+ while(!sim(P.W,P.N,P.maxM,hi,S0,pol,delay).ok){hi*=2;if(hi>5e8)return null}
+ for(var q=0;q<40;q++){var md=(lo+hi)/2;if(sim(P.W,P.N,P.maxM,md,S0,pol,delay).ok)hi=md;else lo=md}
+ return Math.ceil(hi/100)*100;
+}
+function pvOf(P){var i=mi(),s=0;for(var m in P.W){s+=P.W[m]/Math.pow(1+i,+m)}return s}
+function needAt18(P){var i=mi(),s=0;for(var m in P.W){m=+m;if(m>=P.N)s+=P.W[m]/Math.pow(1+i,m-P.N)}return s}
+
+function plan(){
+ var n=S.n,R={kids:[],X:0,Xab:0,need:0,noY:0,Y:0},P=[],pv=[],tot=0,i,k;
+ for(i=0;i<n;i++){P[i]=prep(i,false);var pp=Math.max(0,pvOf(P[i])-num(S.pol[i])*1e4/Math.pow(1+mi(),P[i].N));pv[i]=pp;tot+=pp}
+ for(i=0;i<n;i++){
+  var sh=tot>0?pv[i]/tot:1/n,S0=num(S.sav)*1e4*sh,pol=num(S.pol[i])*1e4;
+  var C=solve(P[i],S0,pol,0);if(C==null)C=0;
+  var r1=sim(P[i].W,P[i].N,P[i].maxM,C,S0,pol,0),r0=sim(P[i].W,P[i].N,P[i].maxM,0,S0,pol,0);
+  var Pa=prep(i,true),pvA=pvOf(Pa),pvAll=pvOf(P[i]);
+  var ab=pvAll>0?C*pvA/pvAll:0;
+  var kd={C:C,Y:r1.Y,noY:Math.max(0,r0.Y),need:needAt18(P[i]),N:P[i].N,yr18:Y0+P[i].N/12,S0:S0,pol:pol,ab:ab,P:P[i]};
+  R.kids.push(kd);R.X+=C;R.Xab+=ab;R.need+=kd.need;R.noY+=kd.noY;R.Y+=kd.Y;
+ }
+ return R;
+}
+
+/* ---------- 畫面 ---------- */
+function setSeg(id,val){var el=$(id);if(!el)return;var b=el.querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
+
+function kidBoxHTML(){
+ var h='';for(var i=0;i<3;i++){
+  h+='<div class="kidc" id="kc'+i+'"><h3 id="kn'+i+'"></h3><div class="seg sm" id="bornSeg'+i+'" data-kid="'+i+'"><button data-v="1">已出生</button><button data-v="0">還沒出生</button></div>'+
+   '<div id="ageW'+i+'"><label for="age'+i+'">今年幾歲</label><div class="unit"><input type="number" id="age'+i+'" inputmode="numeric" data-k="kids.'+i+'.age"><span>歲</span></div></div>'+
+   '<div id="waitW'+i+'"><label for="wait'+i+'">預計幾年後出生</label><div class="unit"><input type="number" id="wait'+i+'" inputmode="numeric" data-k="kids.'+i+'.wait"><span>年後</span></div></div></div>';
+ }
+ $('kidBox').innerHTML=h;
+ var p='';for(var j=0;j<3;j++)p+='<div id="polW'+j+'"><label for="pol'+j+'" id="polL'+j+'"></label><div class="unit"><input type="number" id="pol'+j+'" inputmode="decimal" data-k="pol.'+j+'"><span>萬</span></div></div>';
+ $('polBox').innerHTML=p;
+}
+function w1(v){return '約 '+wan(v)}
+function stagesHTML(){
+ var h='';
+ function st(id,title,yrs,segs,amtId){return '<div class="stg" id="st_'+id+'"><div class="t"><b>'+title+'</b><span>'+yrs+'</span></div>'+segs+'<div class="amt" id="'+amtId+'"></div></div>'}
+ function seg(id,btns){var s='<div class="seg sm" id="'+id+'">';for(var i=0;i<btns.length;i++)s+='<button data-v="'+btns[i][0]+'">'+btns[i][1]+(btns[i][2]?'<small>'+btns[i][2]+'</small>':'')+'</button>';return s+'</div>'}
+ h+=st('k','幼兒園','3～5 歲・3 年',seg('kSeg',[['pub','公立',w1(DOM.k.pub)],['qp','準公共',w1(DOM.k.qp)],['pri','私立',w1(DOM.k.pri)],['none','不讀','']]),'a_k');
+ h+=st('e','國小','6～11 歲・6 年',seg('eSeg',[['pub','公立',w1(DOM.e.pub)],['pri','私立',w1(DOM.e.pri)]]),'a_e');
+ h+=st('j','國中','12～14 歲・3 年',seg('jSeg',[['pub','公立',w1(DOM.j.pub)],['pri','私立',w1(DOM.j.pri)]]),'a_j');
+ h+=st('h','高中','15～17 歲・3 年',seg('hSeg',[['pub','公立',w1(DOM.h.pub)],['pri','私立',w1(DOM.h.pri)]]),'a_h');
+ var cty=[['us','美國'],['uk','英國'],['jp','日本'],['au','澳洲']],live=[['home','住家裡'],['out','外宿','+18 萬'],['north','北部外宿','+24 萬']];
+ h+=st('u','大學','18 歲起',seg('uSeg',[['dpub','國內公立',w1(DOM.u.dpub)],['dpri','國內私立',w1(DOM.u.dpri)],['abr','出國',''],['none','不讀','']])+seg('ucSeg',cty)+seg('utSeg',[['pub','公立'],['pri','私立']])+seg('ulSeg',live),'a_u');
+ h+=st('g','研究所','大學畢業後',seg('gSeg',[['none','不讀',''],['dpub','國內公立',w1(DOM.g.dpub)],['dpri','國內私立',w1(DOM.g.dpri)],['abr','出國','']])+seg('gcSeg',cty)+seg('gtSeg',[['pub','公立'],['pri','私立']])+seg('glSeg',live),'a_g');
+ $('stages').innerHTML=h;
+}
+
+function updKids(){
+ for(var i=0;i<3;i++){
+  var K=S.kids[i];$('kc'+i).style.display=i<S.n?'':'none';
+  $('kn'+i).textContent=kname(i);setSeg('bornSeg'+i,K.born?1:0);
+  $('ageW'+i).style.display=K.born?'':'none';$('waitW'+i).style.display=K.born?'none':'';
+  $('polW'+i).style.display=i<S.n?'':'none';
+  $('polL'+i).textContent=(S.n>1?kname(i)+'的':'')+'教育保單：18 歲時可領';
+ }
+}
+function updStages(){
+ if(S.tab>=S.n)S.tab=0;
+ var t='';if(S.n>1)for(var i=0;i<S.n;i++)t+='<button data-tab="'+i+'" class="'+(i===S.tab?'on':'')+'">'+kname(i)+'</button>';
+ $('tabs').innerHTML=t;$('tabs').style.display=S.n>1?'':'none';
+ $('copyBtn').style.display=S.n>1?'':'none';$('copyBtn').textContent='把'+kname(S.tab)+'的選擇套用到其他小孩';
+ var K=S.kids[S.tab],a0=a0of(K);
+ setSeg('kSeg',K.k);setSeg('eSeg',K.e);setSeg('jSeg',K.j);setSeg('hSeg',K.h);
+ setSeg('uSeg',K.u);setSeg('ucSeg',K.uc);setSeg('ulSeg',K.ul);setSeg('gSeg',K.g);setSeg('gcSeg',K.gc);setSeg('glSeg',K.gl);
+ var uab=K.u==='abr',gab=K.g==='abr';
+ $('ucSeg').style.display=uab?'':'none';$('ulSeg').style.display=(K.u==='dpub'||K.u==='dpri')?'':'none';
+ $('utSeg').style.display=uab&&!AB[K.uc].t.std?'':'none';
+ $('gSeg').parentNode.style.display=K.u==='none'?'none':'';
+ $('gcSeg').style.display=gab?'':'none';$('glSeg').style.display=(K.g==='dpub'||K.g==='dpri')?'':'none';
+ $('gtSeg').style.display=gab&&!AB[K.gc].t.std?'':'none';
+ var tu=tierOf(K.uc,K.ut),tg=tierOf(K.gc,K.gt);
+ setSeg('utSeg',tu);setSeg('gtSeg',tg);
+ if(K.uc==='jp')relabel('utSeg','國立');else relabel('utSeg','公立');
+ if(K.gc==='jp')relabel('gtSeg','國立');else relabel('gtSeg','公立');
+ var past={k:5,e:11,j:14,h:17};
+ for(var s in past){var el=$('st_'+s);el.className='stg'+(past[s]<a0+1?' past':'');}
+ function show(id,txt){$(id).innerHTML=txt}
+ show('a_k',$('st_k').className.indexOf('past')>0?'已讀完':'');show('a_e',$('st_e').className.indexOf('past')>0?'已讀完':'');
+ show('a_j',$('st_j').className.indexOf('past')>0?'已讀完':'');show('a_h',$('st_h').className.indexOf('past')>0?'已讀完':'');
+ var ut='';
+ if(uab){var d=AB[K.uc];ut=d.n+(d.t[tu].n?d.t[tu].n:'')+'，學費＋生活費每年約 <b>'+wan(abAmt(K.uc,tu,'ug'))+'</b>（'+d.ug+' 年）'}
+ else if(K.u!=='none')ut='學費＋住宿每年約 <b>'+wan(DOM.u[K.u]+DOM.live[K.ul])+'</b>（4 年）';
+ show('a_u',ut);
+ var gt='';
+ if(K.u!=='none'){if(gab){var d2=AB[K.gc];gt=d2.n+(d2.t[tg].n?d2.t[tg].n:'')+'，學費＋生活費每年約 <b>'+wan(abAmt(K.gc,tg,'pg'))+'</b>（'+d2.pg+' 年）'}
+ else if(K.g!=='none')gt='學費＋住宿每年約 <b>'+wan(DOM.g[K.g]+DOM.live[K.gl])+'</b>（2 年）';}
+ show('a_g',gt);
+}
+function relabel(id,txt){var b=$(id).querySelector('button[data-v="pub"]');if(b)b.textContent=txt}
+
+var CAT={k:'幼兒園',e:'國小',j:'國中',h:'高中',u:'大學',g:'研究所',art:'才藝',tut:'補習',trip:'出國遊學'};
+var COL=['var(--main)','var(--c2)','var(--c3)'],COLH=['#b4561b','#d99a3a','#8a6e5a'];
+function stageDesc(K,cat){
+ var m={pub:'公立',pri:'私立',qp:'準公共',dpub:'國內公立',dpri:'國內私立'};
+ if(cat==='k'||cat==='e'||cat==='j'||cat==='h')return m[K[cat]];
+ if(cat==='u'||cat==='g'){var v=K[cat];if(v==='abr'){var c=K[cat+'c'],t=tierOf(c,K[cat+'t']);return AB[c].n+(AB[c].t[t].n||'')}
+  var l=K[cat+'l'];return m[v]+(l==='home'?'':l==='out'?'・外宿':'・北部外宿')}
+ return '';
+}
+function update(){
+ var ins=document.querySelectorAll('input[data-k]');
+ for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i]){var v=getP(k);ins[i].value=v===''?'':v}}
+ setSeg('nSeg',S.n);updKids();updStages();
+ setSeg('artSeg',S.art.on);setSeg('tutSeg',S.tut.on);setSeg('tripSeg',S.trip.on);
+ $('exArt').className='ex'+(S.art.on?'':' off');$('exTut').className='ex'+(S.tut.on?'':' off');$('exTrip').className='ex'+(S.trip.on?'':' off');
+ setSeg('gdSeg',S.gD);setSeg('gaSeg',S.gA);setSeg('scSeg',S.scope);setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
+ $('rBox').style.display=S.rSel==='c'?'':'none';$('rCus').textContent=S.rSel==='c'?rate()+'%':'自填';
+ need();
+ var R=plan();monthly(R);summary(R);
+ dots();save();
+}
+
+/* 第 4 步 */
+function need(){
+ var tToday=0,tFut=0,h='<tr><th>階段</th><th>每年</th><th>合計</th></tr>',years={},kidsY=[],minY=1e9,maxY=0;
+ for(var i=0;i<S.n;i++){
+  var K=S.kids[i],L=costs(i),g={},order=[];
+  for(var j=0;j<L.length;j++){var it=L[j];tToday+=it.amt;tFut+=it.fv;
+   if(!g[it.cat]){g[it.cat]={n:0,amt:it.amt,sum:0};order.push(it.cat)}g[it.cat].n++;g[it.cat].sum+=it.amt;
+   if(!years[it.yr])years[it.yr]=[0,0,0];years[it.yr][i]+=it.fv;if(it.yr<minY)minY=it.yr;if(it.yr>maxY)maxY=it.yr}
+  if(S.n>1)h+='<tr class="kh"><td colspan="3">'+kname(i)+'</td></tr>';
+  for(var o=0;o<order.length;o++){var c=order[o],x=g[c];var d=stageDesc(K,c);
+   h+='<tr><td>'+CAT[c]+(d?'・'+d:'')+'<br><small style="color:var(--mut)">'+x.n+' 年</small></td><td>'+(c==='trip'?'—':wan(x.amt))+'</td><td>'+wan(x.sum)+'</td></tr>'}
+  if(!order.length)h+='<tr><td colspan="3" style="color:var(--mut)">明年起沒有要付的費用</td></tr>';
+ }
+ h+='<tr class="sum"><td>合計（今天的錢）</td><td></td><td>'+wan(tToday)+'</td></tr>';
+ $('o_stg').innerHTML=h;$('o_today').textContent=wan(tToday);$('o_fut').textContent=wan(tFut);
+ var lg='';if(S.n>1)for(var q=0;q<S.n;q++)lg+='<span><i style="background:'+COL[q]+'"></i>'+kname(q)+'</span>';
+ $('o_leg').innerHTML=lg;$('o_leg').style.display=S.n>1?'':'none';
+ chart(years,minY,maxY);
+}
+function chart(years,minY,maxY){
+ if(maxY===0){$('o_chart').innerHTML='';$('o_peak').innerHTML='目前沒有要付的費用';return}
+ var Wd=600,H=240,L=46,Rr=8,T=22,B=28,n=maxY-minY+1,pw=Wd-L-Rr,ph=H-T-B,bw=pw/n,mx=0,y,arr=[];
+ for(y=minY;y<=maxY;y++){var v=years[y]||[0,0,0],s=v[0]+v[1]+v[2];arr.push({y:y,s:s,v:v});if(s>mx)mx=s}
+ var step=Math.pow(10,Math.floor(Math.log(mx/1e4)/Math.LN10)),top=Math.ceil(mx/1e4/step)*step;if(top/step<3){step/=2;top=Math.ceil(mx/1e4/step)*step}
+ top=top*1e4;
+ var o='';
+ for(var gl=0;gl<=top+1;gl+=step*1e4){var gy=T+ph-gl/top*ph;o+='<line x1="'+L+'" x2="'+(Wd-Rr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#f0e0d1" stroke-width="1"/><text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" font-size="12" fill="#6f5c4e" text-anchor="end">'+fmt(gl/1e4)+'</text>'}
+ o+='<text x="4" y="12" font-size="12" fill="#6f5c4e">萬元</text>';
+ var srt=arr.slice().sort(function(a,b){return b.s-a.s}),pk={};for(var p=0;p<Math.min(3,srt.length);p++)if(srt[p].s>0)pk[srt[p].y]=1;
+ var lstep=Math.ceil(n/9);
+ for(var j=0;j<arr.length;j++){
+  var a=arr[j],x=L+j*bw,yy=T+ph,gap=Math.min(4,bw*.2);
+  for(var k=0;k<3;k++){var hh=a.v[k]/top*ph;if(hh<=0)continue;yy-=hh;o+='<rect x="'+(x+gap/2).toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+(bw-gap).toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+COLH[k]+'"'+(pk[a.y]?'':' opacity=".55"')+'/>'}
+  if(srt[0]&&a.y===srt[0].y)o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(yy-6).toFixed(1)+'" font-size="13" font-weight="700" fill="#82390c" text-anchor="middle">'+fmt(a.s/1e4)+'</text>';
+  if(j%lstep===0)o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-8)+'" font-size="12" fill="#6f5c4e" text-anchor="middle">'+a.y+'</text>';
+ }
+ $('o_chart').innerHTML='<svg viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="每年教育費用柱狀圖">'+o+'</svg>';
+ var top3=srt.slice(0,3).filter(function(z){return z.s>0}).map(function(z){return z.y}).sort();
+ $('o_peak').innerHTML='用錢高峰在 <b>'+top3.join('、')+' 年</b>，最高的一年約 <b>'+wan(srt[0].s)+'</b>（'+srt[0].y+' 年）。顏色深的柱子就是高峰。';
+}
+
+/* 第 6 步 */
+function monthly(R){
+ var E=num(S.mon);
+ $('o_mon').textContent=yuan(R.X);
+ $('o_monE').innerHTML=E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）';
+ var h='';
+ for(var i=0;i<R.kids.length;i++){var k=R.kids[i];
+  h+='<div><span>'+kname(i)+'：每月 <b>'+yuan(k.C)+'</b></span><span>存到 '+k.yr18+' 年（18 歲）</span></div>'}
+ $('o_kres').innerHTML=R.kids.length>1?h:'<div><span>每月存到</span><b>'+R.kids[0].yr18+' 年（孩子 18 歲）</b></div>';
+ // 晚開始
+ var minN=1e9;for(var a=0;a<R.kids.length;a++)if(R.kids[a].N<minN)minN=R.kids[a].N;
+ var ds=[0,36,60].filter(function(d){return d===0||minN-d>=24}),rows=[];
+ if(R.X>0&&ds.length>1){
+  for(var q=0;q<ds.length;q++){var tot=0,bad=false;
+   for(var b=0;b<R.kids.length;b++){var kd=R.kids[b],c=solve(kd.P,kd.S0,kd.pol,ds[q]);if(c==null){bad=true;break}tot+=c}
+   if(!bad)rows.push([ds[q],tot])}
+ }
+ $('o_waitB').style.display=rows.length>1?'':'none';
+ if(rows.length>1){var t='<tr><th>幾時開始</th><th>每月要存</th><th>比現在多</th></tr>';
+  for(var r=0;r<rows.length;r++){var w=rows[r];t+='<tr><td>'+(w[0]?'晚 '+w[0]/12+' 年（'+(Y0+w[0]/12)+' 年）':'現在開始')+'</td><td class="'+(w[0]?'late':'now')+'">'+fmt(w[1])+'</td><td>'+(w[0]?'+'+fmt(w[1]-rows[0][1])+(rows[0][1]>0?'<br><small>多 '+Math.round((w[1]/rows[0][1]-1)*100)+'%</small>':''):'—')+'</td></tr>'}
+  $('o_wait').innerHTML=t}
+ // 美元
+ var hasAb=R.Xab>0;$('usdBox').style.display=hasAb?'':'none';
+ if(hasAb){
+  var fvAb=0,curs={};
+  for(var z=0;z<S.n;z++){var Lz=costs(z);for(var y=0;y<Lz.length;y++){var it=Lz[y];if(it.ab&&inScope(it)){fvAb+=it.fv;curs[it.cat==='trip'?'trip':'x']=1}}}
+  var cs={};for(var u=0;u<S.n;u++){var K=S.kids[u];if(K.u==='abr')cs[AB[K.uc].n]=1;if(K.u!=='none'&&K.g==='abr')cs[AB[K.gc].n]=1}
+  var cn=Object.keys(cs),onlyUS=cn.length===1&&cn[0]==='美國';
+  $('o_usd').innerHTML=S.usd?'其中出國的部分，每月約<strong>US$ '+fmt(R.Xab/FX.USD)+'</strong><small style="color:var(--mut)">（以今天美元 '+FX.USD+' 換算，約台幣 '+yuan(R.Xab)+'）</small>':'其中出國的部分，每月約<strong>'+yuan(R.Xab)+'</strong>';
+  $('o_fx').innerHTML=(S.usd?(onlyUS?'用美元存、到時直接用美元付學費，就不用擔心那時候台幣換美元的匯率。':'用美元存可以先避開台幣匯率變動；'+cn.filter(function(x){return x!=='美國'}).join('、')+'要付當地貨幣，到時候還要再換一次，仍有匯率變動。')+'但存進去時的匯率每次不同，美元資產的報酬也會變動。':'出國費用是用外幣付的。')+
+   '<br>如果到時台幣比現在<b>貶值 10%</b>，出國費用要多準備約 <b>'+wan(fvAb*.1)+'</b>；升值 10% 則少約 '+wan(fvAb*.1)+'。匯率為假設，非保證。';
+ }
+}
+
+/* 第 7 步 */
+function summary(R){
+ var h='',E=num(S.mon);
+ for(var i=0;i<R.kids.length;i++){var k=R.kids[i];
+  h+='<div class="dl"><div><small>現在每月存</small><strong>'+yuan(k.C)+'</strong></div><i>➜</i><div><small>'+(S.n>1?kname(i):'小孩')+' 18 歲時（'+k.yr18+' 年）準備好</small><strong class="up">'+wan(k.Y)+'</strong></div></div>'}
+ $('o_dl').innerHTML=h;
+ $('o_tot').innerHTML=(S.n>1?'全家合計每月 <b>'+yuan(R.X)+'</b>':'')+(E>0?(S.n>1?'，':'')+'已在存 '+yuan(E)+'，'+(R.X>E?'還要多存 <b>'+yuan(R.X-E)+'</b>':'目前已足夠'):'');
+ var mx=Math.max(R.need,R.Y,R.noY,1);
+ function bar(cls,lab,v){var w=Math.max(v>0?3:0,Math.min(100,v/mx*100));return '<div class="bar '+cls+'"><span class="bl">'+lab+'</span><div class="bt"><i style="width:'+w.toFixed(1)+'%"></i></div><b>'+wan(v)+'</b></div>'}
+ $('o_bars').innerHTML='<div class="bh">18 歲時，大學以後的費用準備了多少？<span>'+(S.n>1?'（各自 18 歲時合計）':'')+'</span></div>'+
+  bar('n','需要',R.need)+bar('a','沒準備',R.noY)+bar('b','有準備',R.Y)+
+  '<p style="font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0">「沒準備」是只靠目前已有的存款與保單；「有準備」是每月存 '+yuan(R.X)+'。</p>';
+ $('o_assume').innerHTML='試算假設：報酬率每年 '+rate()+'%、國內學費每年漲 '+S.gD+'%、國外 '+S.gA+'%，皆為假設值，非保證；匯率以臺灣銀行 2026/12/15 牌告換算，會變動。本試算僅供參考，實際費用依學校公告為準。';
+}
+
+function dots(){var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}$('dots').innerHTML=h}
+function go(n){S.step=Math.max(0,Math.min(steps.length-1,n));for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');update();try{window.scrollTo(0,0)}catch(e){}}
+
+kidBoxHTML();stagesHTML();
+document.addEventListener('input',function(e){var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;setP(k,t.value===''?'':+t.value);update()});
+document.addEventListener('click',function(e){
+ var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
+ if(!t||t===document)return;
+ var p=t.parentNode,v=t.getAttribute('data-v'),K=S.kids[S.tab];
+ if(t.getAttribute('data-go')!=null){go(+t.getAttribute('data-go'));return}
+ if(t.getAttribute('data-tab')!=null){S.tab=+t.getAttribute('data-tab');update();return}
+ if(t.hasAttribute('data-next')){go(S.step+1);return}
+ if(t.hasAttribute('data-prev')){go(S.step-1);return}
+ if(t.id==='copyBtn'){var f=['k','e','j','h','u','uc','ut','ul','g','gc','gt','gl'];for(var i=0;i<S.n;i++){if(i===S.tab)continue;for(var j=0;j<f.length;j++)S.kids[i][f[j]]=K[f[j]]}t.textContent='已套用 ✓';setTimeout(update,900);save();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(v==null)return;
+ var pid=p.id;
+ if(pid.indexOf('bornSeg')===0){S.kids[+p.getAttribute('data-kid')].born=+v;update();return}
+ switch(pid){
+  case 'nSeg':S.n=+v;break;
+  case 'kSeg':K.k=v;break;case 'eSeg':K.e=v;break;case 'jSeg':K.j=v;break;case 'hSeg':K.h=v;break;
+  case 'uSeg':K.u=v;break;case 'ucSeg':K.uc=v;break;case 'utSeg':K.ut=v;break;case 'ulSeg':K.ul=v;break;
+  case 'gSeg':K.g=v;break;case 'gcSeg':K.gc=v;break;case 'gtSeg':K.gt=v;break;case 'glSeg':K.gl=v;break;
+  case 'artSeg':S.art.on=+v;break;case 'tutSeg':S.tut.on=+v;break;case 'tripSeg':S.trip.on=+v;break;
+  case 'gdSeg':S.gD=+v;break;case 'gaSeg':S.gA=+v;break;
+  case 'scSeg':S.scope=v;break;case 'rPick':S.rSel=v;break;case 'usdSeg':S.usd=+v;break;
+  default:return;
+ }
+ update();
+});
+go(S.step||0);
+})();
+</script>
+</body>
+</html>
