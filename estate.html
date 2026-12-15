@@ -148,7 +148,7 @@ html:not(.pro) [data-proonly]{display:none!important}
 <header>
   <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset="1" stop-color="#df9f36"/></linearGradient></defs><rect x="15" y="33" width="34" height="24" rx="3" fill="url(#hg)"/><rect x="12" y="27" width="40" height="9" rx="2.5" fill="#f2bf5a"/><rect x="29" y="27" width="6" height="30" fill="#c9852a" opacity=".55"/><path d="M32 27v-9" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 20c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 19c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>
   <h1>遺產稅試算</h1>
-  <p>一步一步，看看家人要準備多少稅金</p>
+  <p>一步一步，看看家人在這段時間要準備多少錢</p>
 </header>
 <div class="wrap">
 <div class="dots" id="dots"></div>
@@ -224,31 +224,44 @@ html:not(.pro) [data-proonly]{display:none!important}
     <div data-b="2"><b>15%</b><span>5,621 萬～1 億 1,242 萬</span></div>
     <div data-b="3"><b>20%</b><span>超過 1 億 1,242 萬</span></div>
   </div>
-  <div class="note">不論要不要繳稅，都要在 <b>過世後 6 個月內</b> 申報，拿到證明書才能辦理過戶、領存款。</div>
+  <div class="note"><b>就算不用繳稅</b>，也要在過世後 6 個月內申報，拿到證明書才能辦理過戶、領存款。在這之前，帳戶都是凍結的。</div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
 <section class="card step" data-s="4">
   <div class="kick">第 5 步</div>
-  <h2>繳稅的錢夠不夠？</h2>
-  <p class="sub">稅要先繳清，房子才能過戶給家人</p>
-  <label for="ins">已有的身故保險金<small>要保人＝被保險人，且有指定受益人</small></label>
-  <div class="unit"><input type="number" id="ins" inputmode="decimal" data-k="ins"><span>萬</span></div>
-  <div class="row3">
-    <div class="big"><small>要繳的稅</small><strong id="o_need"></strong></div>
-    <div class="big"><small>存款</small><strong id="o_dep"></strong></div>
-    <div class="big"><small>保險金</small><strong id="o_ins"></strong></div>
+  <h2>帳戶凍結時，錢夠用嗎？</h2>
+  <p class="sub">人一走，名下帳戶就會凍結，但家裡每個月還是要用錢</p>
+  <div class="warnbig">從過世到辦完繼承，通常要 <b>好幾個月</b><br>這段時間，存款原則上不能動用</div>
+  <span class="lb">每個月要付的錢</span>
+  <div class="row2">
+    <div><label for="mMort">房貸／房租</label><div class="unit"><input type="number" id="mMort" inputmode="decimal" data-k="mMort"><span>萬</span></div></div>
+    <div><label for="mLive">家庭生活費</label><div class="unit"><input type="number" id="mLive" inputmode="decimal" data-k="mLive"><span>萬</span></div></div>
   </div>
+  <div class="row2">
+    <div><label for="mKid">孩子照顧／學費</label><div class="unit"><input type="number" id="mKid" inputmode="decimal" data-k="mKid"><span>萬</span></div></div>
+    <div><label for="mBiz">公司薪水／週轉</label><div class="unit"><input type="number" id="mBiz" inputmode="decimal" data-k="mBiz"><span>萬</span></div></div>
+  </div>
+  <span class="lb">預估凍結多久</span>
+  <div class="seg" id="frzSeg"><button data-v="6">6 個月</button><button data-v="9">9 個月</button><button data-v="12">12 個月</button></div>
+  <label for="once">後事、醫療等一次支出</label>
+  <div class="unit"><input type="number" id="once" inputmode="decimal" data-k="once"><span>萬</span></div>
+  <span class="lb">家人馬上能用的錢</span>
+  <div class="row2">
+    <div><label for="fam">家人自己的存款<small>不在過世者名下</small></label><div class="unit"><input type="number" id="fam" inputmode="decimal" data-k="fam"><span>萬</span></div></div>
+    <div><label for="ins">已有的身故保險金<small>有指定受益人</small></label><div class="unit"><input type="number" id="ins" inputmode="decimal" data-k="ins"><span>萬</span></div></div>
+  </div>
+  <div class="parts" id="p_cash"></div>
   <div class="big" id="b_gap"><small id="o_gapL"></small><strong id="o_gap"></strong><em id="o_gapE"></em></div>
-  <div class="note">過世後存款會先被凍結。<b>拿來繳遺產稅</b>：需多數繼承人同意（人數過半且應繼分過半，或應繼分合計超過 2/3）；<b>領出來分給家人</b>：仍需<b>全體繼承人</b>同意。指定受益人的保險金，受益人可以自己申請，比較快拿到。</div>
-  <div class="src"><b>繳稅期限：</b>收到核定稅單後 2 個月內繳清；一次繳有困難，可申請分 18 期以內繳納（115 年修法後不限金額，需加計利息）。</div>
+  <div class="note">過世者的存款：<b>拿來繳遺產稅</b>，需多數繼承人同意（人數過半且應繼分過半，或應繼分合計超過 2/3）；<b>領出來給家裡用</b>，要等繳完稅（或拿到免稅證明），而且需<b>全體繼承人</b>同意。私下提領可能觸法。<br>指定受益人的保險金，受益人可以自己申請，比較快拿到。</div>
+  <div class="src"><b>公司薪水：</b>公司（法人）的帳戶不會因負責人過世凍結；但如果是個人名義的商號，或平常靠老闆個人帳戶週轉，就可能受影響。<br><b>繳稅期限：</b>收到核定稅單後 2 個月內繳清；一次繳有困難，可申請分 18 期以內繳納（115 年修法後不限金額，需加計利息）。</div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
 </section>
 
 <section class="card step" data-s="5">
   <div class="kick">第 6 步・總結</div>
   <h2>可以先準備什麼？</h2>
-  <div class="first"><small>現在預估的遺產稅</small><strong id="s_tax"></strong><p id="s_taxP"></p></div>
+  <div class="first"><small id="s_taxL"></small><strong id="s_tax"></strong><p id="s_taxP"></p></div>
 
   <div class="plan">
     <h3><i>1</i>分年贈與，慢慢移轉</h3>
@@ -276,9 +289,9 @@ html:not(.pro) [data-proonly]{display:none!important}
 
   <div class="plan">
     <h3><i>2</i>用保險金，直接留一筆錢</h3>
-    <p>身故保險金可以<b>指定受益人和比例</b>，家人直接拿到一筆現金，不用等遺產分割，也能拿來繳遺產稅。</p>
+    <p>身故保險金可以<b>指定受益人和比例</b>，家人直接拿到一筆現金，不用等帳戶解凍、也不用等遺產分割，可以先付房貸、生活費，也能拿來繳遺產稅。</p>
     <p id="s_insT"></p>
-    <div class="big"><small>建議預留的稅源</small><strong id="s_ins"></strong><em>讓家人繳稅時手上有現金，不必急著賣房</em></div>
+    <div class="big"><small>建議再準備的現金</small><strong id="s_ins"></strong><em>讓家人在帳戶凍結時，房貸、生活、孩子都不中斷</em></div>
     <p style="font-size:14px;color:var(--mut)">擔心孩子一次拿到一大筆錢？可以再搭配<a href="trust.html" style="color:var(--main);font-weight:700">保險金信託</a>，讓錢照約定的方式分次給。</p>
     <div class="note"><b>保險金不是一定不用課稅。</b>指定受益人的身故保險金，依法原則上不計入遺產（遺產及贈與稅法第 16 條第 9 款）；但國稅局會依<b>「實質課稅原則」</b>看整體情況，有下列情形，仍可能被算回遺產課稅：
       <div class="tags"><span>帶病投保</span><span>高齡投保</span><span>短期投保</span><span>躉繳投保</span><span>舉債投保</span><span>密集投保</span><span>鉅額投保</span><span>保險給付≦已繳保費</span></div>
@@ -296,6 +309,7 @@ html:not(.pro) [data-proonly]{display:none!important}
       <li>指定受益人之人壽保險金不計入遺產總額（同法第 16 條第 9 款）；實質課稅八大態樣：財政部 109/7/1「實務上死亡人壽保險金依實質課稅原則核課遺產稅案例及參考特徵」。</li>
       <li>最低稅負制：受益人與要保人非同一人之人壽保險死亡給付，每一申報戶全年 3,740 萬以下免計入（所得基本稅額條例）。</li>
       <li>死亡前 2 年內贈與配偶及特定親屬之財產，視為遺產（同法第 15 條）；115 年修法後，這部分的遺產稅由受贈人按比例負擔。</li>
+      <li>過世後帳戶凍結期間依個案而定，從申報、核定、繳稅到辦理繼承，通常需數月；本試算以 6／9／12 個月估算。</li>
       <li>遺產存款繳稅多數決、分期繳納不限金額：115 年遺產及贈與稅法修正（第 30 條）。</li>
       <li>市價換算公告現值的成數（大樓約 3 成、透天約 5 成、土地約 8 成）為粗估，實際依各地公告現值及房屋評定現值為準。</li>
       <li>未成年子女：每人 56 萬外，再按距滿 18 歲的年數每年加扣 56 萬，不滿一年以一年計（同法第 17 條）。</li>
@@ -321,8 +335,8 @@ var LAW={
  116:{ex:1492,gift:273}
 };
 var D_SP=553,D_KID=56,D_PAR=138,D_FUN=138,B1=5621,B2=11242;
-var DEF={step:0,yr:'116',sp:1,kids:2,minor:[0,0],ages:[10,10],par:0,reMode:'mkt',reMkt:12000,reType:0.3,re:4000,dep:200,stk:500,oth:0,debt:0,ins:0,gyr:10,gp:1,gamt:273,gAuto:1};
-var KEY='estateV2';
+var DEF={step:0,yr:'116',sp:1,kids:2,minor:[0,0],ages:[10,10],par:0,reMode:'mkt',reMkt:12000,reType:0.3,re:4000,dep:200,mMort:5,mLive:5,mKid:2,mBiz:0,frz:9,once:50,fam:30,stk:500,oth:0,debt:0,ins:0,gyr:10,gp:1,gamt:273,gAuto:1};
+var KEY='estateV3';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
@@ -331,7 +345,7 @@ function $(id){return document.getElementById(id)}
 function num(v){v=+v;return isFinite(v)&&v>0?v:0}
 function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
 function wan(w){if(w>=100)return fmt(w)+' 萬';return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬'}
-var NAMES=['年度','家人','財產','稅額','稅源','總結'];
+var NAMES=['年度','家人','財產','稅額','現金','總結'];
 var steps=document.querySelectorAll('.step');
 
 function taxOf(net){
@@ -384,18 +398,23 @@ function update(){
  $('o_taxR').textContent=R.tax>0?'約佔遺產的 '+(Math.round(R.tax/R.gross*1000)/10)+'%':'沒有超過免稅額＋扣除額，不用繳';
  $('b_tax').className='big'+(R.tax>0?'':' good');
  var ld=$('lad').children;for(var j=0;j<ld.length;j++)ld[j].className=(+ld[j].getAttribute('data-b')===R.band)?'on':'';
- // step 5
- var cash=num(S.dep)+num(S.ins),gap=R.tax-cash;
- $('o_need').textContent=wan(R.tax);$('o_dep').textContent=wan(num(S.dep));$('o_ins').textContent=wan(num(S.ins));
- if(R.tax<=0){$('o_gapL').textContent='結果';$('o_gap').textContent='不用繳遺產稅';$('o_gapE').textContent='';$('b_gap').className='big good'}
- else if(gap<=0){$('o_gapL').textContent='現金夠嗎？';$('o_gap').textContent='夠';$('o_gapE').textContent=num(S.ins)>=R.tax?'保險金就足夠繳稅':'存款拿來繳稅，需多數繼承人同意';$('b_gap').className='big good'}
- else{$('o_gapL').textContent='還差';$('o_gap').textContent=wan(gap);$('o_gapE').textContent='不夠的部分，家人可能要先借錢或賣房';$('b_gap').className='big bad'}
+
+ // step 5 cash flow
+ var mon=num(S.mMort)+num(S.mLive)+num(S.mKid)+num(S.mBiz),frz=num(S.frz)||9;
+ var living=mon*frz+num(S.once);
+ var taxOwn=Math.max(0,R.tax-num(S.dep));
+ var needAll=living+taxOwn,have=num(S.fam)+num(S.ins),gap=needAll-have;
+ setSeg('frzSeg',S.frz);
+ $('p_cash').innerHTML=rows([['每月支出 '+wan(mon)+' × '+frz+' 個月',wan(mon*frz),1],['一次支出',wan(num(S.once)),1],['遺產稅'+(R.tax>0&&num(S.dep)>0?'（扣掉可用存款繳的部分）':''),wan(taxOwn),1],['這段時間要準備',wan(needAll),1,1],['家人馬上能用的錢','－'+wan(have),1]]);
+ if(gap<=0){$('o_gapL').textContent='現金夠嗎？';$('o_gap').textContent='夠';$('o_gapE').textContent='還多 '+wan(-gap);$('b_gap').className='big good'}
+ else{$('o_gapL').textContent='凍結期間，現金還差';$('o_gap').textContent=wan(gap);$('o_gapE').textContent='不夠的部分，家人可能要先借錢、賣房或停掉孩子的安排';$('b_gap').className='big bad'}
  // step 6
- $('s_tax').textContent=R.tax>0?wan(R.tax):'0 元';
- $('s_taxP').textContent=R.tax>0?(gap>0?'現金還差 '+wan(gap):'現金目前夠用'):'目前不用繳遺產稅';
- var need=Math.max(0,R.tax-num(S.ins));
- $('s_insT').textContent=R.tax<=0?'目前沒有稅要繳，可以先把保險放在照顧家人的生活。':(num(S.ins)>=R.tax?'現有保險金已經足夠預留稅源。':'把「要繳的稅」準備成保險金，指定給家人。');
- $('s_ins').textContent=R.tax<=0?'—':(need>0?wan(need):'已足夠');
+ $('s_taxL').textContent='帳戶凍結期間，現金還差';
+ $('s_tax').textContent=gap>0?wan(gap):'夠用';
+ $('s_taxP').textContent=(R.tax>0?'其中遺產稅預估 '+wan(R.tax):'不用繳遺產稅，但帳戶一樣會凍結');
+ var need=Math.max(0,gap);
+ $('s_insT').textContent=gap>0?'把凍結期間不夠的錢，準備成保險金，指定給家人。':'目前現金夠用；保險金仍可讓家人不用動到自己的存款。';
+ $('s_ins').textContent=need>0?wan(need):'已足夠';
  $('gamtS').textContent=S.gAuto?'先用每人每年免稅額 '+R.giftEx+' 萬':'每人每年免稅額 '+R.giftEx+' 萬';
  var giftTot=Math.min(num(S.gamt)*num(S.gyr),R.gross),famTot=num(S.gamt)*num(S.gyr)*(+S.gp===2?2:1);
  var net2=Math.max(0,R.gross-giftTot-R.ex-R.ded),tax2=taxOf(net2),saved=Math.max(0,R.tax-tax2);
@@ -449,6 +468,7 @@ document.addEventListener('click',function(e){
   case 'parSeg':S.par=+v;break;
   case 'gyrSeg':S.gyr=+v;break;
   case 'gpSeg':S.gp=+v;break;
+  case 'frzSeg':S.frz=+v;break;
   case 'reModeSeg':S.reMode=v;break;
   case 'reTypeSeg':S.reType=+v;break;
   default:return;
