@@ -402,6 +402,7 @@ td.neg{color:var(--red)}
   <span class="lb">保費怎麼繳</span>
   <div class="seg" data-seg="nSplit"><button data-v="all">全部當目標保費</button><button data-v="min">最低目標保費＋定期定額</button></div>
   <div class="okn" id="o_nSplit"></div>
+  <div id="nTcBox"><label for="n_tc">目標保費（每年，元）</label><input type="number" id="n_tc" step="12000" inputmode="numeric" placeholder="留空＝最低 24,000"><div class="okn" id="o_nTc"></div></div>
   <span class="lb">保單型態</span>
   <div class="seg" data-seg="nTy" style="grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row"><button data-v="auto">自動選擇</button><button data-v="A">甲型</button><button data-v="B">乙型</button><button data-v="AR">甲型＋退休降保額</button><button data-v="BA">乙型→退休轉甲型</button></div>
   <p class="meta" id="o_nTy"></p>
@@ -673,7 +674,7 @@ function minRatio(a){return a<=30?1.9:a<=40?1.6:a<=50?1.4:a<=60?1.2:a<=70?1.1:a<
 var NTY='A';
 function nSim(U,PF,W,EX,SPL,GAP,FC){EX=EX||0;var req=0,SvAcc=0,tyB=NTY==='B'||NTY==='BA',cvA=NTY==='BA'||NTY==='AR',cvD=false;SPL=SPL||S.n.split;var Sv=S.n.S*1e4,r=S.n.r/100,av=0,avD=0,ok=true,T=0,paid=0,rows={},y=0,fee5=0,TT=0;
  for(var a=S.age;a<=S.end;a++){var c=0,w=0;
-  if(a<S.ret&&U.rows[a]){c=U.rows[a].out-(PF.rows[a]&&PF.rows[a].p?PF.rows[a].p:0);c=Math.max(0,c)+(typeof EX==='function'?EX(a):EX);if(!T){T=SPL==='min'?Math.min(c,S.age<15?7500:24000):c;if(FC&&FC.T>T)T=FC.T;TT=T;if(S.n.Sm!=='custom')Sv=Math.ceil(T*uMul(S.age).min/1e3-1e-9)*1e3;if(FC&&FC.Sv>Sv)Sv=FC.Sv}y++;
+  if(a<S.ret&&U.rows[a]){c=U.rows[a].out-(PF.rows[a]&&PF.rows[a].p?PF.rows[a].p:0);c=Math.max(0,c)+(typeof EX==='function'?EX(a):EX);if(!T){var tmn=S.age<15?7500:24000;T=SPL==='min'?Math.min(c,Math.max(tmn,Math.round((+S.n.tc||0)/100)*100)):c;if(FC&&FC.T>T)T=FC.T;TT=T;if(S.n.Sm!=='custom')Sv=Math.ceil(T*uMul(S.age).min/1e3-1e-9)*1e3;if(FC&&FC.Sv>Sv)Sv=FC.Sv}y++;
    var tp=Math.min(c,T),ex=c-tp,fr=nFee(y);fr=fr?Math.max(0,fr-nDisc(T)):0;av+=tp*(1-fr)+ex*0.95;paid+=c;if(c>0)req=Math.max(req,av*(minRatio(a)-(tyB?1:0)));if(y<=5)fee5+=tp*fr+ex*0.05}
   if(a>=S.ret&&cvA&&!cvD){cvD=true;tyB=false;SvAcc=Sv;Sv=Math.ceil(av*minRatio(a)/1e4)*1e4}
   if(a>=S.ret){if(S.n.post==='div'){var wd=0,xa=0;var tg=cvt(a)*av;if(avD<tg)avD=tg;if(avD>av)avD=av;wd=avD*uY();xa=GAP?Math.min(av-avD,Math.max(0,GAP(a)-wd)):0;av-=xa;w=wd+xa}else{var Wt=W*Math.pow(1+S.inf/100,a-S.ret);w=Math.min(Wt,av);if(w<Wt-1)ok=false;av-=w}}
@@ -724,7 +725,7 @@ function renderStatic(){
  $('lg').innerHTML=SER.map(function(s){return '<span><i style="background:var('+s[1]+')"></i>'+s[0]+'</span>'}).join('')+'<span><i style="background:var(--red);height:3px"></i>生活費</span>';
 }
 function fill(){
- [['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['u_yp','u.yp'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
+ [['n_tc','n.tc'],['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['u_yp','u.yp'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
  [].forEach.call(document.querySelectorAll('[data-it]'),function(el){el.value=S.items[+el.getAttribute('data-it')]});
  [].forEach.call(document.querySelectorAll('[data-fi]'),function(el){el.value=S.u.f[+el.getAttribute('data-fi')][el.getAttribute('data-fk')]});
 }
@@ -798,6 +799,7 @@ function update(){
  $('o_nSR').textContent=N.T?('可選 '+wan(N.T*um.min)+'～'+wan(N.T*um.max)+'（目標保費 '+ntd(N.T)+'／年）'):'';
  var oth=nSim(U,PF,N.W,0,S.n.split==='min'?'all':'min'),fA=S.n.split==='all'?N.fee5:oth.fee5,fM=S.n.split==='min'?N.fee5:oth.fee5;
  $('o_nSplit').textContent='前五年保費費用：全部當目標保費約 '+wan(fA)+'；最低目標保費（'+ntd(S.age<15?7500:24000)+'／年）＋其餘定期定額約 '+wan(fM)+'，可少扣約 '+wan(fA-fM)+'。'+(S.n.split==='min'?'目前採最低目標保費，基本保額也跟著降低。':'');
+ (function(){var bx=$('nTcBox');bx.style.display=S.n.split==='min'?'':'none';var tc=+S.n.tc||0,o=$('o_nTc');if(S.n.split!=='min'){o.innerHTML='';return}var X0=S.ex||0,Nb=calc(X0).N;if(!(tc>24000)){o.innerHTML='目前用最低目標保費 '+n0(Nb.T)+'／年，其餘用定期定額超額存入（費用最低）。可以輸入 36,000、48,000 比較看看';return}S.n.tc=0;var Na=calc(X0).N;S.n.tc=tc;var k=S.ret-1,avA=Na.rows[k]?Na.rows[k].av:0,avB=Nb.rows[k]?Nb.rows[k].av:0,df=Nb.fee5-Na.fee5,dv=avA-avB;o.innerHTML='目標保費 <b>'+n0(Nb.T)+'</b>（最低是 '+n0(Na.T)+'）：<br>前 5 年保費費用多扣約 <b>'+n0(df)+' 元</b><br>'+k+' 歲時帳戶少約 <b>'+n0(dv)+' 元</b>（'+(avA?(dv/avA*100).toFixed(1):0)+'%）'+(Nb.exam&&!Na.exam?'<br><span class="capx">⚠ 調高後保額超過免體檢額度</span>':'')+(Nb.T<tc?'<br>（每年實際存入只有 '+n0(Nb.T)+'，目標保費最多只能放到這裡）':'')})();
  var nr=N.rows[S.ret-1]||N.rows[S.age],npaid=0;for(var a7=S.age;a7<S.ret;a7++)npaid+=N.rows[a7].c;
  $('o_nAvL').textContent='預計 '+S.ret+' 歲退休時'+nm('n')+'帳戶價值';$('o_nAv').textContent=wan(nr.av);$('o_nAvT').textContent='累計存入 '+wan(npaid)+'，以年報酬 '+S.n.r+'% 試算，已扣保費費用、管理費與保險成本';
 var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)return;var nr2=N.rows[a];if(!nr2)return;var p=Math.round(cvt(a)*100);cb+='<div class="bar"><span>'+a+' 歲</span><div><i style="width:'+p+'%;background:var(--c5)"></i></div><b>'+p+'%｜配息 '+n0(nr2.wd/12)+(nr2.xa>1?'＋提領 '+n0(nr2.xa/12):'')+'</b></div>'});$('o_cvBars').innerHTML='<p class="meta" style="margin-top:10px">各年齡已轉配息型的比例與每月配息（只領配息、不動本金；還沒轉的部分繼續累積）</p>'+cb;
