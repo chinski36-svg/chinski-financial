@@ -32,6 +32,15 @@ button,input,select{font:inherit;color:inherit}
 .exAmt{display:flex;align-items:center;gap:8px;justify-content:center}.exAmt span{color:var(--mut);font-weight:700}.exAmt input{max-width:180px;text-align:center;font-size:22px;font-weight:900}
 .exq{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px}
 .nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}</style>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
+<style>
+.cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
+.cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
+.cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
+.cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+html.pro .cta{display:none}
+html:not(.pro) [data-proonly]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -313,7 +322,7 @@ td.neg{color:var(--red)}
   <div class="kick">第 5 步</div>
   <h2>自己已經準備多少？</h2>
   <p class="sub">之前買的儲蓄險、年金險，退休時也能派上用場</p>
-  <p class="meta">不含下一步要規劃的資金；沒有就留 0</p>
+  <p class="meta"><span data-proonly>不含下一步要規劃的資金；</span>沒有就留 0</p>
   <div class="row2">
     <div><label for="pre_l">退休時可領回一筆（萬元）</label><input type="number" id="pre_l" inputmode="decimal"></div>
     <div><label for="pre_m">退休後每月可領（元）</label><input type="number" id="pre_m" inputmode="numeric"></div>
@@ -354,10 +363,8 @@ td.neg{color:var(--red)}
   <div id="lumpBox">
   <label for="u_amt">放進<span class="nm" data-k="u"></span>的資金（萬元）</label>
   <input type="number" id="u_amt" inputmode="decimal">
-  <details><summary>基金配置與配息（可改成最新數字）</summary>
-    <div class="fh"><span style="text-align:left">基金</span><span>比例%</span><span>淨值</span><span>月配息</span></div>
-    <div id="u_funds"></div><p class="meta" id="o_uSum"></p>
-  </details>
+  <label for="u_yp">預估年化配息率（%）</label><input type="number" id="u_yp" step="0.1" inputmode="decimal">
+  <div style="display:none"><div id="u_funds"></div><p class="meta" id="o_uSum"></p></div>
   <div class="flow">
     <div class="node u"><b><span class="nm" data-k="u"></span> 預估配息</b><div class="row2" style="margin-top:6px"><div><small>每月</small><strong id="o_uDiv"></strong></div><div><small>每年</small><strong id="o_uDivY"></strong></div></div><small id="o_uDivM"></small></div>
     <div class="arrow"></div>
@@ -552,7 +559,19 @@ td.neg{color:var(--red)}
   <div class="btns"><button data-go="5">上一步</button><button class="go" data-adv="1">回到面談版</button></div>
 </section>
 
-<footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
+<section class="card step" data-s="11">
+  <div class="kick">總結</div>
+  <h2>退休金，還差多少？</h2>
+  <div class="stat dk"><small id="o_pbL"></small><strong id="o_pb"></strong><em id="o_pbT"></em></div>
+  <div class="cta">
+    <b>想知道可以怎麼規劃？</b>
+    <p>每個家庭的情況不一樣，歡迎跟我聊聊，一起看看怎麼把缺口補上。</p>
+    <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
+  </div>
+  <div class="btns"><button data-go="10">上一步</button><button class="go" id="resetBtn2">清除資料，換下一位</button></div>
+</section>
+
+<footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" data-proonly style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
 </div>
 
 <script>
@@ -561,8 +580,8 @@ var $=function(id){return document.getElementById(id)};
 var DEF={who:'L',age:35,sex:'女',
  lb:{w:45800,y:30,a:65,ym:'start',cut:1},st:23,od:{on:0,y:10,w:60000,got:0},lp:{b:50,w:50000,s:0,g:2,r:3,mode:'simple',take:'lump'},g:{b:45000,y:30,a:65},f:{m:0,a:65,u:0,w:29500,y:15,la:65,s:0},ag:{y:30,amt:15000,r:10},hw:{y:30},mig11:0,mig12:0,pre:{l:0,m:0},m:{b:40000,y:20,k:'O'},
  lvl:1,items:[18000,8000,6000,10000,8000],ret:65,end:90,inf:2,
- u:{amt:200,f:[{k:'DSP5',nav:7.7847,div:0.06,p:40},{k:'JFP11',nav:68.93,div:0.586,p:30},{k:'FRP4',nav:9.45,div:0.067,p:30}]},
- mode:'simple',share:50,ex:0,exTo:'n',ag0:50,cs0:100,risk:{DSP5:1,JFP11:1,FRP4:0,UNDA:1},n:{ty:'auto',S:200,r:5,after:'keep',Sm:'auto',split:'min',post:'div',c0:50,cs:25},pf:{code:'PF65',pay:6,auto:1},buy:33.211,sell:33.051,yr:65,step:0,mig13:0};
+ u:{amt:200,yp:9,f:[{k:'DSP5',nav:7.7847,div:0.06,p:40},{k:'JFP11',nav:68.93,div:0.586,p:30},{k:'FRP4',nav:9.45,div:0.067,p:30}]},
+ mode:'simple',share:50,ex:0,exTo:'n',ag0:50,cs0:100,risk:{DSP5:1,JFP11:1,FRP4:0,UNDA:1},n:{ty:'auto',S:200,r:5,after:'keep',Sm:'auto',split:'min',post:'div',c0:50,cs:25},pf:{code:'PF65',pay:6,auto:1},buy:33.211,sell:33.051,yr:65,step:0,mig13:0,mig14:0};
 var S=JSON.parse(JSON.stringify(DEF));
 try{var sv=JSON.parse(localStorage.getItem('retireV10')||'null');if(sv){for(var k in DEF){if(sv[k]!=null){S[k]=(typeof DEF[k]==='object'&&!Array.isArray(DEF[k]))?Object.assign({},DEF[k],sv[k]):sv[k]}}}}catch(e){}
 S.ex=0;S.exAuto=0;
@@ -571,11 +590,12 @@ S.mode='simple';
 if(!S.mig12){['who','age','sex','st','ret','end','inf','items','lvl'].forEach(function(k){S[k]=JSON.parse(JSON.stringify(DEF[k]))});S.lb=JSON.parse(JSON.stringify(DEF.lb));S.lp=JSON.parse(JSON.stringify(DEF.lp));S.u.amt=DEF.u.amt;S.u.no=0;S.pre={l:0,m:0};S.ex=0;S.exAuto=0;S.pf.auto=1;S.yr=DEF.ret;S.step=0;S.mig12=1}
 if(!S.mig13){S.ret=65;S.yr=65;S.end=DEF.end;S.n.r=5;S.exTo='n';S.pf={code:'PF65',pay:6,auto:1};S.mig13=1}
 S.exTo='n';
+if(!S.mig14){S.u.yp=9;S.mig14=1}
 if(S.u.no==null){S.u.no=(+S.u.amt>0)?0:1;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}
 function preAt(a){var p=S.pre||{},n=S.end-S.ret+1;return a>=S.ret?((+p.l||0)*1e4/n+(+p.m||0)*12):0}
 function pen(r){return r.v[0]+r.v[1]+r.v[2]+(r.v[7]||0)}
 function save(){try{localStorage.setItem('retireV10',JSON.stringify(S))}catch(e){}}
-var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備'];
+var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備','總結'];
 var ITEMS=['吃與日常','居住與水電','交通','醫療與保險','休閒與旅遊'];
 var LV=[{n:'基本',d:'簡單過日子',v:[12000,6000,3000,8000,1000]},{n:'小康',d:'偶爾小旅行',v:[18000,8000,6000,10000,8000]},{n:'優渥',d:'每年出國',v:[25000,12000,10000,12000,33000]}];
 function ntd(v){return 'NT$ '+Math.round(v).toLocaleString('zh-TW')}
@@ -609,7 +629,7 @@ function need(a){return mon()*12*Math.pow(1+S.inf/100,a-S.age)}
 
 /* ---- UOS ---- */
 function uFee(P){return P<2e6?5:P<5e6?4:P<1e7?3:2}
-function uY(){var t=0,s=0;S.u.f.forEach(function(f){t+=+f.p||0;s+=(f.nav>0?f.div/f.nav*12:0)*(+f.p||0)});return t?s/t:0}
+function uY(){if(+S.u.yp>0)return (+S.u.yp)/100;var t=0,s=0;S.u.f.forEach(function(f){t+=+f.p||0;s+=(f.nav>0?f.div/f.nav*12:0)*(+f.p||0)});return t?s/t:0}
 function mult(a,fee){return a<15?3:a<=30?1.9:a<=40?1.6:a<=50?1.4:a<=60?1.2:a<=64?1.1:a<=70?1.1*(1-fee/100):1.02*(1-fee/100)}
 function uos(){var P=(S.u.no?0:(+S.u.amt||0))*1e4,fee=uFee(P),y=uY(),av=P*(1-fee/100),cov=P*mult(S.age,fee),rows={};
  for(var a=S.age;a<=S.end;a++){if(a>S.age&&[15,31,41,51,61,65,71].indexOf(a)>=0)cov=Math.min(cov,mult(a,fee)*av);
@@ -663,9 +683,9 @@ function nSim(U,PF,W,EX,SPL,GAP,FC){EX=EX||0;var req=0,SvAcc=0,tyB=NTY==='B'||NT
 function exLim(a){return a<=40?1000e4:a<=50?700e4:a<=60?400e4:a<=70?100e4:0}
 var PFFACE=0;function exChk(o){var n=o.Sv+PFFACE;o.nar0=n;o.exam=n>exLim(S.age);return o}
 function tyName(t){return t==='B'?'乙型':t==='BA'?'先用乙型存，退休時改成甲型':t==='AR'?'甲型，退休時調降保額':'甲型'}
-function capTxt(N){if(!N||!N.T)return '';return (N.exam?'<span class="capx">⚠ 保額合計約 '+wan(N.nar0)+'，超過免體檢額度（'+S.age+' 歲 '+wan(exLim(S.age))+'），客戶需要體檢</span><br>':'')+tyName(N.ty)+(N.auto?'（自動選擇）':'')+'｜目標保費每年 <b>'+n0(N.T)+'</b>｜保額 <b>'+wan(N.Sv)+'</b>'+(N.raised?'<br><span class="capw">依每月存入金額調高（投資型保單最低比率規定）</span>':'')+(!N.exam?'<br><span class="capok">免體檢：保額合計約 '+wan(N.nar0)+'，'+S.age+' 歲上限 '+wan(exLim(S.age))+'（美元生存金保單通算係數為 0，不計入）'+'</span>':'')+((N.ty==='BA'||N.ty==='AR')?'<br><span class="capw">'+(N.ty==='BA'?'提醒：'+S.ret+' 歲退休時，要幫客戶申請把乙型改成甲型，保額設為約 '+wan(N.Sret)+'。改成甲型後，保險成本會大幅降低，配息可以多領':'提醒：'+S.ret+' 歲退休時，要幫客戶申請把保額調降到約 '+wan(N.Sret)+'，保險成本會降低')+'</span>':'')}
+function capTxt(N){if(!N||!N.T)return '';return (N.exam?'<span class="capx">⚠ 保額合計約 '+wan(N.nar0)+'，超過免體檢額度（'+S.age+' 歲 '+wan(exLim(S.age))+'），客戶需要體檢</span><br>':'')+tyName(N.ty)+(N.auto?'（自動選擇）':'')+'｜目標保費每年 <b>'+n0(N.T)+'</b>｜保額 <b>'+wan(N.Sv)+'</b>'+(N.raised?'<br><span class="capw">依每月存入金額調高，已預留 2 成緩衝，存到退休都不用再調保額（投資型保單最低比率規定）</span>':'')+(!N.exam?'<br><span class="capok">免體檢：保額合計約 '+wan(N.nar0)+'，'+S.age+' 歲上限 '+wan(exLim(S.age))+'（美元生存金保單通算係數為 0，不計入）'+'</span>':'')+((N.ty==='BA'||N.ty==='AR')?'<br><span class="capw">'+(N.ty==='BA'?'提醒：'+S.ret+' 歲退休時，要幫客戶申請把乙型改成甲型，保額設為約 '+wan(N.Sret)+'。改成甲型後，保險成本會大幅降低，配息可以多領':'提醒：'+S.ret+' 歲退休時，要幫客戶申請把保額調降到約 '+wan(N.Sret)+'，保險成本會降低')+'</span>':'')}
 function nSimC(U,PF,W,EX,SPL,GAP){PFFACE=0;var mode=S.n.ty||'auto';if(mode!=='auto'){NTY=mode;var r1=nSimC1(U,PF,W,EX,SPL,GAP);r1.ty=mode;NTY='A';return exChk(r1)}var cs=(S.age>64?['B','BA']:['A','B','AR','BA']).map(function(t){NTY=t;var o=nSimC1(U,PF,W,EX,SPL,GAP);o.ty=t;return o});NTY='A';var sc=function(o){var t=0;for(var y=S.ret;y<=S.end;y++)t+=o.rows[y]?o.rows[y].w:0;return t+(o.rows[S.end]?o.rows[S.end].av*0.3:0)};cs.forEach(exChk);var okc=cs.filter(function(o){return !o.exam}),pool=okc.length?okc:cs.slice().sort(function(x,y){return x.Sv-y.Sv}).slice(0,1),best=pool[0];pool.forEach(function(o){o.score=sc(o);if(o.score>(best.score||0)*1.002)best=o});cs.forEach(function(o){if(o.score==null)o.score=sc(o)});best.alts=cs;best.alt=cs[0]===best?cs[1]:cs[0];best.auto=true;return best}
-function nSimC1(U,PF,W,EX,SPL,GAP){var o=nSim(U,PF,W,EX,SPL,GAP),T0=o.T,S0=o.Sv;if(S.n.Sm==='custom')return o;for(var k=0;k<4;k++){if(!o.T||o.Sv>=o.req-1)break;var Sv2=Math.ceil(o.req/1e4)*1e4,mx=uMul(S.age).max,T2=Math.max(o.T,Math.ceil(Sv2/mx/1e3)*1e3);o=nSim(U,PF,W,EX,SPL,GAP,{T:T2,Sv:Math.max(Sv2,o.Sv)})}o.raised=(o.T>T0+1||o.Sv>S0+1);o.T0=T0;o.Sv0=S0;return o}
+function nSimC1(U,PF,W,EX,SPL,GAP){var o=nSim(U,PF,W,EX,SPL,GAP),T0=o.T,S0=o.Sv;if(S.n.Sm==='custom')return o;for(var k=0;k<4;k++){if(!o.T||o.Sv>=o.req*1.2-1)break;var Sv2=Math.ceil(o.req*1.2/1e4)*1e4,mx=uMul(S.age).max,T2=Math.max(o.T,Math.ceil(Sv2/mx/1e3)*1e3);o=nSim(U,PF,W,EX,SPL,GAP,{T:T2,Sv:Math.max(Sv2,o.Sv)})}o.raised=(o.T>T0+1||o.Sv>S0+1);o.T0=T0;o.Sv0=S0;return o}
 function unda(U,PF,EX){EX=EX||0;if(S.n.post==='div'){var d0=nSimC(U,PF,0,EX);d0.W=d0.rows[S.ret]?d0.rows[S.ret].w:0;return d0}var lo=0,hi=Math.max(1,U.P*3+EX*60),z=nSim(U,PF,0,EX);if(!z.ok){z.W=0;return z}
  for(var i=0;i<40;i++){var m=(lo+hi)/2;if(nSim(U,PF,m,EX).ok)lo=m;else hi=m}var o=nSim(U,PF,lo,EX);o.W=lo;return o}
 
@@ -704,7 +724,7 @@ function renderStatic(){
  $('lg').innerHTML=SER.map(function(s){return '<span><i style="background:var('+s[1]+')"></i>'+s[0]+'</span>'}).join('')+'<span><i style="background:var(--red);height:3px"></i>生活費</span>';
 }
 function fill(){
- [['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
+ [['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['u_yp','u.yp'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
  [].forEach.call(document.querySelectorAll('[data-it]'),function(el){el.value=S.items[+el.getAttribute('data-it')]});
  [].forEach.call(document.querySelectorAll('[data-fi]'),function(el){el.value=S.u.f[+el.getAttribute('data-fi')][el.getAttribute('data-fk')]});
 }
@@ -760,7 +780,7 @@ function update(){
  // 4
  var sum=S.u.f.reduce(function(a,f){return a+(+f.p||0)},0);S.u.f.forEach(function(f,i){var el=document.querySelector('[data-fy="'+i+'"]');el.textContent='年化 '+(f.nav>0?f.div/f.nav*1200:0).toFixed(2)+'%'});
  $('o_uSum').textContent=sum===100?'三檔合計 100%':'三檔合計 '+sum+'%，請調整到 100%';$('o_uSum').style.color=sum===100?'':'var(--red)';
- var d0=U.rows[S.age].d;$('o_uDiv').textContent=ntd(d0/12);$('o_uDivY').textContent=wan(d0);$('o_uDivM').textContent='組合年化配息率 '+(U.y*100).toFixed(2)+'%｜保費費用 '+U.fee+'%';
+ var d0=U.rows[S.age].d;$('o_uDiv').textContent=ntd(d0/12);$('o_uDivY').textContent=wan(d0);$('o_uDivM').textContent='年化配息率 '+(U.y*100).toFixed(1)+'%（假設值，非保證）｜保費費用 '+U.fee+'%';
  $('o_shN').textContent=S.share;$('o_shP').textContent=100-S.share;
  
  var nc=N.rows[S.age]?N.rows[S.age].c:0;$('o_toNm').textContent=ntd(nc/12);$('o_nCap').innerHTML=capTxt(R.N);$('o_toN').textContent=wan(nc)+(S.n.split==='min'&&nc>N.T?'（目標 '+wan(N.T)+'＋定期定額 '+wan(nc-N.T)+'）':'');var pa=PF.paid/S.pf.pay;$('o_toPm').textContent=ntd(pa/12);$('o_toPM').textContent='每年 '+usd(pa/S.buy)+'（約 '+wan(pa)+'），繳 '+S.pf.pay+' 年';$('pf_code2').value=S.pf.code;
@@ -924,12 +944,13 @@ function drawChart(){
  svg.innerHTML='<g font-size="11" fill="currentColor" opacity=".6">'+[0,.5,1].map(function(f){var v=mx*f/1.05;return '<text x="'+(L-4)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+Math.round(v/12/1e4)+'萬</text><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="currentColor" opacity=".25"/>'}).join('')+tk.map(function(i){return rows[i]?'<text x="'+(x(i)+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+rows[i].a+'歲</text>':''}).join('')+'</g>'+(si>=0?'<rect x="'+x(si)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="currentColor" opacity=".08"/>':'')+g+'<path d="'+line+'" fill="none" stroke="var(--red)" stroke-width="2.5"/>';
 }
 
-function vis(){return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
-var ORD=[0,1,2,3,10,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
-function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?V[0]:c}var cur=V.indexOf(s);
+function vis(){if(!window.CHINSKI_PRO)return [0,1,2,3,10,11];return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
+var ORD=[0,1,2,3,10,11,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
+function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?(fw?V[V.length-1]:V[0]):c}var cur=V.indexOf(s);
  S.step=s;[].forEach.call(document.querySelectorAll('.step'),function(e){e.classList.toggle('on',+e.getAttribute('data-s')===s)});
  $('dots').innerHTML=V.map(function(i,n){return '<button data-go="'+i+'" class="'+(i===s?'on':n<cur?'done':'')+'"><i>'+(n<9?'0':'')+(n+1)+'</i>'+STEPS[i]+'</button>'}).join('');$('prog').textContent=(cur<9?'0':'')+(cur+1)+' / '+(V.length<10?'0':'')+V.length;
  [].forEach.call(document.querySelectorAll('.step'),function(e){var k=e.querySelector('.kick'),n=V.indexOf(+e.getAttribute('data-s'));if(k&&n>=0)k.textContent='第 '+(n+1)+' 步'});
+ if(!window.CHINSKI_PRO){var g10=document.querySelector('.step[data-s="10"] .btns .go');if(g10)g10.textContent='看總結';$('o_pbL').textContent=$('o_preGL').textContent;$('o_pb').textContent=$('o_preG').textContent;$('o_pbT').textContent=$('o_preGT').textContent}
  var g4=document.querySelector('.step[data-s="4"] .btns .go');if(g4)g4.textContent=S.u.no?'看每月要存多少':'看結果';
 
  var sd=$('sumDetail');if(sd)sd.open=S.mode==='pro';
@@ -957,7 +978,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
  if(t.hasAttribute('data-auto')){S.pf.auto=1;update();return}
  var sg=t.parentNode&&t.parentNode.getAttribute&&t.parentNode.getAttribute('data-seg');
  if(t.id==='advBtn'||(t.getAttribute&&t.getAttribute('data-adv'))){if(S.mode==='pro'){S.mode='simple';update();go(S.back||0)}else{S.back=S.step;S.mode='pro';update();go(5)}window.scrollTo(0,0);return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
+ if(t.id==='resetBtn'||t.id==='resetBtn2'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
  if(sg==='fU'){S.f.u=+t.getAttribute('data-v');update();return}
  if(sg==='lump'){if(t.getAttribute('data-v')==='n'){S.u.no=1}else{S.u.no=0;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}$('u_amt').value=S.u.amt;S.exAuto=0;update();go(S.step);return}
  if(sg){var v=t.getAttribute('data-v');if(sg==='sex')S.sex=v;else if(sg==='mk')S.m.k=v;else if(sg==='lbYm')S.lb.ym=v;else if(sg==='lbCut')S.lb.cut=+v;else if(sg==='lpMode')S.lp.mode=v;else if(sg==='lpTake')S.lp.take=v;else if(sg==='exTo')S.exTo=v;else if(sg==='nSm')S.n.Sm=v;else if(sg==='odGot')S.od.got=+v;else if(sg==='mode'){S.mode=v;update();go(S.step);return}else if(sg==='cv'){var pp=v.split(',');S.n.c0=+pp[0];S.n.cs=+pp[1];$('c0').value=S.n.c0;$('cs').value=S.n.cs}else if(sg==='nPost')S.n.post=v;else if(sg==='nSplit')S.n.split=v;else if(sg==='nTy')S.n.ty=v;else if(sg==='nR'){S.n.r=+v;$('n_r').value=v}else if(sg==='nAfter')S.n.after=v;update();return}
