@@ -792,6 +792,7 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  var msave=0;if(restB>0){var lo2=0,hi2=5000;while(restOf(calc(hi2).rows)>1&&hi2<2e5)hi2*=2;for(var it=0;it<22;it++){var mid=(lo2+hi2)/2;if(restOf(calc(mid).rows)>1)lo2=mid;else hi2=mid}msave=Math.ceil(hi2/100)*100}
  var restB2=restOf(rows,true),msave2=0;if(restB2>0){var lo3=0,hi3=Math.max(5000,msave);while(restOf(calc(hi3).rows,true)>1&&hi3<4e5)hi3*=2;for(var it3=0;it3<22;it3++){var md3=(lo3+hi3)/2;if(restOf(calc(md3).rows,true)>1)lo3=md3;else hi3=md3}msave2=Math.ceil(hi3/100)*100}
  if(S.exAuto===2)S.ex=msave2;else if(S.exAuto)S.ex=restB>0?msave:0;var X=S.ex||0,C2=calc(X),DR=X>0?C2.rows:rows;
+ if(X>0){var ncx=R.N.rows[S.age]?R.N.rows[S.age].c:0;$('o_toNm').textContent=ntd(ncx/12+X);$('o_nCap').innerHTML='<span style="display:block">配息存入 '+ntd(ncx/12)+'＋每月多存 '+ntd(X)+'，存在同一張</span>'+capTxt(C2.N)}else if(R.N){$('o_nCap').innerHTML=capTxt(R.N)}
  var f=DR[0]||{v:[0,0,0,0,0,0,0,0,0],need:0,inc:0},cov=0,short=[];DR.forEach(function(r){cov+=Math.min(r.inc,r.need);short.push(Math.max(0,r.need-r.inc))});
  var covP=totNeed?cov/totNeed*100:0,rest=short.reduce(function(a,b){return a+b},0);
  $('o_rS').textContent=S.ret+' 歲那年，每月生活費 '+ntd(f.need/12);
@@ -831,7 +832,7 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  setSeg('exTo',S.exTo||'n');
  var qs=[0,3000,5000,10000];$('exq').innerHTML=qs.map(function(q){return '<button data-ex="'+q+'" class="'+(X===q&&!S.exAuto?'on':'')+'">'+(q?'+'+n0(q):'不多存')+'</button>'}).join('');$('exT').innerHTML=(restB>0?'<button data-ex="'+msave+'" data-ex1="1" class="exb '+(X===msave&&S.exAuto!==2?'on':'')+'"><b>剛好夠用</b><span class="amt">'+n0(msave)+'</span><small>每月</small><small>晚年要用存起來的錢補</small></button>':'')+(msave2>msave+50?'<button data-ex="'+msave2+'" data-ex2="1" class="exb '+(S.exAuto===2?'on':'')+'"><b>多留醫療金</b><span class="amt">'+n0(msave2)+'</span><small>每月</small><small>存起來的錢全部留給醫療</small></button>':'');$('exT').style.display=$('exT').innerHTML?'':'none';
  var pr2=restB>0?Math.min(100,X/msave*100):100;$('o_exBar').style.width=pr2+'%';
- $('o_exCap').innerHTML=X>0?(nm('n')+'：'+capTxt(calc(X).N)):'';$('o_exP').textContent=S.exAuto===2?('「多留醫療金」每月 '+ntd(msave2)+'：到 '+S.end+' 歲每一年的收入都夠付生活費，前面多存起來的錢可以全部留給醫療、長照'):restB>0?(X>0?('存進'+({n:nm('n'),pf:nm('p'),half:nm('n')+'、'+nm('p')+'各半'})[S.exTo||'n']+(X>msave*1.05?'，已超過剛好夠用的金額':'，達標進度 '+pr2.toFixed(0)+'%')):'點上面的方案，或自己輸入金額'):'目前的安排已經達標，不用多存';
+ $('o_exCap').innerHTML=X>0?(nm('n')+'（和第 6 步存在同一張）：'+capTxt(calc(X).N)):'';$('o_exP').textContent=S.exAuto===2?('「多留醫療金」每月 '+ntd(msave2)+'：到 '+S.end+' 歲每一年的收入都夠付生活費，前面多存起來的錢可以全部留給醫療、長照'):restB>0?(X>0?('存進'+({n:nm('n'),pf:nm('p'),half:nm('n')+'、'+nm('p')+'各半'})[S.exTo||'n']+(X>msave*1.05?'，已超過剛好夠用的金額':'，達標進度 '+pr2.toFixed(0)+'%')):'點上面的方案，或自己輸入金額'):'目前的安排已經達標，不用多存';
  $('o_saveM').textContent=restB>0?('存到 '+S.ret+' 歲，依下方選的商品實際試算（含保費費用與保險成本）；也可以提高'+nm('u')+'資金或調整退休年齡'):'目前的安排已足夠';
  var MV=X>0?C2:R,m75=0,m80=0;MV.rows.forEach(function(r){if(r.a===75)m75=r.rsv||0;if(r.a===80)m80=r.rsv||0});
  $('o_med').textContent=(S.ret<=75?'75 歲約 '+wan(m75):'')+(S.ret<=80?'｜80 歲約 '+wan(m80):'');
