@@ -32,15 +32,6 @@ button,input,select{font:inherit;color:inherit}
 .exAmt{display:flex;align-items:center;gap:8px;justify-content:center}.exAmt span{color:var(--mut);font-weight:700}.exAmt input{max-width:180px;text-align:center;font-size:22px;font-weight:900}
 .exq{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px}
 .nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}</style>
-<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
-<style>
-.cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
-.cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
-.cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
-.cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
-html.pro .cta{display:none}
-html:not(.pro) [data-proonly]{display:none!important}
-</style>
 </head>
 <body>
 
@@ -131,7 +122,10 @@ td.neg{color:var(--red)}
     <button data-who="L"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#f2c48d"/><rect x="14" y="22" width="24" height="17" rx="3" fill="#0e4b45"/><rect x="21" y="17" width="10" height="6" rx="2" fill="none" stroke="#0e4b45" stroke-width="2.5"/><rect x="14" y="28" width="24" height="2.5" fill="#e0603f"/></svg><b>勞工</b><span>勞保＋勞退</span></button>
     <button data-who="G"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#cfe4de"/><path d="M12 22 26 13l14 9z" fill="#0e4b45"/><rect x="15" y="23" width="4" height="13" fill="#0e4b45"/><rect x="24" y="23" width="4" height="13" fill="#0e4b45"/><rect x="33" y="23" width="4" height="13" fill="#0e4b45"/><rect x="12" y="37" width="28" height="3.5" fill="#e0603f"/></svg><b>公教</b><span>月退休金</span></button>
     <button data-who="M"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#e4dccb"/><path d="M26 11l4 8.5 9.3 1.3-6.7 6.5 1.6 9.2L26 32.2l-8.2 4.3 1.6-9.2-6.7-6.5 9.3-1.3z" fill="#0e4b45"/><rect x="18" y="39" width="16" height="3.5" rx="1" fill="#e0603f"/></svg><b>軍職</b><span>月退俸</span></button>
-    <button data-who="F"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#f6d6c8"/><path d="M17 33c2-6 6-12 9-16 3 4 7 10 9 16z" fill="#0e4b45"/><circle cx="26" cy="36" r="4" fill="#e0603f"/></svg><b>自由業</b><span>需確認勞保勞退</span></button>
+    <button data-who="F"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#f6d6c8"/><path d="M17 33c2-6 6-12 9-16 3 4 7 10 9 16z" fill="#0e4b45"/><circle cx="26" cy="36" r="4" fill="#e0603f"/></svg><b>自營／自由業</b><span>工會、漁會、開業醫師</span></button>
+    <button data-who="A"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#e3f0d8"/><path d="M26 38V20" stroke="#0e4b45" stroke-width="3" stroke-linecap="round"/><path d="M26 26c-7 0-10-5-10-9 6 0 10 3 10 9zM26 24c0-7 4-11 10-11 0 5-3 11-10 11z" fill="#4f9a52"/></svg><b>農民</b><span>農保</span></button>
+    <button data-who="H"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#fbe7d6"/><path d="M14 27l12-10 12 10v11H14z" fill="#0e4b45"/><rect x="23" y="30" width="6" height="8" fill="#e0603f"/></svg><b>家管／待業</b><span>國民年金</span></button>
+    <button data-who="N"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="26" fill="#eceff1"/><circle cx="26" cy="26" r="10" fill="none" stroke="#0e4b45" stroke-width="3"/><path d="M19 33l14-14" stroke="#0e4b45" stroke-width="3"/></svg><b>不計算</b><span>只看自己準備</span></button>
   </div>
   <div class="row2">
     <div><label for="age">目前年齡</label><input type="number" id="age" inputmode="numeric"></div>
@@ -216,7 +210,7 @@ td.neg{color:var(--red)}
     
   </div>
   <div data-who-only="F">
-    <span class="lb">目前有投保勞保嗎？（例如在職業工會投保）</span>
+    <span class="lb">目前有投保勞保嗎？（職業工會、漁會）</span>
     <div class="seg" data-seg="fU"><button data-v="0">沒有／不確定</button><button data-v="1">有投保</button></div>
     <div id="fNo" class="stat dk" style="margin-top:10px"><small>勞保、勞退</small><strong>每月 0 元</strong><em>先以沒有勞保勞退試算，確認後可再修改</em></div>
     <div id="fUBox" style="display:none">
@@ -238,7 +232,27 @@ td.neg{color:var(--red)}
       <div><label for="f_m">如果有補繳，預估每月年金（元，可留 0）</label><input type="number" id="f_m" inputmode="numeric"></div>
       <div><label for="f_a">國民年金幾歲開始領</label><input type="number" id="f_a" inputmode="numeric"></div>
     </div>
-    <p class="meta">可加入職業工會投保勞保、自願提繳勞退，國民年金欠費 10 年內可補繳</p>
+    <p class="meta">可加入職業工會投保勞保、自願提繳勞退，國民年金欠費 10 年內可補繳；受僱醫師請選「勞工」</p>
+  </div>
+  <div data-who-only="A">
+    <div class="row2">
+      <div><label for="a_y">到 65 歲時農保年資（年）</label><input type="number" id="a_y" inputmode="numeric"></div>
+      <div><label for="a_amt">老農津貼（每月，元）</label><input type="number" id="a_amt" inputmode="numeric"></div>
+    </div>
+    <label for="a_r">農民退休儲金提繳比率（%，0～10）</label><input type="number" id="a_r" inputmode="numeric">
+    <div class="row2">
+      <div class="stat dk"><small>老農津貼（每月）</small><strong id="o_aJ"></strong><em id="o_aJF"></em></div>
+      <div class="stat dk"><small>農退儲金（每月）</small><strong id="o_aR"></strong><em id="o_aRF"></em></div>
+    </div>
+    <p class="meta">老農津貼需年滿 65 歲、農保 15 年以上；農退儲金由農民與政府共同提繳，65 歲起按月領（估計）</p>
+  </div>
+  <div data-who-only="H">
+    <label for="h_y">到 65 歲時國民年金年資（年）</label><input type="number" id="h_y" inputmode="numeric">
+    <div class="stat dk"><small>國民年金老年年金（每月）</small><strong id="o_hN"></strong><em id="o_hNF"></em></div>
+    <p class="meta">沒有勞保、公保、軍保、農保的期間，由國民年金保障；欠費 10 年內可補繳</p>
+  </div>
+  <div data-who-only="N">
+    <div class="stat dk"><small>政府退休金</small><strong>不列入計算</strong><em>只看自己準備的部分</em></div>
   </div>
   <div class="okn" id="o_p1Sum" style="display:none"></div>
   <div class="btns"><button data-go="0">上一步</button><button class="go" data-go="2">看現在的需求</button></div>
@@ -299,7 +313,7 @@ td.neg{color:var(--red)}
   <div class="kick">第 5 步</div>
   <h2>自己已經準備多少？</h2>
   <p class="sub">之前買的儲蓄險、年金險，退休時也能派上用場</p>
-  <p class="meta"><span data-proonly>不含下一步要規劃的資金；</span>沒有就留 0</p>
+  <p class="meta">不含下一步要規劃的資金；沒有就留 0</p>
   <div class="row2">
     <div><label for="pre_l">退休時可領回一筆（萬元）</label><input type="number" id="pre_l" inputmode="decimal"></div>
     <div><label for="pre_m">退休後每月可領（元）</label><input type="number" id="pre_m" inputmode="numeric"></div>
@@ -534,26 +548,14 @@ td.neg{color:var(--red)}
   <div class="btns"><button data-go="5">上一步</button><button class="go" data-adv="1">回到面談版</button></div>
 </section>
 
-<section class="card step" data-s="11">
-  <div class="kick">總結</div>
-  <h2>退休金，還差多少？</h2>
-  <div class="stat dk"><small id="o_pbL"></small><strong id="o_pb"></strong><em id="o_pbT"></em></div>
-  <div class="cta">
-    <b>想知道可以怎麼規劃？</b>
-    <p>每個家庭的情況不一樣，歡迎跟我聊聊，一起看看怎麼把缺口補上。</p>
-    <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
-  </div>
-  <div class="btns"><button data-go="10">上一步</button><button class="go" id="resetBtn2">清除資料，換下一位</button></div>
-</section>
-
-<footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" data-proonly style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
+<footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
 </div>
 
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
 var DEF={who:'L',age:35,sex:'女',
- lb:{w:45800,y:30,a:65,ym:'start',cut:1},st:23,od:{on:0,y:10,w:60000,got:0},lp:{b:50,w:50000,s:0,g:2,r:3,mode:'simple',take:'lump'},g:{b:45000,y:30,a:65},f:{m:0,a:65,u:0,w:29500,y:15,la:65,s:0},mig11:0,mig12:0,pre:{l:0,m:0},m:{b:40000,y:20,k:'O'},
+ lb:{w:45800,y:30,a:65,ym:'start',cut:1},st:23,od:{on:0,y:10,w:60000,got:0},lp:{b:50,w:50000,s:0,g:2,r:3,mode:'simple',take:'lump'},g:{b:45000,y:30,a:65},f:{m:0,a:65,u:0,w:29500,y:15,la:65,s:0},ag:{y:30,amt:15000,r:10},hw:{y:30},mig11:0,mig12:0,pre:{l:0,m:0},m:{b:40000,y:20,k:'O'},
  lvl:1,items:[18000,8000,6000,10000,8000],ret:65,end:90,inf:2,
  u:{amt:200,f:[{k:'DSP5',nav:7.7847,div:0.06,p:40},{k:'JFP11',nav:68.93,div:0.586,p:30},{k:'FRP4',nav:9.45,div:0.067,p:30}]},
  mode:'simple',share:50,ex:0,exTo:'n',ag0:50,cs0:100,risk:{DSP5:1,JFP11:1,FRP4:0,UNDA:1},n:{S:200,r:5,after:'keep',Sm:'auto',split:'min',post:'div',c0:50,cs:25},pf:{code:'PF65',pay:6,auto:1},buy:33.211,sell:33.051,yr:65,step:0,mig13:0};
@@ -569,7 +571,7 @@ if(S.u.no==null){S.u.no=(+S.u.amt>0)?0:1;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}
 function preAt(a){var p=S.pre||{},n=S.end-S.ret+1;return a>=S.ret?((+p.l||0)*1e4/n+(+p.m||0)*12):0}
 function pen(r){return r.v[0]+r.v[1]+r.v[2]+(r.v[7]||0)}
 function save(){try{localStorage.setItem('retireV10',JSON.stringify(S))}catch(e){}}
-var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備','總結'];
+var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備'];
 var ITEMS=['吃與日常','居住與水電','交通','醫療與保險','休閒與旅遊'];
 var LV=[{n:'基本',d:'簡單過日子',v:[12000,6000,3000,8000,1000]},{n:'小康',d:'偶爾小旅行',v:[18000,8000,6000,10000,8000]},{n:'優渥',d:'每年出國',v:[25000,12000,10000,12000,33000]}];
 function ntd(v){return 'NT$ '+Math.round(v).toLocaleString('zh-TW')}
@@ -586,6 +588,8 @@ function coi(a){return (S.sex==='男'?COIM:COIF)[cl(a,0,110)]||0}
 function lbYears(){return S.lb.ym==='key'?S.lb.y:Math.max(0,Math.min(S.ret,S.lb.a)-S.st)}
 function lpEst(){var n=Math.max(0,S.age-Math.max(S.st,S.age-21)),b=0;for(var k=n;k>=1;k--){var w=Math.min(150000,S.lp.w/Math.pow(1.02,k));b=b*1.03+w*0.06*12}return{b:b,n:n}}
 function laborIns(){var w=Math.min(S.lb.w,45800),y=lbYears(),A=w*y*0.00775+3000,B=w*y*0.0155,base=Math.max(A,B),adj=1+0.04*(S.lb.a-65);adj=cl(adj,0.8,1.2);return{m:y>=15?base*adj*S.lb.cut:0,base:base,adj:adj,ok:y>=15,useB:B>=A,y:y}}
+function agR(){var g=S.ag,c=0,b=0,w=29500,r=Math.min(10,Math.max(0,+g.r||0))/100;for(var a=S.age;a<65;a++){b=b*1.03+w*r*2*12;w*=1.02}var L=lifeExp(65);return{bal:b,m:L>0?b/(L*12):0}}
+function hwN(){var y=+S.hw.y||0,w=21103,A=w*y*0.0065+4049,B=w*y*0.013;return{m:y>0?Math.max(A,B):0,A:A,B:B}}
 function fLab(){var f=S.f,w=Math.min(+f.w||0,45800),y=+f.y||0,A=w*y*0.00775+3000,B=w*y*0.0155,adj=cl(1+0.04*((+f.la||65)-65),0.8,1.2);return{m:(f.u&&y>=15)?Math.max(A,B)*adj:0,ok:y>=15,adj:adj}}
 function fLp(){var f=S.f,A=Math.max(60,S.ret),b=0,c=Math.min(150000,+f.w||0)*cl(+f.s||0,0,6)/100*12;if(f.u)for(var a=S.age;a<A;a++){b=b*1.03+(a<S.ret?c*1.015:0)}return{A:A,bal:b,sp:b/(S.end-A+1),m:0,L:99}}
 function lifeExp(a){var t={60:23,61:22,62:21,63:21,64:20,65:19,66:18,67:18,68:17,69:16,70:16};return t[a]||Math.max(8,Math.round(16-(a-70)*0.8))}
@@ -659,6 +663,9 @@ function oldPen(){var y=Math.max(0,S.od.y),b=Math.min(45,2*Math.min(y,15)+Math.m
 function pensionAt(a){var v=[0,0,0];
  if(S.who==='L'){var li=laborIns();if(a>=S.lb.a)v[0]=li.m*12*Math.pow(1+S.inf/100,a-S.lb.a);}
  else if(S.who==='G'){var g=govPen();if(a>=Math.max(S.g.a,S.ret))v[2]=g.m*12}
+ else if(S.who==='A'){var gi=Math.pow(1+S.inf/100,a-S.age);if(a>=Math.max(65,S.ret)){if((+S.ag.y||0)>=15)v[0]=(+S.ag.amt||0)*12*Math.pow(1+S.inf/100,a-S.age);v[2]=agR().m*12}}
+ else if(S.who==='H'){if(a>=Math.max(65,S.ret))v[0]=hwN().m*12*Math.pow(1+S.inf/100,a-S.age)}
+ else if(S.who==='N'){}
  else if(S.who==='F'){if(a>=Math.max(S.f.a,S.ret))v[2]=(+S.f.m||0)*12;if(S.f.u&&a>=S.f.la)v[0]=fLab().m*12*Math.pow(1+S.inf/100,a-S.f.la)}
  else{var m=milPen();if(a>=S.ret)v[2]=m.m*12}
  return v}
@@ -684,7 +691,7 @@ function renderStatic(){
  $('lg').innerHTML=SER.map(function(s){return '<span><i style="background:var('+s[1]+')"></i>'+s[0]+'</span>'}).join('')+'<span><i style="background:var(--red);height:3px"></i>生活費</span>';
 }
 function fill(){
- [['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
+ [['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
  [].forEach.call(document.querySelectorAll('[data-it]'),function(el){el.value=S.items[+el.getAttribute('data-it')]});
  [].forEach.call(document.querySelectorAll('[data-fi]'),function(el){el.value=S.u.f[+el.getAttribute('data-fi')][el.getAttribute('data-fk')]});
 }
@@ -708,6 +715,9 @@ function update(){
  else if(S.who==='G'){var g=govPen();$('o_p1T').textContent='公教月退休金';$('o_p1S').textContent='依均俸、年資與所得替代率計算';$('o_gA').textContent=S.g.a+' 歲';
   $('o_g').textContent=g.ok?ntd(g.m):'年資未滿 15 年';$('o_gF').textContent=g.ok?('所得替代率 '+(g.rate*100).toFixed(1)+'%'+(g.adj<1?'，減額 '+Math.round((1-g.adj)*100)+'%':'')):'未滿 15 年只能領一次退休金';
   p1='每月約 '+ntd(g.m)+'，自 '+Math.max(S.g.a,S.ret)+' 歲起';}
+ else if(S.who==='A'){var aj=(+S.ag.y||0)>=15?(+S.ag.amt||0):0,ar=agR();$('o_p1T').textContent='農民';$('o_p1S').textContent='老農津貼＋農民退休儲金';$('o_aJ').textContent=aj?ntd(aj):'年資未滿 15 年';$('o_aJF').textContent=aj?'65 歲起，以現在金額計':'不符請領資格';$('o_aR').textContent=ntd(ar.m);$('o_aRF').textContent=(+S.ag.r>0)?'65 歲起（估計）':'目前沒有提繳';p1=''}
+ else if(S.who==='H'){var hn=hwN();$('o_p1T').textContent='家管／待業';$('o_p1S').textContent='國民年金老年年金';$('o_hN').textContent=ntd(hn.m);$('o_hNF').textContent='65 歲起，以現在金額計（估計）';p1=''}
+ else if(S.who==='N'){$('o_p1T').textContent='不計算政府退休金';$('o_p1S').textContent='只看自己準備的部分';p1=''}
  else if(S.who==='F'){var fu=!!S.f.u,fl=fLab(),fp2=fLp();setSeg('fU',fu?'1':'0');$('fUBox').style.display=fu?'block':'none';$('fNo').style.display=fu?'none':'block';$('o_p1T').textContent='自由業';$('o_p1S').textContent=fu?'依投保資料試算勞保與勞退':'勞保、勞退需確認投保狀況，確認後可再修改';
   if(fu){$('o_fLb').textContent=fl.ok?ntd(fl.m):'年資未滿 15 年';$('o_fLbF').textContent=fl.ok?(S.f.la+' 歲起領'+(fl.adj!==1?'，'+(fl.adj<1?'提前減':'延後增')+Math.round(Math.abs(1-fl.adj)*100)+'%':'')):'未滿 15 年只能一次請領';$('o_fLp').textContent=wan(fp2.bal);$('o_fLpF').textContent=(+S.f.s>0)?(fp2.A+' 歲領；平均分到 '+S.end+' 歲每月約 '+ntd(fp2.sp/12)):'目前沒有自願提繳'}
   var fx=[];if(fu&&fl.m>0)fx.push('勞保每月約 '+ntd(fl.m)+'（'+S.f.la+' 歲起）');if(fu&&fp2.bal>0)fx.push('勞退約 '+wan(fp2.bal));if(+S.f.m>0)fx.push('國民年金每月約 '+ntd(+S.f.m)+'（'+Math.max(S.f.a,S.ret)+' 歲起）');p1=fx.length?(fx.join('、')+'（估計）'):'目前沒有任何政府年金，退休生活費全部要自己準備';}
@@ -727,7 +737,7 @@ function update(){
  $('o_glg').innerHTML='<span><i style="background:var(--c1)"></i>'+(S.who==='L'?'勞保＋勞退':'退休金')+'可支應 '+pp.toFixed(0)+'%</span><span><i style="background:var(--acc)"></i>缺口 '+(100-pp).toFixed(0)+'%</span>';
  var r0=rows[0],pro4=S.mode==='pro';$('o_gapL').textContent=S.ret+' 歲退休那年，每月還差';$('o_gap').textContent=r0?ntd(Math.max(0,r0.need-pen(r0))/12):'';
  var rl4=null;rows.forEach(function(r){if(!rl4&&r.a>S.ret&&pen(r)-pen(r0)>100)rl4=r});var rE=rows[rows.length-1];$('o_gapM').textContent=(rl4?rl4.a+' 歲起每月還差 '+ntd(Math.max(0,rl4.need-pen(rl4))/12)+'；':'')+(rE&&rE.a>S.ret?rE.a+' 歲時每月還差 '+ntd(Math.max(0,rE.need-pen(rE))/12)+'（物價上漲）':'')+(pro4?'｜'+S.ret+'～'+S.end+' 歲合計 '+wan(gap):'');
- var h0=r0?pen(r0)/12:0,nd0=r0?r0.need/12:0,rl=null;var lbA=S.who==='L'?S.lb.a:(S.who==='F'&&S.f.u&&fLab().m>0)?S.f.la:999;rows.forEach(function(r){if(!rl&&r.a>=lbA)rl=r});
+ var h0=r0?pen(r0)/12:0,nd0=r0?r0.need/12:0,rl=null;var lbA=S.who==='L'?S.lb.a:(S.who==='A'||S.who==='H')?65:(S.who==='F'&&S.f.u&&fLab().m>0)?S.f.la:999;rows.forEach(function(r){if(!rl&&r.a>=lbA)rl=r});
  var seg2=[[S.ret+(rl&&rl.a>S.ret?'～'+(rl.a-1):'')+' 歲（估計）',h0,nd0]];if(rl&&rl.a>S.ret)seg2.push([rl.a+' 歲起（勞保開始領）',pen(rl)/12,rl.need/12]);
  $('o_hvG').innerHTML=seg2.map(function(g){return '<div style="background:rgba(255,255,255,.12);border-radius:12px;padding:10px 6px"><small>'+g[0]+'</small><strong style="font-size:26px">每月 '+ntd(g[1])+'</strong><em>約佔生活費 '+(g[2]?Math.round(g[1]/g[2]*100):0)+'%</em></div>'}).join('');
  $('o_hvL').textContent='';$('o_hv').textContent='每月 '+ntd(h0);
@@ -743,7 +753,7 @@ function update(){
  var nc=N.rows[S.age]?N.rows[S.age].c:0;$('o_toNm').textContent=ntd(nc/12);$('o_toN').textContent=wan(nc)+(S.n.split==='min'&&nc>N.T?'（目標 '+wan(N.T)+'＋定期定額 '+wan(nc-N.T)+'）':'');var pa=PF.paid/S.pf.pay;$('o_toPm').textContent=ntd(pa/12);$('o_toPM').textContent='每年 '+usd(pa/S.buy)+'（約 '+wan(pa)+'），繳 '+S.pf.pay+' 年';$('pf_code2').value=S.pf.code;
  var oth5=nSim(U,PF,0,0,S.n.split==='min'?'all':'min'),fAll=S.n.split==='all'?N.fee5:oth5.fee5,fMin=S.n.split==='min'?N.fee5:oth5.fee5;$('o_toNF').textContent='前五年保費費用約 '+wan(S.n.split==='all'?fAll:fMin)+(S.n.split==='all'?'（改定期定額可省約 '+wan(fAll-fMin)+'）':'（比全部目標保費省約 '+wan(fAll-fMin)+'）');
  $('o_flowM').textContent=nm('p')+'依 '+S.ret+' 歲退休搭配，'+(PF.info.d||'')+' 歲起領生存金；繳費期滿後，配息全部存進'+nm('n')+'。'+S.ret+' 歲起領'+nm('u')+'配息、'+nm('n')+'配息與'+nm('p')+'生存金';
- [].forEach.call(document.querySelectorAll('.nm'),function(e){e.textContent=nm(e.getAttribute('data-k'))});SER[2][0]=S.who==='F'?'國民年金':'月退';SER[0][0]='勞保';SER[3][0]=nm('u')+' 配息';SER[4][0]=nm('n')+' 配息';SER[5][0]=nm('p')+' 生存金';$('lg').innerHTML=SER.map(function(x){return '<span><i style="background:var('+x[1]+')"></i>'+x[0]+'</span>'}).join('')+'<span><i style="background:var(--red);height:3px"></i>生活費</span>';
+ [].forEach.call(document.querySelectorAll('.nm'),function(e){e.textContent=nm(e.getAttribute('data-k'))});SER[2][0]=S.who==='F'?'國民年金':S.who==='A'?'農退儲金':'月退';SER[0][0]=S.who==='A'?'老農津貼':S.who==='H'?'國民年金':'勞保';SER[3][0]=nm('u')+' 配息';SER[4][0]=nm('n')+' 配息';SER[5][0]=nm('p')+' 生存金';$('lg').innerHTML=SER.map(function(x){return '<span><i style="background:var('+x[1]+')"></i>'+x[0]+'</span>'}).join('')+'<span><i style="background:var(--red);height:3px"></i>生活費</span>';
  var hasL=!S.u.no;setSeg('lump',hasL?'y':'n');$('lumpBox').style.display=hasL?'block':'none';$('noLump').style.display=hasL?'none':'block';
  var pro=S.mode==='pro';$('pf_code2').style.display=pro?'':'none';[].forEach.call(document.querySelectorAll('.step[data-s="4"] [data-sug]'),function(e){e.style.display=pro?'':'none'});$('o_pfLab').textContent=pro?'':nm('p')+'｜'+(PF.info.d||'')+' 歲起領';$('o_pfLab').style.display=pro?'none':'block';
  // 5
@@ -846,7 +856,7 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  function accOf(Cx,x){var u=Cx.U.rows[S.ret-1]||Cx.U.rows[S.age],t=u.av,pp=0;for(var a4=S.age;a4<S.ret;a4++)pp+=(Cx.PF.rows[a4]&&Cx.PF.rows[a4].p)||0;t+=pp+Cx.PF.got;var nn=Cx.N.rows[S.ret-1]||Cx.N.rows[S.age];t+=nn.av;if(Cx.P2){for(var a3=S.age;a3<S.ret;a3++)t+=(Cx.P2.rows[a3]&&Cx.P2.rows[a3].p)||0;t+=Cx.P2.got||0}return t}
  var ac1=accOf(R),ac2=accOf(CS),lf1=lifeOf(R),lf2=lifeOf(CS);
  var noL=!(U.P>0),xTo=({n:nm('n'),pf:nm('p'),half:nm('n')+'＋'+nm('p')})[S.exTo||'n'];
- var hd='<tr><th></th><th class="a">沒有規劃<br><small>'+((S.who==='F'&&!S.f.u&&!(+S.f.m>0))?(noL?'沒有任何退休金':'只靠 '+wan(U.P)+'定存'):'只靠'+(S.who==='L'||S.who==='F'?'勞保勞退':S.who==='G'?'月退休金':'月退俸')+(noL?'':'，'+wan(U.P)+'放定存'))+'</small></th>'+(noL?'':'<th class="b">有規劃<br><small>'+nm('u')+'＋'+nm('n')+'＋'+nm('p')+'</small></th>')+'<th class="c">'+(noL?'每月存錢規劃<br><small>每月 '+ntd(XS)+(X>0?(S.exAuto===2?'（多留醫療金）':S.exAuto===1?'（剛好夠用）':''):'（剛好夠用）')+'，存進'+xTo+'</small>':'有規劃＋每月多存<br><small>'+ntd(XS)+(X>0?(S.exAuto===2?'（多留醫療金）':S.exAuto===1?'（剛好夠用）':''):'（剛好夠用）')+'</small>')+'</th></tr>';
+ var hd='<tr><th></th><th class="a">沒有規劃<br><small>'+((S.who==='F'&&!S.f.u&&!(+S.f.m>0))?(noL?'沒有任何退休金':'只靠 '+wan(U.P)+'定存'):'只靠'+(S.who==='L'||S.who==='F'?'勞保勞退':S.who==='G'?'月退休金':S.who==='A'?'老農津貼':S.who==='H'?'國民年金':S.who==='N'?'自己準備':'月退俸')+(noL?'':'，'+wan(U.P)+'放定存'))+'</small></th>'+(noL?'':'<th class="b">有規劃<br><small>'+nm('u')+'＋'+nm('n')+'＋'+nm('p')+'</small></th>')+'<th class="c">'+(noL?'每月存錢規劃<br><small>每月 '+ntd(XS)+(X>0?(S.exAuto===2?'（多留醫療金）':S.exAuto===1?'（剛好夠用）':''):'（剛好夠用）')+'，存進'+xTo+'</small>':'有規劃＋每月多存<br><small>'+ntd(XS)+(X>0?(S.exAuto===2?'（多留醫療金）':S.exAuto===1?'（剛好夠用）':''):'（剛好夠用）')+'</small>')+'</th></tr>';
  function tr(l,a,b,c){return '<tr><td>'+l+'</td><td>'+a+'</td>'+(noL?'':'<td class="b">'+b+'</td>')+'<td class="c">'+c+'</td></tr>'}
  function fgT(x){return x?x+' 歲':'不會'}
  $('o_cmp').innerHTML=hd+tr('退休第一年每月固定收入<br><small>不含動用存款</small>',ntd((R.rows[0]?pen(R.rows[0]):0)/12),ntd(s1.m1),ntd(s2.m1))+tr('生活費可支應',s0.cov.toFixed(0)+'%',s1.cov.toFixed(0)+'%',s2.cov.toFixed(0)+'%')+tr('最缺的那年<br><small>每月還差</small>',ntd(s0.mg),ntd(s1.mg),ntd(s2.mg))+(S.mode==='pro'?tr('缺口合計',wan(s0.rest),wan(s1.rest),wan(s2.rest)):'')+tr(S.ret+' 歲時帳戶合計',wan(cash),wan(ac1),wan(ac2))+tr(S.ret+' 歲時壽險保障','—',wan(lf1),wan(lf2))+(S.ret<=75?tr('75 歲醫療預備金','—',wan(s1.m75),wan(s2.m75)):'')+tr(S.end+' 歲時保單帳戶還有<br><small>月配息＋累積型，本金還在</small>','—',wan(leftOf(R)),wan(leftOf(CS)))+tr(S.end+' 歲時存起來的錢<br><small>前幾年多出來的</small>','—',wan(s1.mE),wan(s2.mE));
@@ -900,13 +910,12 @@ function drawChart(){
  svg.innerHTML='<g font-size="11" fill="currentColor" opacity=".6">'+[0,.5,1].map(function(f){var v=mx*f/1.05;return '<text x="'+(L-4)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+Math.round(v/12/1e4)+'萬</text><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="currentColor" opacity=".25"/>'}).join('')+tk.map(function(i){return rows[i]?'<text x="'+(x(i)+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+rows[i].a+'歲</text>':''}).join('')+'</g>'+(si>=0?'<rect x="'+x(si)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="currentColor" opacity=".08"/>':'')+g+'<path d="'+line+'" fill="none" stroke="var(--red)" stroke-width="2.5"/>';
 }
 
-function vis(){if(!window.CHINSKI_PRO)return [0,1,2,3,10,11];return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
-var ORD=[0,1,2,3,10,11,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
-function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?(fw?V[V.length-1]:V[0]):c}var cur=V.indexOf(s);
+function vis(){return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
+var ORD=[0,1,2,3,10,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
+function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?V[0]:c}var cur=V.indexOf(s);
  S.step=s;[].forEach.call(document.querySelectorAll('.step'),function(e){e.classList.toggle('on',+e.getAttribute('data-s')===s)});
  $('dots').innerHTML=V.map(function(i,n){return '<button data-go="'+i+'" class="'+(i===s?'on':n<cur?'done':'')+'"><i>'+(n<9?'0':'')+(n+1)+'</i>'+STEPS[i]+'</button>'}).join('');$('prog').textContent=(cur<9?'0':'')+(cur+1)+' / '+(V.length<10?'0':'')+V.length;
  [].forEach.call(document.querySelectorAll('.step'),function(e){var k=e.querySelector('.kick'),n=V.indexOf(+e.getAttribute('data-s'));if(k&&n>=0)k.textContent='第 '+(n+1)+' 步'});
- if(!window.CHINSKI_PRO){var g10=document.querySelector('.step[data-s="10"] .btns .go');if(g10)g10.textContent='看總結';$('o_pbL').textContent=$('o_preGL').textContent;$('o_pb').textContent=$('o_preG').textContent;$('o_pbT').textContent=$('o_preGT').textContent}
  var g4=document.querySelector('.step[data-s="4"] .btns .go');if(g4)g4.textContent=S.u.no?'看每月要存多少':'看結果';
 
  var sd=$('sumDetail');if(sd)sd.open=S.mode==='pro';
@@ -934,7 +943,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
  if(t.hasAttribute('data-auto')){S.pf.auto=1;update();return}
  var sg=t.parentNode&&t.parentNode.getAttribute&&t.parentNode.getAttribute('data-seg');
  if(t.id==='advBtn'||(t.getAttribute&&t.getAttribute('data-adv'))){if(S.mode==='pro'){S.mode='simple';update();go(S.back||0)}else{S.back=S.step;S.mode='pro';update();go(5)}window.scrollTo(0,0);return}
- if(t.id==='resetBtn'||t.id==='resetBtn2'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
  if(sg==='fU'){S.f.u=+t.getAttribute('data-v');update();return}
  if(sg==='lump'){if(t.getAttribute('data-v')==='n'){S.u.no=1}else{S.u.no=0;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}$('u_amt').value=S.u.amt;S.exAuto=0;update();go(S.step);return}
  if(sg){var v=t.getAttribute('data-v');if(sg==='sex')S.sex=v;else if(sg==='mk')S.m.k=v;else if(sg==='lbYm')S.lb.ym=v;else if(sg==='lbCut')S.lb.cut=+v;else if(sg==='lpMode')S.lp.mode=v;else if(sg==='lpTake')S.lp.take=v;else if(sg==='exTo')S.exTo=v;else if(sg==='nSm')S.n.Sm=v;else if(sg==='odGot')S.od.got=+v;else if(sg==='mode'){S.mode=v;update();go(S.step);return}else if(sg==='cv'){var pp=v.split(',');S.n.c0=+pp[0];S.n.cs=+pp[1];$('c0').value=S.n.c0;$('cs').value=S.n.cs}else if(sg==='nPost')S.n.post=v;else if(sg==='nSplit')S.n.split=v;else if(sg==='nR'){S.n.r=+v;$('n_r').value=v}else if(sg==='nAfter')S.n.after=v;update();return}
@@ -1011,5 +1020,6 @@ header p{color:var(--mut);font-size:16px;margin-top:8px}
 input[type=number],select{background:var(--soft)}
 .node.u{background:var(--hi)!important;color:var(--main)!important;border:2px solid #c6e2d6}.node.u small,.node.u em{color:var(--mut)!important;opacity:1!important}.node.u *{opacity:1!important}.node.u b span{color:inherit}.node.u strong{color:var(--main)!important}
 </style>
+<style>@media (max-width:560px){.who{grid-template-columns:repeat(3,minmax(0,1fr))!important;grid-gap:8px!important}.who button{padding:10px 3px 9px;border-radius:14px}.who button svg{width:38px;height:38px;margin-bottom:4px}.who button b{font-size:14px;line-height:1.25}.who button span{font-size:10.5px;line-height:1.3}}</style>
 </body>
 </html>
