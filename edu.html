@@ -273,9 +273,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
     <span class="lb">想用什麼工具存？</span>
     <div class="tools" id="toolPick">
       <button data-v="self"><b>自己存</b><span>存款、基金等，自填報酬率</span></button>
-      <button data-v="PFA"><b>PFA 美富紅運</b><span>美元分紅終身壽險・繳 3／6 年</span></button>
-      <button data-v="PFD"><b>PFD 紅富美好</b><span>美元分紅終身壽險・繳 10／20 年</span></button>
-      <button data-v="UNDA"><b>UNDA 年年吉祥</b><span>台幣變額萬能壽險・定期定額</span></button>
+      <button data-v="PFA"><b>PFA</b><span>美元分紅終身壽險・繳 3／6 年</span></button>
+      <button data-v="PFD"><b>PFD</b><span>美元分紅終身壽險・繳 10／20 年</span></button>
+      <button data-v="UNDA"><b>UNDA</b><span>台幣變額萬能壽險・定期定額</span></button>
     </div>
     <div id="pfBox">
       <span class="lb">繳費年期</span>
@@ -649,7 +649,7 @@ function nDisc(T){return T>=5e5?.035:T>=3e5?.03:T>=2e5?.02:T>=15e4?.015:T>=1e5?.
 function undSim(P,n,r){var a0=Math.round(num(S.pa)||35),sx=S.ps,T=Math.min(P,a0<15?7500:24000),Sv=Math.round(T*uMulMin(a0,sx)/1e3)*1e3,av=0,fee=0;
  for(var y=1;y<=n;y++){var fr=nFee(y);fr=fr?Math.max(0,fr-nDisc(T)):0;av+=T*(1-fr)+(P-T)*0.95;fee+=T*fr+(P-T)*0.05;av-=1200;var nar=Math.max(0,Sv-av);av-=nar*coiR(a0+y-1,sx)*12/1e4;if(av<0)av=0;av*=1+r/100}
  return {av:av,Sv:Sv,T:T,fee:fee}}
-var TN={PFA:'PFA 美富紅運外幣分紅終身壽險',PFD:'PFD 紅富美好外幣分紅終身壽險',UNDA:'UNDA 年年吉祥變額萬能壽險（甲型）'};
+var TN={PFA:'PFA（美元分紅保單）',PFD:'PFD（美元分紅保單）',UNDA:'UNDA（台幣投資型保單）'};
 function toolPlan(R){
  var O={kids:[],usd:0,nt:0,mon:0,pre:0},iM=mi();
  for(var i=0;i<R.kids.length;i++){
