@@ -110,6 +110,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .tag{display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:900;white-space:nowrap;margin-left:6px}
 .tag.save{background:var(--ok);color:#2f7a4f}
 .tag.used{background:var(--hi);color:var(--deep)}
+.pro-tag{display:inline-block;background:var(--deep);color:#fff;border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.fund{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border-radius:10px;padding:8px 10px;margin-top:6px;font-size:14px}
+.fund b{display:inline-block;min-width:58px;color:var(--deep);font-size:15px}
+.proBox{border-top:2px dashed var(--sand);margin-top:16px;padding-top:4px}
 .tag.na{background:var(--soft);color:var(--mut)}
 .opt.win{border-color:#9bcfae}
 .mini{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;margin-top:10px}
@@ -283,6 +287,20 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
     <div class="mini"><div id="shA">目前<b></b></div><div id="shB">改成海外基金收益<b></b></div></div>
     <p id="shNote"></p>
     <div class="note">海外基金有<b>匯率、市場風險</b>，配息可能來自本金，過去績效不代表未來；試算假設收益金額相同，只比較稅負差異。</div>
+    <div class="proBox" id="proBox">
+      <span class="lb">用什麼方式持有？<span class="pro-tag">面談版</span></span>
+      <div class="seg" id="toolSeg"><button data-v="self">自行申購<small>境外基金</small></button><button data-v="UOS">UOS<small>月配息投資型保單</small></button></div>
+      <label for="yIn">假設年配息率<small>非保證，配息可能來自本金</small></label>
+      <div class="unit"><input type="number" id="yIn" inputmode="decimal" data-k="yld"><span>%</span></div>
+      <div class="big"><small id="o_capL">約需投入的本金</small><strong id="o_cap"></strong><em id="o_capE"></em></div>
+      <span class="lb">可連結的月配息基金</span>
+      <div class="fund"><b>DSP5</b><span>安聯收益成長基金</span></div>
+      <div class="fund"><b>JFP11</b><span>摩根 JPM 多重收益</span></div>
+      <div class="fund"><b>FRP4</b><span>富蘭克林穩定月收（美元）</span></div>
+      <div class="fund"><b>ACP4</b><span>聯博全球多重收益基金</span></div>
+      <p>是不是海外所得，以基金註冊地與配息來源為準（境外基金、或境內基金的海外來源配息，屬海外所得）。</p>
+      <div class="note" id="uosNote"><b>UOS 為投資型保單：</b>投資風險由要保人承擔，不保本；最低保險費 20 萬元。保單帳戶的收益依財政部 98/11/6 台財稅字第 09800542850 號令，計入要保人當年度所得，<b>連結境外基金的收益同樣屬海外所得，稅負與自行申購相同</b>。實際內容以保單條款、建議書為準。</div>
+    </div>
   </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
 </section>
@@ -328,13 +346,14 @@ var EX=101000,EX_HI=151500,STD=136000,SAL=227000,DIS=227000,SAV=270000,EDU=25000
 var OVS_MIN=1000000,AMT_EX=7500000,AMT_R=0.2,NHI=0.0211;
 var BR=[[610000,.05,0],[1380000,.12,42700],[2770000,.20,153100],[5190000,.30,430100],[1e15,.40,949100]];
 var DEF={step:0,mar:1,sepNow:'join',k0:0,k1:0,k2:0,p0:0,p1:0,
- sal1:150,sal2:100,m1:10,m2:7,lab1:1,lab2:1,vp1:0,vp2:0,div1:40,div2:0,divNow:0,int1:3,int2:1,rent1:0,rent2:0,oth1:0,oth2:0,ovs:0,shift:20,
+ sal1:150,sal2:100,m1:10,m2:7,lab1:1,lab2:1,vp1:0,vp2:0,div1:40,div2:0,divNow:0,int1:3,int2:1,rent1:0,rent2:0,oth1:0,oth2:0,ovs:0,shift:20,tool:'self',yld:6,pro:0,
  ic1:3,ic2:2,icd:0,iso:5,med:1,don:0,house:'loan',loan:8,rentPay:0,ltc:0,dis:0};
 var KEY='incomeTaxV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var qs=location.search||'';if(/[?&]pro=1/.test(qs))S.pro=1;if(/[?&]pro=0/.test(qs))S.pro=0;
 function $(id){return document.getElementById(id)}
 function num(v){v=+v;return isFinite(v)&&v>0?v:0}
 function W(k){return Math.round(num(S[k])*10000)}
@@ -547,6 +566,12 @@ function renderOpts(P){
  h+='<p><b>幼兒學前：</b>'+(hasK?'6 歲以下 '+num(S.k0)+' 位，已計入，少繳 '+yuan(dK)+'（不排富）。':'6 歲以下子女第 1 名 15 萬、第 2 名起 22.5 萬，沒有排富。')+'</p></div>';
  $('opts').innerHTML=h;
  var sb=$('shBox');
+ $('proBox').style.display=S.pro&&P.divT?'':'none';
+ if(S.pro){setSeg('toolSeg',S.tool);$('uosNote').style.display=S.tool==='UOS'?'':'none';
+  var y=num(S.yld),cap=y?P.shA/(y/100):0;
+  $('o_capL').textContent=S.tool==='UOS'?'UOS 約需投入的保險費':'約需投入的本金';
+  $('o_cap').textContent=P.shA&&y?wan(cap):'—';
+  $('o_capE').textContent=P.shA&&y?'每年收益 '+wan(P.shA)+' ÷ 年配息率 '+y+'%'+(S.tool==='UOS'&&cap<200000?'（低於 UOS 最低保險費 20 萬）':''):'請填金額與配息率';}
  if(!P.divT){$('shTag').innerHTML=tag('na','沒有國內股利');$('shMax').textContent='';$('shA').style.display=$('shB').style.display='none';$('shNote').textContent='第 2 步沒有填股利，這一項不用比較。';return}
  $('shA').style.display=$('shB').style.display='';
  $('shMax').textContent='目前國內股利一年 '+wan(P.divT);
@@ -605,7 +630,7 @@ document.addEventListener('click',function(e){
  if(t.hasAttribute('data-next')){go(S.step+1);return}
  if(t.hasAttribute('data-prev')){go(S.step-1);return}
  if(t.getAttribute('data-c')){var c=t.getAttribute('data-c');S[c]=Math.max(0,Math.min(8,num(S[c])+(+t.getAttribute('data-d'))));update();return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var pr=S.pro;S=clone(DEF);S.pro=pr;try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
  switch(p.id){
   case 'marSeg':S.mar=+v;break;
@@ -614,6 +639,7 @@ document.addEventListener('click',function(e){
   case 'houseSeg':S.house=v;break;
   case 'lab1Seg':S.lab1=+v;break;
   case 'lab2Seg':S.lab2=+v;break;
+  case 'toolSeg':S.tool=v;break;
   default:return;
  }
  update();
