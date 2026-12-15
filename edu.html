@@ -10,13 +10,13 @@
 <meta name="application-name" content="教育基金">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#fcebdc">
+<meta name="theme-color" content="#f8e6f2">
 <meta name="color-scheme" content="light only">
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light only;--bg:#fdf7f2;--card:#fff;--soft:#fbefe4;--ink:#2b1c12;--mut:#6f5c4e;--main:#b4561b;--deep:#82390c;--acc:#c9672a;--sand:#f5d8bf;--line:#f0e0d1;--hi:#fcebdc;--gold:#b07d2c;--goldL:#f7e7c6;--warn:#fff8ea;--c2:#d99a3a;--c3:#8a6e5a}
+:root{color-scheme:light only;--bg:#fcf6fa;--card:#fff;--soft:#f8edf5;--ink:#2a1626;--mut:#6b5866;--main:#9a2f7f;--deep:#6f1f5b;--acc:#b04493;--sand:#f1d2e8;--line:#efdeea;--hi:#f8e6f2;--gold:#b07d2c;--goldL:#f7e7c6;--warn:#fff8ea;--c2:#d99a3a;--c3:#8a7090}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
@@ -130,7 +130,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .usd .o strong{display:block;font-size:26px;font-weight:900;color:var(--deep)}
 .usd p{font-size:13.5px;color:var(--mut);margin:8px 0 0}
 .wt td.now{color:var(--main);font-weight:900}
-.wt td.late{color:#a0422a;font-weight:900}
+.wt td.late{color:#a8323f;font-weight:900}
 
 .dl{background:var(--hi);border-radius:16px;padding:14px 10px;margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);-webkit-box-align:center;align-items:center;text-align:center}
 .dl small{display:block;font-size:13px;color:var(--mut)}
@@ -148,7 +148,7 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .bar .bt{height:30px;background:var(--soft);border-radius:8px;overflow:hidden}
 .bar .bt i{display:block;height:100%;border-radius:8px}
 .bar b{font-size:16px;text-align:right}
-.bar.a .bt i{background:#cdbcae}
+.bar.a .bt i{background:#d2bfcc}
 .bar.b .bt i{background:var(--main)}
 .bar.n .bt i{background:repeating-linear-gradient(135deg,var(--goldL),var(--goldL) 6px,#fbf1dc 6px,#fbf1dc 12px);border:1px solid #ecd9b0}
 @media (min-width:700px){.bar{grid-template-columns:100px minmax(0,1fr) 90px}.bar .bl{font-size:15px}.bar b{font-size:18px}}
@@ -483,7 +483,7 @@ function updStages(){
 function relabel(id,txt){var b=$(id).querySelector('button[data-v="pub"]');if(b)b.textContent=txt}
 
 var CAT={k:'幼兒園',e:'國小',j:'國中',h:'高中',u:'大學',g:'研究所',art:'才藝',tut:'補習',trip:'出國遊學'};
-var COL=['var(--main)','var(--c2)','var(--c3)'],COLH=['#b4561b','#d99a3a','#8a6e5a'];
+var COL=['var(--main)','var(--c2)','var(--c3)'],COLH=['#9a2f7f','#d99a3a','#8a7090'];
 function stageDesc(K,cat){
  var m={pub:'公立',pri:'私立',qp:'準公共',dpub:'國內公立',dpri:'國內私立'};
  if(cat==='k'||cat==='e'||cat==='j'||cat==='h')return m[K[cat]];
@@ -530,15 +530,15 @@ function chart(years,minY,maxY){
  var step=Math.pow(10,Math.floor(Math.log(mx/1e4)/Math.LN10)),top=Math.ceil(mx/1e4/step)*step;if(top/step<3){step/=2;top=Math.ceil(mx/1e4/step)*step}
  top=top*1e4;
  var o='';
- for(var gl=0;gl<=top+1;gl+=step*1e4){var gy=T+ph-gl/top*ph;o+='<line x1="'+L+'" x2="'+(Wd-Rr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#f0e0d1" stroke-width="1"/><text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" font-size="12" fill="#6f5c4e" text-anchor="end">'+fmt(gl/1e4)+'</text>'}
- o+='<text x="4" y="12" font-size="12" fill="#6f5c4e">萬元</text>';
+ for(var gl=0;gl<=top+1;gl+=step*1e4){var gy=T+ph-gl/top*ph;o+='<line x1="'+L+'" x2="'+(Wd-Rr)+'" y1="'+gy.toFixed(1)+'" y2="'+gy.toFixed(1)+'" stroke="#efdeea" stroke-width="1"/><text x="'+(L-6)+'" y="'+(gy+4).toFixed(1)+'" font-size="12" fill="#6b5866" text-anchor="end">'+fmt(gl/1e4)+'</text>'}
+ o+='<text x="4" y="12" font-size="12" fill="#6b5866">萬元</text>';
  var srt=arr.slice().sort(function(a,b){return b.s-a.s}),pk={};for(var p=0;p<Math.min(3,srt.length);p++)if(srt[p].s>0)pk[srt[p].y]=1;
  var lstep=Math.ceil(n/9);
  for(var j=0;j<arr.length;j++){
   var a=arr[j],x=L+j*bw,yy=T+ph,gap=Math.min(4,bw*.2);
   for(var k=0;k<3;k++){var hh=a.v[k]/top*ph;if(hh<=0)continue;yy-=hh;o+='<rect x="'+(x+gap/2).toFixed(1)+'" y="'+yy.toFixed(1)+'" width="'+(bw-gap).toFixed(1)+'" height="'+hh.toFixed(1)+'" fill="'+COLH[k]+'"'+(pk[a.y]?'':' opacity=".55"')+'/>'}
-  if(srt[0]&&a.y===srt[0].y)o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(yy-6).toFixed(1)+'" font-size="13" font-weight="700" fill="#82390c" text-anchor="middle">'+fmt(a.s/1e4)+'</text>';
-  if(j%lstep===0)o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-8)+'" font-size="12" fill="#6f5c4e" text-anchor="middle">'+a.y+'</text>';
+  if(srt[0]&&a.y===srt[0].y)o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(yy-6).toFixed(1)+'" font-size="13" font-weight="700" fill="#6f1f5b" text-anchor="middle">'+fmt(a.s/1e4)+'</text>';
+  if(j%lstep===0)o+='<text x="'+(x+bw/2).toFixed(1)+'" y="'+(H-8)+'" font-size="12" fill="#6b5866" text-anchor="middle">'+a.y+'</text>';
  }
  $('o_chart').innerHTML='<svg viewBox="0 0 '+Wd+' '+H+'" role="img" aria-label="每年教育費用柱狀圖">'+o+'</svg>';
  var top3=srt.slice(0,3).filter(function(z){return z.s>0}).map(function(z){return z.y}).sort();
