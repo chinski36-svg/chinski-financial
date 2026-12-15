@@ -31,7 +31,7 @@ button,input,select{font:inherit;color:inherit}
 .exSub{text-align:center;font-size:13px;color:var(--mut);margin:16px 0 6px}
 .exAmt{display:flex;align-items:center;gap:8px;justify-content:center}.exAmt span{color:var(--mut);font-weight:700}.exAmt input{max-width:180px;text-align:center;font-size:22px;font-weight:900}
 .exq{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px}
-.nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}.eqn{display:block;font-size:13px;color:var(--mut,#6b7a74);margin-top:2px}</style>
+.nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}.eqn{display:block;font-size:13px;color:var(--mut,#6b7a74);margin-top:2px}#o_big.bigC{background:none;border:0;padding:0;color:var(--ink,#1c2b26);text-align:left}#o_big small,#o_big strong{color:inherit}#o_big .sm{background:var(--card,#fff);border:1px solid var(--line);border-radius:16px;padding:6px 16px;text-align:left}#o_big .smr{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;gap:10px}#o_big .smr span{font-size:15px;color:var(--mut)}#o_big .smr b{font-size:20px;font-weight:900;white-space:nowrap}#o_big .smr.t{border-bottom:1px solid var(--line)}#o_big .smr.g{border-top:2px solid var(--line)}#o_big .smr.g b{color:#c0583a}#o_big .sml{list-style:none;margin:-4px 0 8px;padding:0 0 0 12px;border-left:3px solid var(--line)}#o_big .sml li{display:flex;flex-wrap:wrap;justify-content:space-between;font-size:14px;color:var(--mut);padding:3px 0}#o_big .sml li em{font-style:normal}#o_big .sml li small{flex-basis:100%;font-size:12.5px;color:var(--acc);line-height:1.5}#o_big .sp{margin-top:12px;background:var(--soft);border:2px solid var(--main);border-radius:16px;padding:14px 16px;text-align:center}#o_big .sp small{color:var(--mut);font-size:13px}#o_big .sp strong{display:block;font-size:20px;font-weight:900;margin:2px 0 8px}#o_big .spr{display:flex;justify-content:space-between;align-items:baseline;border-top:1px dashed var(--line);padding-top:8px;text-align:left}#o_big .spr span{color:var(--mut);font-size:15px}#o_big .spr b{font-size:24px;font-weight:900;color:var(--main)}#o_big .spk{margin-top:6px;font-weight:800;font-size:15px}#o_big .spk.ok{color:var(--main)}#o_big .spk.ng{color:#c0583a}</style>
 <script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
 <style>
 .cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
@@ -885,7 +885,7 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  // 總結比較
  var XS=X>0?X:msave,CS=X>0?C2:(msave>0?calc(msave):R);
  function stat(rs){var mg=0,c=0,tn=0,re=0,fg=null,m75=0;rs.forEach(function(r){c+=Math.min(r.inc,r.need);tn+=r.need;re+=Math.max(0,r.need-r.inc);mg=Math.max(mg,r.need-r.inc);if(!fg&&r.inc<r.need-1)fg=r.a;if(r.a===75)m75=r.rsv||0});var lr=rs[rs.length-1];return{mE:lr?(lr.rsv||0):0,mg:Math.max(0,mg)/12,cov:tn?c/tn*100:0,rest:re,fg:fg,m1:rs[0]?rs[0].inc/12:0,m75:m75}}
- var cash=U.P*Math.pow(1.015,Math.max(0,S.ret-S.age)),cp=cash,noP=R.rows.map(function(r,i){var v=pen(r);if(i>0)cp*=1.015;var d=Math.min(cp,Math.max(0,r.need-v));cp-=d;return{a:r.a,need:r.need,inc:v+d}}),s0=stat(noP),s1=stat(R.rows),s2=stat(CS.rows);
+ var cash=U.P*Math.pow(1.015,Math.max(0,S.ret-S.age)),cp=cash,noP=R.rows.map(function(r,i){var v=pen(r);if(i>0)cp*=1.015;var d=Math.min(cp,Math.max(0,r.need-v));cp-=d;return{a:r.a,need:r.need,inc:v+d,gv:r.v[0]+r.v[1]+r.v[2],pr:r.v[7]||0,dp:d}}),s0=stat(noP),s1=stat(R.rows),s2=stat(CS.rows);
  function leftOf(Cx){var u=Cx.U.rows[S.end],n=Cx.N.rows[S.end];return (u?u.av:0)+(n?n.av:0)}
  function accOf(Cx,x){var u=Cx.U.rows[S.ret-1]||Cx.U.rows[S.age],t=u.av,pp=0;for(var a4=S.age;a4<S.ret;a4++)pp+=(Cx.PF.rows[a4]&&Cx.PF.rows[a4].p)||0;t+=pp+Cx.PF.got;var nn=Cx.N.rows[S.ret-1]||Cx.N.rows[S.age];t+=nn.av;if(Cx.P2){for(var a3=S.age;a3<S.ret;a3++)t+=(Cx.P2.rows[a3]&&Cx.P2.rows[a3].p)||0;t+=Cx.P2.got||0}return t}
  var ac1=accOf(R),ac2=accOf(CS),lf1=lifeOf(R),lf2=lifeOf(CS);
@@ -909,9 +909,19 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  var tdy=S.items.reduce(function(a,b){return a+(+b||0)},0),CX=(X===XS)?CS:calc(X),sx=stat(CX.rows),eq=function(c){return Math.min(100,c)/100*tdy};
  var hasPlan=X>0||!noL;
  var fv=Math.pow(1+S.inf/100,S.ret-S.age); var e0=eq(s0.cov),eX=eq(sx.cov),gain=Math.max(0,eX-e0),pct=Math.min(100,sx.cov);
- var putTxt=(noL?'':'放入 '+wan(U.P)+(X>0?'＋':''))+(X>0?'每月存 '+n0(X)+' 元':'');
- $('o_big').innerHTML=hasPlan?('<div class="dl"><div><small>現在開始</small><strong>'+putTxt+'</strong></div><i>➜</i><div><small>退休後每個月多</small><strong class="up">'+n0(gain)+' 元</strong><small class="eqn">（'+n0(eX)+' － 沒規劃 '+n0(e0)+'）</small></div></div><p class="tdy">以今天的物價計算；退休後每月可用約 <b>'+n0(eX)+' 元</b>，是目標生活費的 <b>'+pct.toFixed(0)+'%</b><br>（'+S.ret+' 歲那年實際約每月 '+n0(eX*fv)+' 元）</p>')
-  :('<div class="dl1"><small>還沒開始規劃</small><strong>退休後每月約 '+n0(e0)+' 元可用</strong><p class="tdy">以今天的物價計算，是目標生活費的 '+Math.min(100,s0.cov).toFixed(0)+'%<br>（'+S.ret+' 歲那年實際約每月 '+n0(e0*fv)+' 元）</p></div>');
+ var putTxt=(noL?'':'放入 '+(+(U.P/1e4).toFixed(1))+' 萬'+(X>0?'＋':''))+(X>0?'每月存 '+n0(X)+' 元':'');
+ var nR=noP.length||1,dfl=function(a){return Math.pow(1+S.inf/100,a-S.age)},avg=function(k){return noP.reduce(function(t,r){return t+r[k]/dfl(r.a)},0)/nR/12};
+ var aG=avg('gv'),aP=avg('pr'),aD=avg('dp'),aS=aG+aP+aD,kf=aS>e0&&aS>0?e0/aS:1;aG*=kf;aP*=kf;aD*=kf;
+ var gN=S.who==='N'?'':(S.who==='L'?'勞保＋勞退':S.who==='G'?'公教月退休金':S.who==='M'?'軍職月退俸':S.who==='A'?'老農津貼＋農退儲金':S.who==='H'?'國民年金':'勞保／國保等');
+ var preM=+(S.pre&&S.pre.m)||0,preL=+(S.pre&&S.pre.l)||0,f65=dfl(S.ret);
+ var li=[];if(gN)li.push([gN,aG,'']);if(preM||preL)li.push(['自己已準備',aP,preM?'每月領 '+n0(preM)+' 元是固定金額，物價會一直漲，平均只等於今天的 '+n0(aP)+' 元':'']);if(!noL)li.push([(U.P/1e4).toFixed(0)+' 萬放定存慢慢用',aD,'']);
+ var gap0=Math.max(0,tdy-e0),gapX=Math.max(0,tdy-eX);
+ var h='<div class="sm"><div class="smr t"><span>退休後每月想要</span><b>'+n0(tdy)+' 元</b></div>';
+ h+='<div class="smr"><span>不規劃，每月只有</span><b>'+n0(e0)+' 元</b></div><ul class="sml">'+li.map(function(x){return '<li><span>'+x[0]+'</span><em>'+n0(x[1])+'</em>'+(x[2]?'<small>'+x[2]+'</small>':'')+'</li>'}).join('')+'</ul>';
+ h+='<div class="smr g"><span>每月還差</span><b>'+n0(gap0)+' 元</b></div></div>';
+ if(hasPlan)h+='<div class="sp"><small>建議方案</small><strong>'+putTxt+'</strong><div class="spr"><span>退休後每月可用</span><b>'+n0(eX)+' 元</b></div><div class="spk '+(gapX<1?'ok':'ng')+'">'+(gapX<1?'✓ 達成目標':'達成目標的 '+pct.toFixed(0)+'%，每月還差 '+n0(gapX)+' 元')+'</div></div>';
+ h+='<p class="tdy">以上都是「今天的錢」，平均 '+S.ret+'～'+S.end+' 歲來看。'+S.ret+' 歲時物價變高，每月 '+n0(tdy)+' 元的生活要準備約 '+n0(tdy*f65)+' 元</p>';
+ $('o_big').innerHTML=h;
  var cols=[['沒規劃',e0,'a']];if(!noL)cols.push(['只放資金',eq(s1.cov),'b']);if(hasPlan)cols.push([X>0?'每月存 '+n0(X):'現在規劃',eX,'c']);
  $('o_sc').innerHTML='<tr><td colspan="2" style="padding:0"><div class="bars"><div class="bh">退休後每月可用多少？<span>（今天的錢）</span></div>'+cols.map(function(c){var w=Math.max(4,Math.min(100,c[1]/tdy*100));return '<div class="bar '+c[2]+'"><span class="bl">'+c[0]+'</span><div class="bt"><i style="width:'+w.toFixed(1)+'%"></i><em style="left:100%"></em></div><b>'+n0(c[1])+'</b></div>'}).join('')+'<div class="bg">目標：每月 '+n0(tdy)+' 元</div></div></td></tr>';
  $('o_msg').innerHTML=sx.cov>=99.5?'<b>退休目標，從這個月開始準備</b>'+(putTxt||'目前的安排')+'，退休後就能過目前想要的生活。之後每年我會跟您確認一次，生活或收入有變化時再一起調整。'
