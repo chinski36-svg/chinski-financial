@@ -519,6 +519,10 @@ td.neg{color:var(--red)}
   <div class="msg" id="o_msg"></div>
   <div id="o_waitB" class="waitB"><h3>越早開始，每月負擔越輕</h3><table class="cmp" id="o_wait"></table><p class="meta" id="o_waitT"></p></div>
   <div style="display:none"><table id="o_cf"></table><p id="o_cfT"></p></div>
+  <div id="sdlB" class="sdlB"><h3>加值保障：重大疾病一次金</h3>
+  <p class="meta" id="o_sdlW" style="text-align:center;margin:-2px 0 10px"></p>
+  <div class="seg" data-seg="sdlSa" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-v="0">不加</button><button data-v="50">50 萬</button><button data-v="100">100 萬</button><button data-v="-1" id="sdlMaxB">最高</button></div>
+  <div id="o_sdl"></div></div>
   <details id="sumDetail" style="margin-top:16px"><summary>看詳細內容</summary>
   <div id="o_big2" style="margin-top:12px"></div>
   <h3 style="text-align:center;font-size:18px;margin-top:14px">從現在到退休，每月存多少？</h3>
@@ -532,10 +536,6 @@ td.neg{color:var(--red)}
   <h3 style="text-align:center;font-size:18px;margin-top:20px">這樣安排，壽險保障有多少？</h3>
   <div id="o_life"></div>
   <div class="stat"><small id="o_lifeL"></small><strong id="o_lifeT"></strong><em>身故時給家人的保障，依各保單條款計算</em></div>
-  <div id="sdlB" class="sdlB"><h3>加值保障：重大疾病一次金</h3>
-  <p class="meta" id="o_sdlW" style="text-align:center;margin:-2px 0 10px"></p>
-  <div class="seg" data-seg="sdlSa" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-v="0">不加</button><button data-v="50">50 萬</button><button data-v="100">100 萬</button><button data-v="-1" id="sdlMaxB">最高</button></div>
-  <div id="o_sdl"></div></div>
   <div class="stat" id="o_medBox" style="display:none!important"><small>前幾年多出來、先存起來的錢</small><strong id="o_med"></strong><em id="o_medT"></em></div>
   </details>
   <div class="btns"><button data-go="7">上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
