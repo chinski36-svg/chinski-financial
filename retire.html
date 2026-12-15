@@ -532,8 +532,8 @@ td.neg{color:var(--red)}
   <div id="o_life"></div>
   <div class="stat"><small id="o_lifeL"></small><strong id="o_lifeT"></strong><em>身故時給家人的保障，依各保單條款計算</em></div>
   <div id="sdlB" class="sdlB"><h3>加值保障：重大傷病一次金</h3>
-  <p class="meta" style="text-align:center;margin:-2px 0 10px">SDL 溢卡安心重大傷病一年定期健康保險附約，附加在這張累積型保單上</p>
-  <div class="seg" data-seg="sdlSa" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-v="0">不加</button><button data-v="30">30 萬</button><button data-v="50">50 萬</button><button data-v="100">100 萬</button></div>
+  <p class="meta" id="o_sdlW" style="text-align:center;margin:-2px 0 10px"></p>
+  <div class="seg" data-seg="sdlSa" style="grid-template-columns:repeat(4,minmax(0,1fr))"><button data-v="0">不加</button><button data-v="50">50 萬</button><button data-v="100">100 萬</button><button data-v="-1" id="sdlMaxB">最高</button></div>
   <div id="o_sdl"></div></div>
   <div class="stat" id="o_medBox" style="display:none!important"><small>前幾年多出來、先存起來的錢</small><strong id="o_med"></strong><em id="o_medT"></em></div>
   </details>
@@ -874,12 +874,12 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  $('o_avTL').textContent='自己拿出來的錢';$('o_avT').textContent=wan(inv)+' → '+wan(tot);$('o_avTT').textContent=S.ret+' 歲退休時預估多了約 '+wan(tot-inv);
  $('o_avsT').textContent='預估值：'+nm('u')+'假設淨值不變；'+nm('n')+'以年報酬 '+S.n.r+'% 試算；'+nm('p')+'以已繳保費加已領生存金表示。投資型保單的配息與報酬、分紅保單的紅利都會變動，非保證，實際以建議書為準。';
  $('o_life').innerHTML=tb(3,S.ret+' 歲時保障');
- (function(){var sa=S.sdlSa==null?50:+S.sdlSa,o=$('o_sdl'),bx=$('sdlB');if(S.age>65){bx.style.display='none';return}bx.style.display='';if(!sa){o.innerHTML='<p class="meta" style="text-align:center">選擇保額，看看每年保費</p>';return}
+ (function(){var sa=S.sdlSa==null?50:+S.sdlSa,o=$('o_sdl'),bx=$('sdlB'),Nq=calc(S.ex||0).N,cap=Nq&&Nq.T?Math.floor(Nq.Sv/1e5)*10:0;if(S.age>65||!cap){bx.style.display='none';return}bx.style.display='';$('sdlMaxB').textContent=cap+'萬';if(sa<0||sa>cap)sa=cap;$('o_sdlW').innerHTML='SDL 溢卡安心重大傷病一年定期健康保險附約<br>重大傷病保額最高只能和主約壽險保額一樣。這張累積型保單的保額有 <b>'+wan(Nq.Sv)+'</b>，保費卻不高，所以重大傷病最高可以加到 <b>'+cap+' 萬</b>，不用另外買高保費的壽險來附加';if(!sa){o.innerHTML='<p class="meta" style="text-align:center">選擇保額，看看每年保費</p>';return}
  var m=S.sex==='男',R1=m?SDL.M1:SDL.F1,RR=m?SDL.MR:SDL.FR,u=sa/10,f1=R1[S.age]*u,r2=function(a){return (RR[Math.min(a,80)]||0)*u},tot=f1;for(var a=S.age+1;a<S.ret;a++)tot+=r2(a);
  var ag=[S.age+1];[40,50,60,70].forEach(function(x){if(x>S.age+1&&x<=80&&ag.indexOf(x)<0)ag.push(x)});
  o.innerHTML='<div class="sdlG"><div><small>確診重大傷病，一次給付</small><b>'+sa+' 萬</b></div><div><small>第 1 年保費</small><b>'+n0(f1)+' 元</b><small>月繳約 '+n0(f1*0.088)+' 元</small></div></div>'
  +'<table class="sdlT"><tr><th>年齡</th><th>年繳保費</th><th>月繳約</th></tr>'+ag.map(function(x){return '<tr><td>'+x+' 歲</td><td>'+n0(r2(x))+'</td><td>'+n0(r2(x)*0.088)+'</td></tr>'}).join('')+'</table>'
- +'<p class="meta">・保證續保到 80 歲；一年一約，每年依當時年齡調整保費<br>・第 1 年確診只給付保額的 10%，第 2 年起給付全額<br>・從現在到 '+S.ret+' 歲，保費合計約 '+wan(tot)+'<br>・等待期 30 天，癌症與特定心臟疾病 90 天；投保前已有重大傷病證明或已確診者不賠<br>・保費依公司費率表計算，實際以建議書為準</p>'})();
+ +'<p class="meta">・保額不能超過主約保額；退休時如果調整主約保額，要一起確認'+'<br>・保證續保到 80 歲；一年一約，每年依當時年齡調整保費<br>・第 1 年確診只給付保額的 10%，第 2 年起給付全額<br>・從現在到 '+S.ret+' 歲，保費合計約 '+wan(tot)+'<br>・等待期 30 天，癌症與特定心臟疾病 90 天；投保前已有重大傷病證明或已確診者不賠<br>・保費依公司費率表計算，實際以建議書為準</p>'})();
  $('o_lifeL').textContent=S.ret+' 歲時壽險保障合計（約）';$('o_lifeT').textContent=wan(lt);
  var nPay=0,nYrs=0,pfY=S.pf.pay;for(var a2=S.age;a2<S.ret;a2++){if(N.rows[a2]&&N.rows[a2].c>0){nYrs++;if(!nPay)nPay=N.rows[a2].c}}
  var pfm=PF.prem*S.buy/12,nlate=N.rows[Math.min(S.ret-1,S.age+pfY)]?N.rows[Math.min(S.ret-1,S.age+pfY)].c/12:0;
