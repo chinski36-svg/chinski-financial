@@ -370,7 +370,7 @@ var AB={
  jp:{n:'日本',cur:'JPY',sym:'¥',ug:4,pg:2,t:{pub:{n:'國立',ug:2015940,pg:2086440},pri:{n:'私立',ug:2610350,pg:2395861}}},
  au:{n:'澳洲',cur:'AUD',sym:'A$',ug:3,pg:2,t:{std:{n:'',ug:62210,pg:62210}}}
 };
-function kidDef(){return {sx:'F',born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
+function kidDef(){return {uT:0,sx:'F',born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
 var DEF={step:0,n:1,tab:0,kids:[kidDef(),kidDef(),kidDef()],
  art:{on:0,m:3000,a:4,b:12},tut:{on:0,m:5000,a:12,b:17},trip:{on:0,w:15,a:16},
  gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'p',uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0};
@@ -677,7 +677,7 @@ function toolPlan(R){
    var scs=[6,2,0,-6];if(scs.indexOf(ur)<0)scs.unshift(ur);
    o.sc=scs.map(function(r){return [r,undSim(o.P,n,r).av]});o.val=z.av;O.mon+=o.mon;O.nt+=o.P;o.dbE=Math.max(z.Sv,z.av);
   }else{
-   var term=+S.uT,par=S.ins==='p',age,sx,nn,st;
+   var term=+(K.uT||S.uT),par=S.ins==='p',age,sx,nn,st;
    if(par){age=Math.round(num(S.pa)||35);sx=S.ps==='男'?'M':'F';nn=18-a0;st=Y0}
    else{age=born?a0:0;sx=K.sx||'F';nn=born?18-a0:18;st=born?Y0:Y0-a0}
    var d=PFT[term+sx+age];o.nn=nn;o.term=term;o.start=st;o.par=par;
@@ -712,6 +712,7 @@ function tools(R){
     '<tr><td>保單管理費<br><small style="color:var(--mut)">每月 100 元</small></td><td></td><td>'+wan(z.adm)+'</td></tr></table>';
   }else if(o.bad){h+='<p class="warn2">這個年齡不在建議書可試算範圍，請用正式建議書試算</p>'}
   else{
+   h+='<div class="seg sm" id="ktSeg'+i+'" data-kid="'+i+'" style="margin:2px 0 8px">'+[6,10,20].map(function(t){return '<button data-v="'+t+'"'+(t===o.term?' class="on"':'')+'>繳 '+t+' 年</button>'}).join('')+'</div>';
    h+='<div class="bigP">年繳約<strong>US$ '+fmt(o.usd)+'</strong>約 '+yuan(o.nt)+'・繳 '+o.term+' 年（'+o.start+'～'+(o.start+o.term-1)+' 年）</div>'+
     '<table class="tbl"><tr><th>18 歲時解約可領</th><th>預估金額</th><th>達成目標</th></tr>'+
     '<tr style="font-weight:700"><td>中分紅（假設 5.5%）</td><td>'+wan(o.mid)+'</td><td>'+pc(o.mid,o.tgt)+'</td></tr>'+
@@ -725,7 +726,7 @@ function tools(R){
      '<tr><td>第 25 年（不解約）</td><td>預估約 <b>'+wan(o.db25)+'</b></td></tr></table>'+
      '<small style="display:block;text-align:center;margin-top:4px">前幾年保障較少，繳完後變大；「預估」含紅利（中分紅），非保證。教育金沒用完繼續留著，保障也會留給孩子。</small></div>';
    h+='<p class="bigP" style="margin-top:6px">被保險人：'+(o.par?'父母（'+Math.round(num(S.pa)||35)+' 歲'+S.ps+'）':'小孩'+(S.kids[i].born?'':'（出生後投保）'))+'・保額約 US$ '+(Math.round(o.face*10)/10)+' 萬</p>';
-   if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議改短年期</p>';
+   if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議在上方改短年期</p>';
   }
   if(o.pre>0)h+='<p class="bigP" style="margin-top:6px">18 歲前的費用（幼兒園～高中、遊學）另外每月約 <b>'+yuan(o.pre)+'</b></p>';
   h+='</div>';
@@ -781,6 +782,7 @@ document.addEventListener('click',function(e){
  if(v==null)return;
  var pid=p.id;
  if(pid.indexOf('bornSeg')===0){S.kids[+p.getAttribute('data-kid')].born=+v;update();return}
+ if(pid.indexOf('ktSeg')===0){S.kids[+p.getAttribute('data-kid')].uT=+v;update();return}
  if(pid.indexOf('sxSeg')===0){S.kids[+p.getAttribute('data-kid')].sx=v;update();return}
  switch(pid){
   case 'nSeg':S.n=+v;break;
@@ -789,7 +791,7 @@ document.addEventListener('click',function(e){
   case 'gSeg':K.g=v;break;case 'gcSeg':K.gc=v;break;case 'gtSeg':K.gt=v;break;case 'glSeg':K.gl=v;break;
   case 'artSeg':S.art.on=+v;break;case 'tutSeg':S.tut.on=+v;break;case 'tripSeg':S.trip.on=+v;break;
   case 'gdSeg':S.gD=+v;break;case 'gaSeg':S.gA=+v;break;
-  case 'scSeg':S.scope=v;break;case 'pctPick':S.pct=v;break;case 'toolPick':S.tool=v;break;case 'termSeg':S.uT=+v;break;case 'insSeg':S.ins=v;break;case 'uRSeg':S.uR=v;break;case 'uSvSeg':S.uSv=v;break;case 'psSeg':S.ps=v;break;case 'rPick':S.rSel=v;break;case 'usdSeg':S.usd=+v;break;
+  case 'scSeg':S.scope=v;break;case 'pctPick':S.pct=v;break;case 'toolPick':S.tool=v;break;case 'termSeg':S.uT=+v;for(var z=0;z<3;z++)S.kids[z].uT=0;break;case 'insSeg':S.ins=v;break;case 'uRSeg':S.uR=v;break;case 'uSvSeg':S.uSv=v;break;case 'psSeg':S.ps=v;break;case 'rPick':S.rSel=v;break;case 'usdSeg':S.usd=+v;break;
   default:return;
  }
  update();
