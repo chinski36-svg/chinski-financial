@@ -142,6 +142,15 @@ details ol{margin:8px 0 0;padding-left:20px}
 details li{margin-bottom:6px}
 footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
 </style>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
+<style>
+.cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
+.cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
+.cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
+.cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+html.pro .cta{display:none}
+html:not(.pro) [data-proonly]{display:none!important}
+</style>
 </head>
 <body>
 <header>
@@ -280,7 +289,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
   <h2>哪些做法可以少繳？</h2>
   <p class="sub">每一項都和「現在」比較</p>
   <div id="opts"></div>
-  <div class="opt" id="shBox"><h3><i>6</i><span>股利改成海外基金收益</span><span id="shTag"></span></h3>
+  <div class="opt" id="shBox" data-proonly><h3><i>6</i><span>股利改成海外基金收益</span><span id="shTag"></span></h3>
     <p>收益種類不同，課稅方式也不同：國內股利併入綜合所得；海外基金的配息、獲利屬<b>海外所得</b>，全戶一年未達 100 萬不用計入，超過才進最低稅負制（基本所得額超過 750 萬的部分課 20%）。</p>
     <label for="shIn">每年約有多少股利改成海外基金收益？<small id="shMax"></small></label>
     <div class="unit"><input type="number" id="shIn" inputmode="decimal" data-k="shift"><span>萬</span></div>
@@ -329,11 +338,16 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
       <li>勞退自提：每月工資 6% 範圍內，不計入當年度薪資所得，以月提繳工資 15 萬為上限，每年最多 10.8 萬（勞工退休金條例第 14 條、勞動部說明）。自提的錢存入勞退個人專戶，原則上 60 歲才能請領。</li>
       <li>夫妻分開計稅：比較「全部合併」「薪資分開」「各類所得分開」，取稅額最低的方式（所得稅法第 15 條）。</li>
       <li>最低稅負制：基本所得額＝綜合所得淨額＋分開計稅股利＋海外所得（全戶未達 100 萬免計入，達 100 萬全數計入）；基本稅額＝（基本所得額－750 萬）×20%，高於一般所得稅額時補繳差額（所得基本稅額條例；財政部 115 年度公告免稅額 750 萬）。未計入海外已納稅額扣抵、特定保險給付、未上市櫃股票交易所得等。</li>
-      <li>境外基金及境內基金之海外來源配息、獲利屬海外所得；國內股利、利息單次給付 2 萬元以上扣取 2.11% 健保補充保費。</li>
+      <li data-proonly>境外基金及境內基金之海外來源配息、獲利屬海外所得；國內股利、利息單次給付 2 萬元以上扣取 2.11% 健保補充保費。</li>
       <li>租金收入以 43% 必要費用率計算。本試算未計入財產交易所得、退職所得等項目。</li>
     </ol>
     <p style="margin:8px 0 0">本試算僅供參考，實際稅額以國稅局核定為準。</p>
   </details>
+  <div class="cta">
+    <b>想知道可以怎麼規劃？</b>
+    <p>每個家庭的情況不一樣，歡迎跟我聊聊，一起看看適合的做法。</p>
+    <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
+  </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
 
@@ -447,7 +461,7 @@ function plan(){
  P.noLtc=T(ext(dopt,{noLtc:true}));
  P.noKid=T(ext(dopt,{noKid:true}));
  P.b6=b6;P.divT=divT;
- var shA=Math.min(W('shift'),divT);P.shA=shA;P.E=null;
+ var shA=window.CHINSKI_PRO?Math.min(W('shift'),divT):0;P.shA=shA;P.E=null;
  if(divT&&shA>0){var e=null;for(var a=0;a<2;a++)for(var c=0;c<ml.length;c++){var r2=T(ext(b6,{divSep:!!a,method:ml[c],shift:shA}));if(!e||r2.total<e.total-0.5)e=r2}P.E=e}
  return P;
 }

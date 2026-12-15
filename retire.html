@@ -32,6 +32,15 @@ button,input,select{font:inherit;color:inherit}
 .exAmt{display:flex;align-items:center;gap:8px;justify-content:center}.exAmt span{color:var(--mut);font-weight:700}.exAmt input{max-width:180px;text-align:center;font-size:22px;font-weight:900}
 .exq{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px}
 .nrC{margin-top:6px;text-align:center;font-size:15px;padding:8px}.exSet{margin-top:16px;padding-top:6px;border-top:1px dashed var(--line)}.exSet .lb{text-align:left;font-size:14px}</style>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
+<style>
+.cta{margin-top:20px;background:var(--hi);border-radius:18px;padding:20px 16px;text-align:center}
+.cta b{display:block;font-size:20px;font-weight:900;color:var(--deep)}
+.cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
+.cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
+html.pro .cta{display:none}
+html:not(.pro) [data-proonly]{display:none!important}
+</style>
 </head>
 <body>
 
@@ -290,7 +299,7 @@ td.neg{color:var(--red)}
   <div class="kick">第 5 步</div>
   <h2>自己已經準備多少？</h2>
   <p class="sub">之前買的儲蓄險、年金險，退休時也能派上用場</p>
-  <p class="meta">不含下一步要規劃的資金；沒有就留 0</p>
+  <p class="meta"><span data-proonly>不含下一步要規劃的資金；</span>沒有就留 0</p>
   <div class="row2">
     <div><label for="pre_l">退休時可領回一筆（萬元）</label><input type="number" id="pre_l" inputmode="decimal"></div>
     <div><label for="pre_m">退休後每月可領（元）</label><input type="number" id="pre_m" inputmode="numeric"></div>
@@ -525,7 +534,19 @@ td.neg{color:var(--red)}
   <div class="btns"><button data-go="5">上一步</button><button class="go" data-adv="1">回到面談版</button></div>
 </section>
 
-<footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
+<section class="card step" data-s="11">
+  <div class="kick">總結</div>
+  <h2>退休金，還差多少？</h2>
+  <div class="stat dk"><small id="o_pbL"></small><strong id="o_pb"></strong><em id="o_pbT"></em></div>
+  <div class="cta">
+    <b>想知道可以怎麼規劃？</b>
+    <p>每個家庭的情況不一樣，歡迎跟我聊聊，一起看看怎麼把缺口補上。</p>
+    <a href="https://lin.ee/TOvMco1" target="_blank" rel="noopener">用 LINE 跟汝卿聊聊</a>
+  </div>
+  <div class="btns"><button data-go="10">上一步</button><button class="go" id="resetBtn2">清除資料，換下一位</button></div>
+</section>
+
+<footer style="text-align:center;color:var(--mut);font-size:13px;margin-top:22px">本試算僅供說明參考，不代表未來績效<br><button id="advBtn" data-proonly style="margin-top:10px;background:none;border:0;color:var(--mut);font-size:12px;text-decoration:underline;cursor:pointer;min-height:36px">進階設定</button></footer>
 </div>
 
 <script>
@@ -548,7 +569,7 @@ if(S.u.no==null){S.u.no=(+S.u.amt>0)?0:1;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}
 function preAt(a){var p=S.pre||{},n=S.end-S.ret+1;return a>=S.ret?((+p.l||0)*1e4/n+(+p.m||0)*12):0}
 function pen(r){return r.v[0]+r.v[1]+r.v[2]+(r.v[7]||0)}
 function save(){try{localStorage.setItem('retireV10',JSON.stringify(S))}catch(e){}}
-var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備'];
+var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備','總結'];
 var ITEMS=['吃與日常','居住與水電','交通','醫療與保險','休閒與旅遊'];
 var LV=[{n:'基本',d:'簡單過日子',v:[12000,6000,3000,8000,1000]},{n:'小康',d:'偶爾小旅行',v:[18000,8000,6000,10000,8000]},{n:'優渥',d:'每年出國',v:[25000,12000,10000,12000,33000]}];
 function ntd(v){return 'NT$ '+Math.round(v).toLocaleString('zh-TW')}
@@ -879,12 +900,13 @@ function drawChart(){
  svg.innerHTML='<g font-size="11" fill="currentColor" opacity=".6">'+[0,.5,1].map(function(f){var v=mx*f/1.05;return '<text x="'+(L-4)+'" y="'+(yy(v)+4)+'" text-anchor="end">'+Math.round(v/12/1e4)+'萬</text><line x1="'+L+'" x2="'+(W-Rr)+'" y1="'+yy(v)+'" y2="'+yy(v)+'" stroke="currentColor" opacity=".25"/>'}).join('')+tk.map(function(i){return rows[i]?'<text x="'+(x(i)+bw/2)+'" y="'+(H-6)+'" text-anchor="middle">'+rows[i].a+'歲</text>':''}).join('')+'</g>'+(si>=0?'<rect x="'+x(si)+'" y="'+T+'" width="'+bw+'" height="'+(H-T-B)+'" fill="currentColor" opacity=".08"/>':'')+g+'<path d="'+line+'" fill="none" stroke="var(--red)" stroke-width="2.5"/>';
 }
 
-function vis(){return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
-var ORD=[0,1,2,3,10,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
-function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?V[0]:c}var cur=V.indexOf(s);
+function vis(){if(!window.CHINSKI_PRO)return [0,1,2,3,10,11];return S.mode==='pro'?[5,8]:[0,1,2,3,10,4,7,9]}
+var ORD=[0,1,2,3,10,11,4,5,6,7,9,8];function rk(x){return ORD.indexOf(x)}
+function go(s){var V=vis();if(V.indexOf(s)<0){var fw=rk(s)>rk(S.step),c=null;V.forEach(function(x){if(fw&&rk(x)>rk(s)&&c==null)c=x;if(!fw&&rk(x)<rk(s))c=x});s=c==null?(fw?V[V.length-1]:V[0]):c}var cur=V.indexOf(s);
  S.step=s;[].forEach.call(document.querySelectorAll('.step'),function(e){e.classList.toggle('on',+e.getAttribute('data-s')===s)});
  $('dots').innerHTML=V.map(function(i,n){return '<button data-go="'+i+'" class="'+(i===s?'on':n<cur?'done':'')+'"><i>'+(n<9?'0':'')+(n+1)+'</i>'+STEPS[i]+'</button>'}).join('');$('prog').textContent=(cur<9?'0':'')+(cur+1)+' / '+(V.length<10?'0':'')+V.length;
  [].forEach.call(document.querySelectorAll('.step'),function(e){var k=e.querySelector('.kick'),n=V.indexOf(+e.getAttribute('data-s'));if(k&&n>=0)k.textContent='第 '+(n+1)+' 步'});
+ if(!window.CHINSKI_PRO){var g10=document.querySelector('.step[data-s="10"] .btns .go');if(g10)g10.textContent='看總結';$('o_pbL').textContent=$('o_preGL').textContent;$('o_pb').textContent=$('o_preG').textContent;$('o_pbT').textContent=$('o_preGT').textContent}
  var g4=document.querySelector('.step[data-s="4"] .btns .go');if(g4)g4.textContent=S.u.no?'看每月要存多少':'看結果';
 
  var sd=$('sumDetail');if(sd)sd.open=S.mode==='pro';
@@ -912,7 +934,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
  if(t.hasAttribute('data-auto')){S.pf.auto=1;update();return}
  var sg=t.parentNode&&t.parentNode.getAttribute&&t.parentNode.getAttribute('data-seg');
  if(t.id==='advBtn'||(t.getAttribute&&t.getAttribute('data-adv'))){if(S.mode==='pro'){S.mode='simple';update();go(S.back||0)}else{S.back=S.step;S.mode='pro';update();go(5)}window.scrollTo(0,0);return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
+ if(t.id==='resetBtn'||t.id==='resetBtn2'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
  if(sg==='fU'){S.f.u=+t.getAttribute('data-v');update();return}
  if(sg==='lump'){if(t.getAttribute('data-v')==='n'){S.u.no=1}else{S.u.no=0;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}$('u_amt').value=S.u.amt;S.exAuto=0;update();go(S.step);return}
  if(sg){var v=t.getAttribute('data-v');if(sg==='sex')S.sex=v;else if(sg==='mk')S.m.k=v;else if(sg==='lbYm')S.lb.ym=v;else if(sg==='lbCut')S.lb.cut=+v;else if(sg==='lpMode')S.lp.mode=v;else if(sg==='lpTake')S.lp.take=v;else if(sg==='exTo')S.exTo=v;else if(sg==='nSm')S.n.Sm=v;else if(sg==='odGot')S.od.got=+v;else if(sg==='mode'){S.mode=v;update();go(S.step);return}else if(sg==='cv'){var pp=v.split(',');S.n.c0=+pp[0];S.n.cs=+pp[1];$('c0').value=S.n.c0;$('cs').value=S.n.cs}else if(sg==='nPost')S.n.post=v;else if(sg==='nSplit')S.n.split=v;else if(sg==='nR'){S.n.r=+v;$('n_r').value=v}else if(sg==='nAfter')S.n.after=v;update();return}
