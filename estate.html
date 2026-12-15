@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遺產稅試算</title>
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/estate-icon.png?v=1">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/estate-icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="遺產稅試算">
+<meta name="application-name" content="遺產稅試算">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#efe9f8">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light only;--bg:#f8f6fb;--card:#fff;--soft:#f3eff9;--ink:#221a2e;--mut:#625872;--main:#6a4a9c;--deep:#472c72;--acc:#7c56b6;--sand:#ddd0f0;--line:#e7e0f1;--hi:#efe9f8;--gold:#b07d2c;--goldL:#f7e7c6;--ok:#eef7f1;--warn:#fff8ea;--red:#b5452f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media (min-width:700px){body{font-size:17px}}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hi);color:var(--deep);padding:22px 18px 18px;text-align:center}
+header svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+header h1{font-size:32px;font-weight:900;letter-spacing:.04em}
+@media (min-width:700px){header h1{font-size:40px}header svg{width:76px;height:76px}}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
+@media (min-width:900px){.wrap{max-width:680px}}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px -6px 0}
+.dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 0;text-align:center;min-height:52px}
+.dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
+.dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.dots button.on{color:var(--ink);font-weight:700}
+.dots button.on i{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+@media (min-width:700px){.card{padding:28px 28px}}
+.card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+.kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
+label small,.lb small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;min-height:46px;cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);line-height:1.25;padding:4px 2px}
+.seg button small{display:block;font-size:12px;font-weight:500}
+.seg button.on{background:var(--main);color:#fff}
+.pick{display:grid;grid-gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:14px 6px;cursor:pointer;text-align:center;line-height:1.3}
+.pick button b{display:block;font-size:17px}
+.pick button strong{display:block;font-size:20px;font-weight:900;color:var(--main);margin-top:6px}
+.pick button span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pick button.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--sand)}
+.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:18px}
+.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.big strong{display:block;font-size:34px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.row2 .big strong,.row3 .big strong{font-size:24px}
+.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.big.bad{background:#fbece8}.big.bad strong{color:var(--red)}
+.big.good{background:var(--ok)}.big.good strong{color:#2f7a4f}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px}
+.row3 .big{padding:12px 6px;margin-top:12px}.row3 .big small{font-size:12px}
+.parts{margin-top:10px;font-size:14px;color:var(--mut)}
+.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 2px}
+.parts div b{color:var(--ink)}
+.parts div.tot{border-bottom:0;border-top:2px solid var(--line);margin-top:2px;font-size:15px;color:var(--ink);font-weight:700}
+.parts div.tot b{color:var(--deep)}
+.src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
+.src b{color:var(--deep)}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.note b{color:#8a5a10}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-gap:10px;margin-top:22px}
+.btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
+.step{display:none}.step.on{display:block}
+
+.cnt{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center}
+.cnt button{width:50px;height:50px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:26px;font-weight:700;cursor:pointer;line-height:1}
+.cnt button:disabled{opacity:.3}
+.cnt output{min-width:90px;text-align:center;font-size:26px;font-weight:900}
+.cnt output small{font-size:15px;font-weight:700;color:var(--mut);margin-left:2px}
+.ded{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+
+.lad{margin-top:16px}
+.lad div{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;border-radius:12px;padding:10px 12px;margin-top:6px;background:var(--soft);color:var(--mut);font-size:14px}
+.lad div b{font-size:20px;font-weight:900;width:58px;color:var(--mut)}
+.lad div span{-webkit-box-flex:1;flex:1}
+.lad div.on{background:var(--main);color:#fff}
+.lad div.on b{color:#fff}
+
+.cmp{margin-top:16px}
+.cmp .r{margin-top:10px}
+.cmp .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:14px;color:var(--mut)}
+.cmp .t b{color:var(--ink);font-size:16px}
+.cmp .bar{height:24px;border-radius:8px;background:var(--soft);margin-top:4px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:8px;background:var(--main)}
+.cmp .bar i.after{background:var(--gold)}
+
+.plan{border:2px solid var(--line);border-radius:18px;padding:16px 14px;margin-top:16px}
+.plan h3{font-size:19px;font-weight:900;color:var(--deep);display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.plan h3 i{display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:14px;text-align:center;margin-right:8px}
+.plan p{margin:8px 0 0;font-size:15px}
+.tags{display:-webkit-box;display:flex;flex-wrap:wrap;margin:8px -3px 0}
+.tags span{background:#fff;border:1px solid #ecd9b0;color:#8a5a10;border-radius:999px;padding:2px 10px;margin:3px;font-size:13px;font-weight:700}
+.first{margin-top:18px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.first small{display:block;color:#ddd0f0;font-size:14px}
+.first strong{display:block;font-size:34px;font-weight:900;margin-top:2px;line-height:1.2;color:#ffe3a3}
+.first p{margin:6px 0 0;font-size:14px;color:#ddd0f0}
+details{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-height:28px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px;word-break:break-all}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset="1" stop-color="#df9f36"/></linearGradient></defs><rect x="15" y="33" width="34" height="24" rx="3" fill="url(#hg)"/><rect x="12" y="27" width="40" height="9" rx="2.5" fill="#f2bf5a"/><rect x="29" y="27" width="6" height="30" fill="#c9852a" opacity=".55"/><path d="M32 27v-9" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 20c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 19c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>
+  <h1>遺產稅試算</h1>
+  <p>一步一步，看看家人要準備多少稅金</p>
+</header>
+<div class="wrap">
+<div class="dots" id="dots"></div>
+
+<section class="card step" data-s="0">
+  <div class="kick">第 1 步</div>
+  <h2>哪一年的規定？</h2>
+  <p class="sub">依「過世的日期」決定適用哪一年</p>
+  <div class="pick" id="yrPick">
+    <button data-v="115"><b>115 年</b><strong>1,333 萬</strong><span>遺產稅免稅額</span></button>
+    <button data-v="116"><b>116 年起</b><strong>1,492 萬</strong><span>遺產稅免稅額</span></button>
+  </div>
+  <div class="src"><b>參考資料：</b>財政部 115/12/1 公告，116 年 1 月 1 日起的繼承案件，免稅額由 1,333 萬調高為 1,492 萬；贈與稅免稅額由每年 244 萬調高為 273 萬。扣除額與稅率級距不變。</div>
+  <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="1">
+  <div class="kick">第 2 步</div>
+  <h2>留下哪些家人？</h2>
+  <p class="sub">以過世的那一位（例如爸爸）來看</p>
+  <span class="lb">配偶</span>
+  <div class="seg" id="spSeg"><button data-v="1">有</button><button data-v="0">沒有／已過世</button></div>
+  <div class="ded" id="d_sp"></div>
+  <span class="lb">子女人數</span>
+  <div class="cnt"><button data-c="kids" data-d="-1" aria-label="減少">－</button><output id="kidsOut"></output><button data-c="kids" data-d="1" aria-label="增加">＋</button></div>
+  <div class="ded" id="d_kid"></div>
+  <span class="lb">父母還在的人數</span>
+  <div class="seg" id="parSeg"><button data-v="0">0 位</button><button data-v="1">1 位</button><button data-v="2">2 位</button></div>
+  <div class="ded" id="d_par"></div>
+  <div class="big"><small>可以扣除的金額</small><strong id="o_ded"></strong></div>
+  <div class="parts" id="p_ded"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步</div>
+  <h2>留下哪些財產？</h2>
+  <p class="sub">沒有就填 0</p>
+  <label for="re">不動產<small>土地用公告現值、房屋用評定標準價格（不是市價）</small></label>
+  <div class="unit"><input type="number" id="re" inputmode="decimal" data-k="re"><span>萬</span></div>
+  <div class="row2">
+    <div><label for="dep">存款</label><div class="unit"><input type="number" id="dep" inputmode="decimal" data-k="dep"><span>萬</span></div></div>
+    <div><label for="stk">股票</label><div class="unit"><input type="number" id="stk" inputmode="decimal" data-k="stk"><span>萬</span></div></div>
+  </div>
+  <div class="row2">
+    <div><label for="oth">其他</label><div class="unit"><input type="number" id="oth" inputmode="decimal" data-k="oth"><span>萬</span></div></div>
+    <div><label for="debt">負債（房貸等）</label><div class="unit"><input type="number" id="debt" inputmode="decimal" data-k="debt"><span>萬</span></div></div>
+  </div>
+  <div class="big"><small>遺產總額（扣掉負債）</small><strong id="o_gross"></strong><em id="o_reP"></em></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>算遺產稅</button></div>
+</section>
+
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
+  <h2>遺產稅要繳多少？</h2>
+  <div class="parts" id="p_tax"></div>
+  <div class="big" id="b_tax"><small>預估遺產稅</small><strong id="o_tax"></strong><em id="o_taxR"></em></div>
+  <div class="lad" id="lad">
+    <div data-b="1"><b>10%</b><span>5,621 萬以下</span></div>
+    <div data-b="2"><b>15%</b><span>5,621 萬～1 億 1,242 萬</span></div>
+    <div data-b="3"><b>20%</b><span>超過 1 億 1,242 萬</span></div>
+  </div>
+  <div class="note">不論要不要繳稅，都要在 <b>過世後 6 個月內</b> 申報，拿到證明書才能辦理過戶、領存款。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步</div>
+  <h2>繳稅的錢夠不夠？</h2>
+  <p class="sub">稅要先繳清，房子才能過戶給家人</p>
+  <label for="ins">已有的身故保險金<small>要保人＝被保險人，且有指定受益人</small></label>
+  <div class="unit"><input type="number" id="ins" inputmode="decimal" data-k="ins"><span>萬</span></div>
+  <div class="row3">
+    <div class="big"><small>要繳的稅</small><strong id="o_need"></strong></div>
+    <div class="big"><small>存款</small><strong id="o_dep"></strong></div>
+    <div class="big"><small>保險金</small><strong id="o_ins"></strong></div>
+  </div>
+  <div class="big" id="b_gap"><small id="o_gapL"></small><strong id="o_gap"></strong><em id="o_gapE"></em></div>
+  <div class="note">過世後存款會先被凍結，要<b>全體繼承人</b>一起辦理才能動用；指定受益人的保險金，受益人可以自己申請，比較快拿到。</div>
+  <div class="src"><b>繳稅期限：</b>收到核定稅單後 2 個月內繳清；稅額 30 萬以上、一次繳有困難，可申請分 18 期以內繳納（遺產及贈與稅法第 30 條）。</div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
+</section>
+
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步・總結</div>
+  <h2>可以先準備什麼？</h2>
+  <div class="first"><small>現在預估的遺產稅</small><strong id="s_tax"></strong><p id="s_taxP"></p></div>
+
+  <div class="plan">
+    <h3><i>1</i>用保險金預留稅源</h3>
+    <p id="s_insT"></p>
+    <div class="big"><small>建議預留的稅源</small><strong id="s_ins"></strong><em>讓家人繳稅時手上有現金，不必急著賣房</em></div>
+    <div class="note"><b>保險金不是一定不用課稅。</b>指定受益人的身故保險金，依法原則上不計入遺產（遺產及贈與稅法第 16 條第 9 款）；但國稅局會依<b>「實質課稅原則」</b>看整體情況，有下列情形，仍可能被算回遺產課稅：
+      <div class="tags"><span>帶病投保</span><span>高齡投保</span><span>短期投保</span><span>躉繳投保</span><span>舉債投保</span><span>密集投保</span><span>鉅額投保</span><span>保險給付≦已繳保費</span></div>
+      <div style="margin-top:8px">另外，要保人和受益人不同人時，同一戶一年領的死亡給付超過 3,740 萬，超過的部分要計入最低稅負。</div>
+    </div>
+  </div>
+
+  <div class="plan">
+    <h3><i>2</i>分年贈與，慢慢移轉</h3>
+    <p id="s_giftT"></p>
+    <span class="lb">贈與幾年</span>
+    <div class="seg" id="gyrSeg"><button data-v="3">3 年</button><button data-v="5">5 年</button><button data-v="10">10 年</button><button data-v="15">15 年</button></div>
+    <label for="gamt">每年贈與<small id="gamtS"></small></label>
+    <div class="unit"><input type="number" id="gamt" inputmode="decimal" data-k="gamt"><span>萬</span></div>
+    <div class="cmp">
+      <div class="r"><div class="t"><span>不做規劃</span><b id="c_a"></b></div><div class="bar"><i id="c_ab"></i></div></div>
+      <div class="r"><div class="t"><span id="c_bL"></span><b id="c_b"></b></div><div class="bar"><i class="after" id="c_bb"></i></div></div>
+    </div>
+    <div class="big good"><small>預估可少繳的遺產稅</small><strong id="s_save"></strong><em id="s_saveE"></em></div>
+    <div class="note">過世前 <b>2 年內</b>贈與配偶、子女等親屬的財產，會被算回遺產，所以要提早開始。每年超過免稅額的部分要申報贈與稅。</div>
+  </div>
+
+  <details>
+    <summary>試算說明與資料出處</summary>
+    <ol>
+      <li>免稅額、贈與稅免稅額：財政部 115/12/1 公告，116 年起遺產稅免稅額 1,492 萬、贈與稅免稅額每人每年 273 萬（115 年為 1,333 萬、244 萬）。</li>
+      <li>扣除額：配偶 553 萬、直系血親卑親屬每人 56 萬、父母每人 138 萬、喪葬費 138 萬（113 年起適用，116 年未調整）。</li>
+      <li>稅率：遺產淨額 5,621 萬以下 10%；5,621 萬～1 億 1,242 萬 15%；超過 1 億 1,242 萬 20%（114 年起適用，116 年未調整）。</li>
+      <li>不動產以公告土地現值、房屋評定標準價格計算（遺產及贈與稅法第 10 條）。</li>
+      <li>指定受益人之人壽保險金不計入遺產總額（同法第 16 條第 9 款）；實質課稅八大態樣：財政部 109/7/1「實務上死亡人壽保險金依實質課稅原則核課遺產稅案例及參考特徵」。</li>
+      <li>最低稅負制：受益人與要保人非同一人之人壽保險死亡給付，每一申報戶全年 3,740 萬以下免計入（所得基本稅額條例）。</li>
+      <li>死亡前 2 年內贈與配偶及特定親屬之財產，視為遺產（同法第 15 條）。</li>
+      <li>本試算未計入未成年子女加扣、身心障礙扣除、配偶剩餘財產差額分配請求權等項目。</li>
+    </ol>
+    <p style="margin:8px 0 0">實際稅額以國稅局核定為準。</p>
+  </details>
+  <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
+</section>
+
+<footer>本試算僅供說明參考，實際稅額以國稅局核定為準<br>Chinski 汝卿團隊</footer>
+</div>
+
+<script>
+(function(){
+var LAW={
+ 115:{ex:1333,gift:244},
+ 116:{ex:1492,gift:273}
+};
+var D_SP=553,D_KID=56,D_PAR=138,D_FUN=138,B1=5621,B2=11242;
+var DEF={step:0,yr:'116',sp:1,kids:2,par:0,re:4000,dep:200,stk:500,oth:0,debt:0,ins:0,gyr:10,gamt:273,gAuto:1};
+var KEY='estateV1';
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(DEF);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function num(v){v=+v;return isFinite(v)&&v>0?v:0}
+function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function wan(w){if(w>=100)return fmt(w)+' 萬';return (Math.round(w*10)/10).toString().replace(/\.0$/,'')+' 萬'}
+var NAMES=['年度','家人','財產','稅額','稅源','總結'];
+var steps=document.querySelectorAll('.step');
+
+function taxOf(net){
+ if(net<=0)return 0;
+ if(net<=B1)return net*0.10;
+ if(net<=B2)return net*0.15-281.05;
+ return net*0.20-843.15;
+}
+function calc(gift){
+ var L=LAW[S.yr],R={};
+ R.ex=L.ex;R.giftEx=L.gift;
+ R.dSp=+S.sp?D_SP:0;R.dKid=num(S.kids)*D_KID;R.dPar=num(S.par)*D_PAR;R.dFun=D_FUN;
+ R.ded=R.dSp+R.dKid+R.dPar+R.dFun;
+ R.assets=num(S.re)+num(S.dep)+num(S.stk)+num(S.oth);
+ R.gross=Math.max(0,R.assets-num(S.debt));
+ R.net=Math.max(0,R.gross-R.ex-R.ded);
+ R.tax=taxOf(R.net);
+ R.band=R.net<=0?0:(R.net<=B1?1:(R.net<=B2?2:3));
+ return R;
+}
+function setSeg(id,val){var b=$(id).querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
+function rows(a){var h='';for(var i=0;i<a.length;i++){if(a[i][2]||a[i][1]!==0)h+='<div'+(a[i][3]?' class="tot"':'')+'><span>'+a[i][0]+'</span><b>'+a[i][1]+'</b></div>'}return h}
+
+function update(){
+ var R=calc();
+ if(S.gAuto)S.gamt=R.giftEx;
+ var ins=document.querySelectorAll('input[data-k]');
+ for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
+ setSeg('yrPick',S.yr);setSeg('spSeg',S.sp);setSeg('parSeg',S.par);setSeg('gyrSeg',S.gyr);
+ // step 2
+ $('kidsOut').innerHTML=num(S.kids)+'<small>位</small>';
+ var kb=document.querySelectorAll('[data-c="kids"]');kb[0].disabled=num(S.kids)<=0;kb[1].disabled=num(S.kids)>=10;
+ $('d_sp').textContent=+S.sp?'可扣 553 萬':'';
+ $('d_kid').textContent=num(S.kids)?'每人 56 萬，共 '+wan(R.dKid):'';
+ $('d_par').textContent=num(S.par)?'每人 138 萬，共 '+wan(R.dPar):'';
+ $('o_ded').textContent=wan(R.ex+R.ded);
+ $('p_ded').innerHTML=rows([['免稅額（'+S.yr+(S.yr==='116'?' 年起':' 年')+'）',wan(R.ex),1],['配偶',wan(R.dSp)],['子女',wan(R.dKid)],['父母',wan(R.dPar)],['喪葬費',wan(R.dFun),1]].filter(function(r){return r[2]||r[1]!=='0 萬'}));
+ // step 3
+ $('o_gross').textContent=wan(R.gross);
+ $('o_reP').textContent=R.assets>0?'其中不動產佔 '+Math.round(num(S.re)/R.assets*100)+'%':'';
+ // step 4
+ $('p_tax').innerHTML=rows([['遺產總額',wan(R.gross),1],['減：免稅額','－'+wan(R.ex),1],['減：扣除額','－'+wan(R.ded),1],['課稅遺產淨額',wan(R.net),1,1]]);
+ $('o_tax').textContent=R.tax>0?wan(R.tax):'0 元';
+ $('o_taxR').textContent=R.tax>0?'約佔遺產的 '+(Math.round(R.tax/R.gross*1000)/10)+'%':'沒有超過免稅額＋扣除額，不用繳';
+ $('b_tax').className='big'+(R.tax>0?'':' good');
+ var ld=$('lad').children;for(var j=0;j<ld.length;j++)ld[j].className=(+ld[j].getAttribute('data-b')===R.band)?'on':'';
+ // step 5
+ var cash=num(S.dep)+num(S.ins),gap=R.tax-cash;
+ $('o_need').textContent=wan(R.tax);$('o_dep').textContent=wan(num(S.dep));$('o_ins').textContent=wan(num(S.ins));
+ if(R.tax<=0){$('o_gapL').textContent='結果';$('o_gap').textContent='不用繳遺產稅';$('o_gapE').textContent='';$('b_gap').className='big good'}
+ else if(gap<=0){$('o_gapL').textContent='現金夠嗎？';$('o_gap').textContent='夠';$('o_gapE').textContent=num(S.ins)>=R.tax?'保險金就足夠繳稅':'但存款要全體繼承人同意才能動用';$('b_gap').className='big good'}
+ else{$('o_gapL').textContent='還差';$('o_gap').textContent=wan(gap);$('o_gapE').textContent='不夠的部分，家人可能要先借錢或賣房';$('b_gap').className='big bad'}
+ // step 6
+ $('s_tax').textContent=R.tax>0?wan(R.tax):'0 元';
+ $('s_taxP').textContent=R.tax>0?(gap>0?'現金還差 '+wan(gap):'現金目前夠用'):'目前不用繳遺產稅';
+ var need=Math.max(0,R.tax-num(S.ins));
+ $('s_insT').textContent=R.tax<=0?'目前沒有稅要繳，可以先把保險放在照顧家人的生活。':(num(S.ins)>=R.tax?'現有保險金已經足夠預留稅源。':'把「要繳的稅」準備成保險金，指定給家人。');
+ $('s_ins').textContent=R.tax<=0?'—':(need>0?wan(need):'已足夠');
+ $('gamtS').textContent=S.gAuto?'先用每人每年免稅額 '+R.giftEx+' 萬':'每人每年免稅額 '+R.giftEx+' 萬';
+ var giftTot=Math.min(num(S.gamt)*num(S.gyr),R.gross);
+ var net2=Math.max(0,R.gross-giftTot-R.ex-R.ded),tax2=taxOf(net2),saved=Math.max(0,R.tax-tax2);
+ $('s_giftT').textContent='爸爸、媽媽每人每年各有 '+R.giftEx+' 萬的贈與免稅額，趁早一點一點移轉給孩子。';
+ $('c_a').textContent=R.tax>0?wan(R.tax):'0';
+ $('c_bL').textContent='贈與 '+num(S.gyr)+' 年後（共移轉 '+wan(giftTot)+'）';
+ $('c_b').textContent=tax2>0?wan(tax2):'0';
+ var mx=Math.max(R.tax,1);
+ $('c_ab').style.width=(R.tax>0?100:0)+'%';$('c_bb').style.width=Math.round(tax2/mx*100)+'%';
+ $('s_save').textContent=saved>0?wan(saved):'0';
+ $('s_saveE').textContent=num(S.gamt)>R.giftEx?'每年超過免稅額，超過部分要繳贈與稅':(saved>0?'只算這一位長輩的遺產':'');
+ dots();save();
+}
+function dots(){
+ var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
+ $('dots').innerHTML=h;
+}
+function go(n){
+ S.step=Math.max(0,Math.min(steps.length-1,n));
+ for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');
+ update();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+document.addEventListener('input',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
+ S[k]=t.value===''?'':+t.value;
+ if(k==='gamt')S.gAuto=0;
+ update();
+});
+document.addEventListener('click',function(e){
+ var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
+ if(!t||t===document)return;
+ var p=t.parentNode,v=t.getAttribute('data-v');
+ if(t.getAttribute('data-go')!=null){go(+t.getAttribute('data-go'));return}
+ if(t.hasAttribute('data-next')){go(S.step+1);return}
+ if(t.hasAttribute('data-prev')){go(S.step-1);return}
+ if(t.getAttribute('data-c')){var c=t.getAttribute('data-c');S[c]=Math.max(0,Math.min(10,num(S[c])+(+t.getAttribute('data-d'))));update();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(v==null)return;
+ switch(p.id){
+  case 'yrPick':S.yr=v;if(S.gAuto)S.gamt=LAW[v].gift;break;
+  case 'spSeg':S.sp=+v;break;
+  case 'parSeg':S.par=+v;break;
+  case 'gyrSeg':S.gyr=+v;break;
+  default:return;
+ }
+ update();
+});
+go(S.step||0);
+})();
+</script>
+</body>
+</html>
