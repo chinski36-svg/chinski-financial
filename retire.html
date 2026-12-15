@@ -880,7 +880,7 @@ var cb='';[0,5,10,15,20,25,30].forEach(function(k){var a=S.ret+k;if(a>S.end)retu
  var ag=[S.age+1];[40,50,60,70].forEach(function(x){if(x>S.age+1&&x<=70&&ag.indexOf(x)<0)ag.push(x)});
  o.innerHTML='<div class="sdlG"><div><small>確診重大疾病，一次給付</small><b>'+sa+' 萬</b></div><div><small>第 1 年保費</small><b>'+n0(f1)+' 元</b><small>月繳約 '+n0(f1*0.088)+' 元</small></div></div>'
  +'<table class="sdlT"><tr><th>年齡</th><th>年繳保費</th><th>月繳約</th></tr>'+ag.map(function(x){return '<tr><td>'+x+' 歲</td><td>'+n0(r2(x))+'</td><td>'+n0(r2(x)*0.088)+'</td></tr>'}).join('')+'</table>'
- +'<p class="meta">・給付：癌症（重度）、急性心肌梗塞（重度）、腦中風後障礙（重度）、末期腎病變、癱瘓（重度）、重大器官移植等，一次給付保額<br>・保證續保到 70 歲；一年一約，每年依當時年齡調整保費<br>・第 1 年確診癌症（重度）只給付 10%，第 2 年起全額<br>・從現在到 '+Math.min(S.ret,70)+' 歲，保費合計約 '+wan(tot)+'<br>・等待期：重大疾病 90 天、特定傷病 30 天<br>・限新契約投保時附加，只承保標準體；保額不能超過主約保額，退休時調整主約保額要一起確認<br>・保費依公司費率表計算，實際以建議書為準</p>'})();
+ +'<p class="meta">・給付：癌症（重度）、急性心肌梗塞（重度）、腦中風後障礙（重度）、末期腎病變、癱瘓（重度）、重大器官移植等，一次給付保額<br>・癌症要達「重度」才賠；早期癌症（如原位癌、第一期乳癌、第一期大腸直腸癌）不在給付範圍，需要的話可另外搭配癌症險<br>・保證續保到 70 歲；一年一約，每年依當時年齡調整保費<br>・第 1 年確診癌症（重度）只給付 10%，第 2 年起全額<br>・從現在到 '+Math.min(S.ret,70)+' 歲，保費合計約 '+wan(tot)+'<br>・等待期：重大疾病 90 天、特定傷病 30 天<br>・限新契約投保時附加，只承保標準體；保額不能超過主約保額，退休時調整主約保額要一起確認<br>・保費依公司費率表計算，實際以建議書為準</p>'})();
  $('o_lifeL').textContent=S.ret+' 歲時壽險保障合計（約）';$('o_lifeT').textContent=wan(lt);
  var nPay=0,nYrs=0,pfY=S.pf.pay;for(var a2=S.age;a2<S.ret;a2++){if(N.rows[a2]&&N.rows[a2].c>0){nYrs++;if(!nPay)nPay=N.rows[a2].c}}
  var pfm=PF.prem*S.buy/12,nlate=N.rows[Math.min(S.ret-1,S.age+pfY)]?N.rows[Math.min(S.ret-1,S.age+pfY)].c/12:0;
