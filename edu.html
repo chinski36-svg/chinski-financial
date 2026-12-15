@@ -382,7 +382,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
         <div id="faW"><label for="fa">爸爸年齡</label><div class="unit"><input type="number" id="fa" inputmode="numeric" data-k="fa"><span>歲</span></div></div>
         <div id="maW"><label for="ma">媽媽年齡</label><div class="unit"><input type="number" id="ma" inputmode="numeric" data-k="ma"><span>歲</span></div></div>
       </div>
-      <div id="fsW"><label for="fs">爸爸負擔幾 %（其餘由媽媽）</label><div class="unit"><input type="number" id="fs" inputmode="numeric" data-k="fs"><span>%</span></div></div>
+      <div id="fsW"><label for="fs">保單買在爸爸身上的比例</label><div class="unit"><input type="number" id="fs" inputmode="numeric" data-k="fs"><span>%</span></div><p class="why" id="fsMsg"></p></div>
     </div>
     <div id="unBox">
       <span class="lb">用哪個報酬率情境來算？</span>
@@ -674,7 +674,7 @@ function update(){
  $('exArt').className='ex'+(S.art.on?'':' off');$('exTut').className='ex'+(S.tut.on?'':' off');$('exTrip').className='ex'+(S.trip.on?'':' off');
  setSeg('gdSeg',S.gD);setSeg('gaSeg',S.gA);setSeg('scSeg',S.scope);setSeg('pctPick',S.pct);$('pctBox').style.display=S.pct==='c'?'':'none';$('pctCus').textContent=S.pct==='c'?pctv()+'%':'自填';
  var tl=S.pro?S.tool:'self';$('toolW').style.display=S.pro?'':'none';setSeg('toolPick',tl);
- $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('insBox').style.display=tl==='self'?'none':'';$('faW').style.display=(S.ins==='b'||S.ins==='f')?'':'none';$('maW').style.display=(S.ins==='b'||S.ins==='m')?'':'none';$('fsW').style.display=S.ins==='b'?'':'none';
+ $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('insBox').style.display=tl==='self'?'none':'';$('faW').style.display=(S.ins==='b'||S.ins==='f')?'':'none';$('maW').style.display=(S.ins==='b'||S.ins==='m')?'':'none';$('fsW').style.display=S.ins==='b'?'':'none';var fsv=S.fs===''?50:Math.max(0,Math.min(100,+S.fs||0));$('fsMsg').innerHTML='爸爸 <b>'+fsv+'%</b>、媽媽 <b>'+(100-fsv)+'%</b>';
  setSeg('termSeg',S.uT);setSeg('insSeg',S.ins);setSeg('uRSeg',S.uR);setSeg('uSvSeg',S.uSv);$('uRBox').style.display=S.uR==='c'?'':'none';
  $('toolWhy').innerHTML=tl==='self'?'':tl==='USD'?'規劃教育金，<b>父母的壽險很重要</b>：萬一父母發生事情，孩子還是有錢讀書。孩子最後沒用到的部分，還可以當父母的退休金。':'每月定期定額投資，同時有壽險保障，萬一父母發生事情，孩子還是有錢讀書；投資有賺有賠，不保本。';
  $('rW').style.display=tl==='self'?'':'none';
