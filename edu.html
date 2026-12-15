@@ -370,10 +370,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
       <button data-v="UNDA"><b>含壽險的台幣投資型保單</b><span>每月定期定額</span></button>
     </div>
     <p class="why" id="toolWhy"></p>
-    <div id="pfBox">
-      <span class="lb">繳費年期</span>
-      <div class="seg sm" id="termSeg"><button data-v="6">6 年</button><button data-v="10">10 年</button><button data-v="20">20 年</button></div>
-    </div>
+    <div id="pfBox" style="display:none"></div>
     <div id="insBox">
       <span class="lb">被保險人</span>
       <div class="seg sm" id="insSeg"><button data-v="b">父母都保<small>建議</small></button><button data-v="f">只保爸爸</button><button data-v="m">只保媽媽</button><button data-v="c">小孩<small>父母無法投保</small></button></div>
@@ -835,7 +832,7 @@ function toolPlan(R){
     o.parts.push({who:x.who,age:x.age,P:P,z:z});o.P+=P;o.val+=z.av;o.fee+=z.fee;o.ci+=z.ci;o.adm+=z.adm}
    o.mon=o.P/12;O.mon+=o.mon;O.nt+=o.P;
   }else{
-   var term=+(K.uT||S.uT);o.term=term;o.usd=0;o.mid=0;o.low=0;o.gua=0;o.paid=0;
+   var term=+(K.uT||(n>=10?10:6));o.term=term;o.usd=0;o.mid=0;o.low=0;o.gua=0;o.paid=0;
    for(var j2=0;j2<L.length;j2++){var y2=L[j2],d=PFT[term+y2.sx+y2.age];
     if(!d||n<1||n>25){o.bad=1;break}
     var mr=d[1][n-1]/1000,dbM=0,dbY=1,usd=tgt*y2.sh>0?Math.ceil(tgt*y2.sh/FX.USD/mr/10)*10:0,u=usd*FX.USD/1000;
@@ -891,7 +888,8 @@ function tools(R){
     '<tr><td>保單管理費<br><small style="color:var(--mut)">每張每月 100 元</small></td><td></td><td>'+wan(o.adm)+'</td></tr></table>';
   }else if(o.bad){h+='<p class="warn2">這個年齡不在建議書可試算範圍（20～55 歲），請用正式建議書試算</p>'}
   else{
-   h+='<div class="seg sm" id="ktSeg'+i+'" data-kid="'+i+'" style="margin:2px 0 8px">'+[6,10,20].map(function(t){return '<button data-v="'+t+'"'+(t===o.term?' class="on"':'')+'>繳 '+t+' 年</button>'}).join('')+'</div>';
+ h+='';
+   h+='<div class="lb" style="margin:4px 0 6px;font-size:14px">繳費年期</div><div class="seg sm" id="ktSeg'+i+'" data-kid="'+i+'" style="margin:2px 0 8px">'+[6,10,20].map(function(t){return '<button data-v="'+t+'"'+(t===o.term?' class="on"':'')+'>繳 '+t+' 年</button>'}).join('')+'</div>';
    h+='<div class="bigP">年繳約<strong>US$ '+fmt(o.usd)+'</strong>約 '+yuan(o.nt)+'・繳 '+o.term+' 年（'+o.start+'～'+(o.start+o.term-1)+' 年）</div>';
    if(two){h+='<table class="tbl"><tr><th>被保險人</th><th>年繳</th><th>保額</th></tr>';for(var j3=0;j3<pp.length;j3++){var x3=pp[j3];h+='<tr><td>'+x3.who+'（'+x3.age+' 歲）</td><td>US$ '+fmt(x3.usd)+'</td><td>US$ '+(Math.round(x3.face*10)/10)+' 萬</td></tr>'}h+='</table>'}
    h+='<table class="tbl"><tr><th>18 歲時解約可領</th><th>預估金額</th><th>達成目標</th></tr>'+
@@ -909,7 +907,7 @@ function tools(R){
      '<small style="display:block;text-align:center;margin-top:4px">前幾年保障較少，繳完後變大；「預估」含紅利（中分紅），非保證。教育金沒用完繼續留著，保障也會留給孩子。</small></div>';
    }
    h+='<p class="bigP" style="margin-top:6px">被保險人：'+(o.child?'小孩'+(S.kids[i].born?'':'（出生後投保）'):pp.map(function(x){return x.who+'（'+x.age+' 歲）'}).join('、'))+(two?'':'・保額約 US$ '+(Math.round(pp[0].face*10)/10)+' 萬')+'</p>';
-   if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議在上方改短年期</p>';
+   if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議改短年期</p>';
   }
   if(o.pre>0)h+='<p class="bigP" style="margin-top:6px">18 歲前的費用（幼兒園～高中、遊學）另外每月約 <b>'+yuan(o.pre)+'</b></p>';
   h+='</div>';
