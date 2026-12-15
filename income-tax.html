@@ -297,15 +297,10 @@ html:not(.pro) [data-proonly]{display:none!important}
     <p id="shNote"></p>
     <div class="note">海外基金有<b>匯率、市場風險</b>，配息可能來自本金；這裡假設收益一樣多，只比較稅。</div>
     <div class="proBox" id="proBox">
-      <span class="lb">用什麼方式持有？<span class="pro-tag">面談版</span></span>
-      <div class="seg" id="toolSeg"><button data-v="self">自行申購</button><button data-v="UOS">UOS</button></div>
       <label for="yIn">假設年配息率<small>非保證，配息可能來自本金</small></label>
       <div class="unit"><input type="number" id="yIn" inputmode="decimal" data-k="yld"><span>%</span></div>
-      <div class="big"><small id="o_capL">約需投入的本金</small><strong id="o_cap"></strong><em id="o_capE"></em></div>
-      <span class="lb">可連結的基金</span>
-      <div class="tags2"><span>DSP5</span><span>JFP11</span><span>FRP4</span><span>ACP4</span></div>
-      <p>算不算海外收益，要看基金在哪裡註冊、配息從哪裡來。</p>
-      <div class="note" id="uosNote"><b>UOS 為投資型保單：</b>投資風險由要保人承擔，不保本；最低保險費 20 萬元。保單帳戶的收益依財政部 98/11/6 台財稅字第 09800542850 號令，計入要保人當年度所得，<b>連結境外基金的收益同樣屬海外所得，稅負與自行申購相同</b>。實際內容以保單條款、建議書為準。</div>
+      <div class="big"><small>約需投入的金額</small><strong id="o_cap"></strong><em id="o_capE"></em></div>
+      <div class="note">投資風險由要保人承擔，不保本；收益一樣屬海外所得，實際內容以條款、建議書為準。</div>
     </div>
   </div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
@@ -579,11 +574,10 @@ function renderOpts(P){
  $('opts').innerHTML=h;
  var sb=$('shBox');
  $('proBox').style.display=S.pro&&P.divT?'':'none';
- if(S.pro){setSeg('toolSeg',S.tool);$('uosNote').style.display=S.tool==='UOS'?'':'none';
+ if(S.pro){
   var y=num(S.yld),cap=y?P.shA/(y/100):0;
-  $('o_capL').textContent=S.tool==='UOS'?'UOS 約需投入的保險費':'約需投入的本金';
   $('o_cap').textContent=P.shA&&y?wan(cap):'—';
-  $('o_capE').textContent=P.shA&&y?'每年收益 '+wan(P.shA)+' ÷ 年配息率 '+y+'%'+(S.tool==='UOS'&&cap<200000?'（低於 UOS 最低保險費 20 萬）':''):'請填金額與配息率';}
+  $('o_capE').textContent=P.shA&&y?'每年收益 '+wan(P.shA)+' ÷ 年配息率 '+y+'%':'請填金額與配息率';}
  var res=$('shRes');
  if(!P.divT){$('shTag').innerHTML=tag('na','沒有國內股利');$('shMax').textContent='';res.style.display='none';$('shNote').textContent='第 2 步沒有填股利，這一項不用比較。';return}
  res.style.display='';
@@ -653,7 +647,6 @@ document.addEventListener('click',function(e){
   case 'houseSeg':S.house=v;break;
   case 'lab1Seg':S.lab1=+v;break;
   case 'lab2Seg':S.lab2=+v;break;
-  case 'toolSeg':S.tool=v;break;
   default:return;
  }
  update();
