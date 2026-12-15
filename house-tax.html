@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>賣房稅金試算</title>
+<link rel="apple-touch-icon" href="https://chinski36-svg.github.io/chinski-financial/house-tax-icon.png?v=1">
+<link rel="icon" type="image/png" href="https://chinski36-svg.github.io/chinski-financial/house-tax-icon-192.png?v=1">
+<meta name="apple-mobile-web-app-title" content="賣房稅金試算">
+<meta name="application-name" content="賣房稅金試算">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#fbece3">
+<meta name="color-scheme" content="light only">
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light only;--bg:#fcf8f5;--card:#fff;--soft:#faf1eb;--ink:#2b1d16;--mut:#6e5a4f;--main:#b0522a;--deep:#7a3416;--acc:#c4643a;--sand:#f3d3c0;--line:#f0e2d8;--hi:#fbece3;--gold:#b07d2c;--goldL:#f7e7c6;--ok:#eef7f1;--warn:#fff8ea;--red:#b5452f}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Heiti TC",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+@media (min-width:700px){body{font-size:17px}}
+h1,h2,h3{margin:0;line-height:1.25}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--hi);color:var(--deep);padding:22px 18px 18px;text-align:center}
+header svg{display:block;width:64px;height:64px;margin:0 auto 6px}
+header h1{font-size:32px;font-weight:900;letter-spacing:.04em}
+@media (min-width:700px){header h1{font-size:40px}header svg{width:76px;height:76px}}
+header p{margin:6px 0 0;color:var(--mut);font-size:15px}
+
+.wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
+@media (min-width:900px){.wrap{max-width:680px}}
+.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px -6px 0}
+.dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:13px;padding:4px 0;text-align:center;min-height:52px}
+.dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
+.dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
+.dots button.on{color:var(--ink);font-weight:700}
+.dots button.on i{background:var(--main);border-color:var(--main);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+
+.card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
+@media (min-width:700px){.card{padding:28px 28px}}
+.card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+.kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
+.sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
+label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
+label small,.lb small{display:block;font-weight:500;color:var(--mut);font-size:12px}
+input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit{position:relative}.unit span{position:absolute;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-gap:6px;background:var(--soft);border-radius:14px;padding:5px}
+.seg button{border:0;background:none;border-radius:10px;min-height:46px;cursor:pointer;font-weight:700;font-size:15px;color:var(--mut);line-height:1.25;padding:4px 2px}
+.seg button small{display:block;font-size:12px;font-weight:500}
+.seg button.on{background:var(--main);color:#fff}
+.pick{display:grid;grid-gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pick button{border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:14px 6px;cursor:pointer;text-align:center;line-height:1.3}
+.pick button b{display:block;font-size:17px}
+.pick button strong{display:block;font-size:20px;font-weight:900;color:var(--main);margin-top:6px}
+.pick button span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
+.pick button.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--sand)}
+.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:18px}
+.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
+.big strong{display:block;font-size:34px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.row2 .big strong,.row3 .big strong{font-size:24px}
+.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
+.big.bad{background:#fbece8}.big.bad strong{color:var(--red)}
+.big.good{background:var(--ok)}.big.good strong{color:#2f7a4f}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-gap:8px}
+.row3 .big{padding:12px 6px;margin-top:12px}.row3 .big small{font-size:12px}
+.parts{margin-top:10px;font-size:14px;color:var(--mut)}
+.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:6px 2px}
+.parts div b{color:var(--ink)}
+.parts div.tot{border-bottom:0;border-top:2px solid var(--line);margin-top:2px;font-size:15px;color:var(--ink);font-weight:700}
+.parts div.tot b{color:var(--deep)}
+.src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
+.src b{color:var(--deep)}
+.note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
+.note b{color:#8a5a10}
+.btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);grid-gap:10px;margin-top:22px}
+.btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
+.step{display:none}.step.on{display:block}
+
+.cnt{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center}
+.cnt button{width:50px;height:50px;border-radius:50%;border:0;background:var(--main);color:#fff;font-size:26px;font-weight:700;cursor:pointer;line-height:1}
+.cnt button:disabled{opacity:.3}
+.cnt output{min-width:90px;text-align:center;font-size:26px;font-weight:900}
+.cnt output small{font-size:15px;font-weight:700;color:var(--mut);margin-left:2px}
+.ded{font-size:13px;color:var(--mut);text-align:center;margin-top:4px}
+
+.lad{margin-top:16px}
+.lad div{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;border-radius:12px;padding:10px 12px;margin-top:6px;background:var(--soft);color:var(--mut);font-size:14px}
+.lad div b{font-size:20px;font-weight:900;width:58px;color:var(--mut)}
+.lad div span{-webkit-box-flex:1;flex:1}
+.lad div.on{background:var(--main);color:#fff}
+.lad div.on b{color:#fff}
+
+.cmp{margin-top:16px}
+.cmp .r{margin-top:10px}
+.cmp .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;font-size:14px;color:var(--mut)}
+.cmp .t b{color:var(--ink);font-size:16px}
+.cmp .bar{height:24px;border-radius:8px;background:var(--soft);margin-top:4px;overflow:hidden}
+.cmp .bar i{display:block;height:100%;border-radius:8px;background:var(--main)}
+.cmp .bar i.after{background:var(--gold)}
+
+.plan{border:2px solid var(--line);border-radius:18px;padding:16px 14px;margin-top:16px}
+.plan h3{font-size:19px;font-weight:900;color:var(--deep);display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.plan h3 i{display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--main);color:#fff;font-style:normal;font-size:14px;text-align:center;margin-right:8px}
+.plan p{margin:8px 0 0;font-size:15px}
+.tags{display:-webkit-box;display:flex;flex-wrap:wrap;margin:8px -3px 0}
+.tags span{background:#fff;border:1px solid #ecd9b0;color:#8a5a10;border-radius:999px;padding:2px 10px;margin:3px;font-size:13px;font-weight:700}
+.first{margin-top:18px;background:var(--deep);color:#fff;border-radius:18px;padding:18px 16px;text-align:center}
+.first small{display:block;color:#f6d9c8;font-size:14px}
+.first strong{display:block;font-size:34px;font-weight:900;margin-top:2px;line-height:1.2;color:#ffe3a3}
+.first p{margin:6px 0 0;font-size:14px;color:#f6d9c8}
+details{margin-top:16px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut)}
+summary{cursor:pointer;font-weight:700;color:var(--ink);font-size:14px;min-height:28px}
+details ol{margin:8px 0 0;padding-left:20px}
+details li{margin-bottom:6px;word-break:break-all}
+footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-height:1.7}
+
+.dots button{font-size:12px}
+select{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;text-align-last:center;font-size:19px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;color:var(--ink)}
+select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pick.p3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pick button b{font-size:18px}
+.pick button i{display:block;font-style:normal;font-size:28px;line-height:1.2;margin-bottom:4px}
+.dt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-gap:8px}
+.chk{margin-top:12px}
+.chk button{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;width:100%;text-align:left;border:2px solid var(--line);background:var(--soft);border-radius:14px;padding:12px 12px;margin-top:8px;cursor:pointer;font-size:15px;line-height:1.45;min-height:56px}
+.chk button i{flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--sand);background:#fff;margin-right:10px;font-style:normal;text-align:center;line-height:24px;font-weight:900;color:#fff}
+.chk button.on{border-color:var(--main);background:#fff}
+.chk button.on i{background:var(--main);border-color:var(--main)}
+.chk button.on i:after{content:"✓"}
+.tag{display:inline-block;border-radius:999px;padding:2px 12px;font-size:13px;font-weight:700;background:var(--sand);color:var(--deep)}
+.tag.off{background:var(--soft);color:var(--mut)}
+.vs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px;margin-top:14px}
+.col{border:2px solid var(--line);border-radius:16px;padding:12px 10px;background:var(--card)}
+.col.use{border-color:var(--main);box-shadow:0 0 0 3px var(--sand)}
+.col h3{font-size:17px;font-weight:900;text-align:center;color:var(--deep)}
+.col .tg{text-align:center;margin:4px 0 6px}
+.col .parts{font-size:13px;margin-top:4px}
+.col .parts div{padding:5px 0}
+.col .sum{text-align:center;margin-top:8px;background:var(--hi);border-radius:12px;padding:8px 4px}
+.col .sum small{display:block;font-size:12px;color:var(--mut);font-weight:700}
+.col .sum strong{display:block;font-size:24px;font-weight:900;color:var(--deep);line-height:1.2}
+.col.dim{opacity:.78}
+.col.dim .sum{background:var(--soft)}
+.col.dim .sum strong{color:var(--mut)}
+table.w{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+table.w th{font-size:12px;color:var(--mut);font-weight:700;padding:6px 4px;border-bottom:2px solid var(--line);text-align:center}
+table.w td{padding:9px 4px;border-bottom:1px dashed var(--line);text-align:center}
+table.w td:first-child{text-align:left;font-weight:700}
+table.w td small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+table.w tr.now td{background:var(--soft)}
+table.w tr.best td{background:var(--ok)}
+table.w td.sv{color:#2f7a4f;font-weight:900}
+.info{background:var(--hi);border-radius:14px;padding:12px;text-align:center;margin-top:16px}
+.info strong{display:block;font-size:22px;font-weight:900;color:var(--deep)}
+.info span{display:block;font-size:14px;color:var(--mut)}
+.sec{font-weight:900;color:var(--deep);font-size:15px;margin-top:20px;padding-top:12px;border-top:1px dashed var(--line);text-align:center}
+.mini{font-size:12px;color:var(--mut);text-align:center;margin-top:4px}
+.feeTip{display:block;margin:8px auto 0;border:0;background:none;color:var(--main);font-weight:700;font-size:14px;cursor:pointer;text-decoration:underline;min-height:36px}
+.hide{display:none!important}
+#o_hold{font-size:22px;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c766"/><stop offset="1" stop-color="#df9f36"/></linearGradient></defs><path d="M10 34 32 16l22 18" fill="none" stroke="#e7a83f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 32 32 19l16 13v24a2 2 0 0 1-2 2H18a2 2 0 0 1-2-2z" fill="url(#hg)"/><rect x="27" y="42" width="10" height="16" rx="2" fill="#c9852a" opacity=".6"/><path d="M32 19v-8" stroke="#3f9a5a" stroke-width="2.6" stroke-linecap="round"/><path d="M32 13c-1-5-6-7-10-6 0 4 4 7 10 6z" fill="#5fbf73"/><path d="M32 12c1-5 6-7 10-6 0 4-4 7-10 6z" fill="#4aa862"/></svg>
+  <h1>賣房稅金試算</h1>
+  <p>房子賣掉，要繳多少稅？實拿多少？</p>
+</header>
+<div class="wrap">
+<div class="dots" id="dots"></div>
+
+<!-- 1 取得方式 -->
+<section class="card step" data-s="0">
+  <div class="kick">第 1 步</div>
+  <h2>這間房子怎麼來的？</h2>
+  <p class="sub">取得方式不同，算法也不同</p>
+  <div class="pick p3" id="howPick">
+    <button data-v="buy"><i>🏠</i><b>自己買</b><span>花錢買進</span></button>
+    <button data-v="inh"><i>👪</i><b>繼承</b><span>長輩過世留下</span></button>
+    <button data-v="gift"><i>🎁</i><b>受贈</b><span>長輩生前過戶</span></button>
+  </div>
+  <div class="note" id="howNote"></div>
+  <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 2 日期 -->
+<section class="card step" data-s="1">
+  <div class="kick">第 2 步</div>
+  <h2>什麼時候取得？什麼時候賣？</h2>
+  <p class="sub">用民國年，月份大概就好</p>
+  <div id="pBox">
+    <span class="lb">爸媽（被繼承人）當初買進<small>持有時間可以加上爸媽的</small></span>
+    <div class="dt"><select id="py" data-k="py" aria-label="年"></select><select id="pm" data-k="pm" aria-label="月"></select></div>
+  </div>
+  <span class="lb" id="aLb"></span>
+  <div class="dt"><select id="ay" data-k="ay" aria-label="年"></select><select id="am" data-k="am" aria-label="月"></select></div>
+  <span class="lb">預計出售</span>
+  <div class="dt"><select id="sy" data-k="sy" aria-label="年"></select><select id="sm" data-k="sm" aria-label="月"></select></div>
+  <div class="row2">
+    <div class="big"><small>適用</small><strong id="o_reg"></strong><em id="o_regE"></em></div>
+    <div class="big"><small>持有時間</small><strong id="o_hold"></strong><em id="o_holdE"></em></div>
+  </div>
+  <div class="note" id="dateNote"></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 3 金額 -->
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步</div>
+  <h2>賣多少？成本多少？</h2>
+  <p class="sub">單位都是「萬」</p>
+  <label for="price">預計賣價</label>
+  <div class="unit"><input type="number" id="price" inputmode="decimal" data-k="price"><span>萬</span></div>
+  <div id="buyBox">
+    <label for="buy">當初買價</label>
+    <div class="unit"><input type="number" id="buy" inputmode="decimal" data-k="buy"><span>萬</span></div>
+  </div>
+  <div id="valBox">
+    <span class="lb" id="valLb"></span>
+    <div class="row2">
+      <div><label for="hv0" style="margin-top:0">房屋評定現值</label><div class="unit"><input type="number" id="hv0" inputmode="decimal" data-k="hv0"><span>萬</span></div></div>
+      <div><label for="lv0" style="margin-top:0">土地公告現值</label><div class="unit"><input type="number" id="lv0" inputmode="decimal" data-k="lv0"><span>萬</span></div></div>
+    </div>
+    <div class="mini">可以看遺產稅／贈與稅的核定書，或土地增值稅單</div>
+  </div>
+  <label for="fee">相關費用<small>仲介費、代書費、裝潢、取得時繳的契稅等</small></label>
+  <div class="seg" id="docSeg"><button data-v="1">有單據</button><button data-v="0">沒有單據</button></div>
+  <div class="unit" id="feeBox" style="margin-top:8px"><input type="number" id="fee" inputmode="decimal" data-k="fee"><span>萬</span></div>
+  <div class="ded" id="d_fee"></div>
+  <div class="big"><small>帳面上賺了</small><strong id="o_gain"></strong><em id="o_gainE"></em></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 4 現值 -->
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
+  <h2>土地、房屋的政府價格</h2>
+  <p class="sub">用來算土地增值稅和舊制，不知道可以先用預設值</p>
+  <span class="lb" id="lvLb">土地公告現值（總額）</span>
+  <div class="row2">
+    <div><label for="lvA" style="margin-top:0" id="lvALb">買進時</label><div class="unit"><input type="number" id="lvA" inputmode="decimal" data-k="lvA"><span>萬</span></div></div>
+    <div><label for="lv1" style="margin-top:0">現在（出售時）</label><div class="unit"><input type="number" id="lv1" inputmode="decimal" data-k="lv1"><span>萬</span></div></div>
+  </div>
+  <div class="big"><small>預估土地增值稅</small><strong id="o_lvt"></strong><em id="o_lvtE"></em></div>
+  <span class="lb">土地增值稅可以用「自用住宅」10% 嗎？<small>設籍、出售前 1 年沒出租營業、都市土地 3 公畝內，一生一次</small></span>
+  <div class="seg" id="lsSeg"><button data-v="1">可以</button><button data-v="0">不行／不確定</button></div>
+
+  <div class="sec">舊制用（房屋部分）</div>
+  <label for="hv1">房屋評定現值（現在）<small>房屋稅單上有</small></label>
+  <div class="unit"><input type="number" id="hv1" inputmode="decimal" data-k="hv1"><span>萬</span></div>
+  <div class="row2">
+    <div><label for="city">縣市</label><select id="city" data-k="city"></select></div>
+    <div id="distBox"><label for="dist">區</label><select id="dist" data-k="dist"></select></div>
+  </div>
+  <div id="pctBox"><label for="pct">所得標準<small>房屋評定現值的幾 %</small></label><div class="unit"><input type="number" id="pct" inputmode="decimal" data-k="pct"><span>%</span></div></div>
+  <div class="mini" id="pctNote"></div>
+  <span class="lb">賣方的綜合所得稅率</span>
+  <div class="seg" id="mrSeg"><button data-v="5">5%</button><button data-v="12">12%</button><button data-v="20">20%</button><button data-v="30">30%</button><button data-v="40">40%</button></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
+</section>
+
+<!-- 5 自住 -->
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步</div>
+  <h2>是自住的房子嗎？</h2>
+  <p class="sub">新制自住優惠：賺 400 萬以內免稅，超過的部分只課 10%</p>
+  <div class="chk" id="chk">
+    <button data-c="c1"><i></i><span>本人、配偶或未成年子女在這間房子<b>設籍</b>，而且<b>真的住</b></span></button>
+    <button data-c="c2"><i></i><span id="c2T"></span></button>
+    <button data-c="c3"><i></i><span>這段期間<b>沒有出租</b>，也沒有開店、當辦公室</span></button>
+    <button data-c="c4"><i></i><span>出售前 6 年內，本人、配偶、未成年子女<b>沒用過</b>這個優惠</span></button>
+  </div>
+  <div class="big" id="b_self"><small>新制自住優惠</small><strong id="o_self"></strong><em id="o_selfE"></em></div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>算稅金</button></div>
+</section>
+
+<!-- 6 結果 -->
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步</div>
+  <h2>新制、舊制比一比</h2>
+  <p class="sub" id="resSub"></p>
+  <div class="vs">
+    <div class="col" id="colN"><h3>新制<br><small style="font-size:12px;font-weight:500">房地合一稅</small></h3><div class="tg" id="tgN"></div><div class="parts" id="p_new"></div><div class="sum"><small>稅金合計</small><strong id="o_newT"></strong></div></div>
+    <div class="col" id="colO"><h3>舊制<br><small style="font-size:12px;font-weight:500">房屋併綜所稅</small></h3><div class="tg" id="tgO"></div><div class="parts" id="p_old"></div><div class="sum"><small>稅金合計</small><strong id="o_oldT"></strong></div></div>
+  </div>
+  <div class="note" id="resNote"></div>
+  <div class="lad" id="lad">
+    <div data-b="45"><b>45%</b><span>持有 2 年以內</span></div>
+    <div data-b="35"><b>35%</b><span>超過 2 年～5 年</span></div>
+    <div data-b="20"><b>20%</b><span>超過 5 年～10 年</span></div>
+    <div data-b="15"><b>15%</b><span>超過 10 年</span></div>
+    <div data-b="10"><b>10%</b><span>自住滿 6 年（400 萬以內免稅）</span></div>
+  </div>
+  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
+</section>
+
+<!-- 7 總結 -->
+<section class="card step" data-s="6">
+  <div class="kick">第 7 步・總結</div>
+  <h2>要繳多少？實拿多少？</h2>
+  <div class="first"><small>預估要繳的稅</small><strong id="s_tax"></strong><p id="s_taxP"></p></div>
+  <div class="row2">
+    <div class="big"><small>賣價</small><strong id="s_price"></strong></div>
+    <div class="big good"><small>扣稅後實拿</small><strong id="s_net"></strong></div>
+  </div>
+  <div class="mini">實拿＝賣價－稅金（還沒扣仲介費、房貸）</div>
+
+  <div class="plan" id="waitBox">
+    <h3><i>⏳</i>如果晚一點賣？</h3>
+    <p id="waitT"></p>
+    <table class="w"><thead><tr><th>什麼時候賣</th><th>稅率</th><th>所得稅</th><th>少繳</th></tr></thead><tbody id="waitTb"></tbody></table>
+    <div class="mini">假設賣價、成本都不變，只看持有時間的差別</div>
+  </div>
+  <div class="note"><b>記得申報：</b><span id="s_file"></span></div>
+  <div class="note"><b>換屋的話：</b>賣掉自住房子、2 年內再買自住房子（先買後賣也可以），符合條件可以申請退回已繳的房地合一稅（重購退稅）。</div>
+
+  <details>
+    <summary>試算說明與資料出處</summary>
+    <ol>
+      <li>新制（房地合一稅 2.0，110/7/1 起）：持有 2 年以內 45%、超過 2 年未逾 5 年 35%、超過 5 年未逾 10 年 20%、超過 10 年 15%（所得稅法第 14 條之 4；財政部「房地合一稅 2.0 常見問答」）。</li>
+      <li>課稅所得＝賣價－成本－費用－土地漲價總數額。未提示費用單據，按賣價 3% 計算、最多 30 萬（同上常見問答）。</li>
+      <li>自住優惠：本人、配偶或未成年子女設籍並居住，連續滿 6 年、無出租或營業使用，且 6 年內未曾適用，所得 400 萬以內免稅、超過部分 10%（所得稅法第 4 條之 5、第 14 條之 4）。</li>
+      <li>105/1/1 以後取得的房地適用新制。繼承：取得日為繼承開始日；被繼承人 104/12/31 以前取得、105 年以後繼承者，適用舊制，但符合自住條件可選擇新制（財政部 104/8/19 台財稅字第 10404620870 號令）。</li>
+      <li>繼承取得，持有期間與自住期間可併計被繼承人（連續繼承亦同，財政部 112/11/2 解釋令）；受贈取得從受贈日起算，不能併計。</li>
+      <li>繼承、受贈的成本＝取得時房屋評定現值＋公告土地現值，按消費者物價指數調整（所得稅法第 14 條之 4）。</li>
+      <li>舊制：土地交易所得免所得稅，只算房屋部分併入綜合所得稅。房屋所得按「114 年度個人出售房屋之財產交易所得計算規定」（財政部 115/3/4 台財稅字第 11400690240 號令）各區標準 × 房屋評定現值；達高價門檻者，以房屋部分賣價的 20% 計算。</li>
+      <li>舊制繼承、受贈房屋若以實際成交價申報，可用「房屋部分賣價－取得時房屋評定現值（按物價指數調整）」計算（財政部 115/7/15 解釋令），結果可能與標準算法不同。</li>
+      <li>土地增值稅依土地稅法第 33 條：一般 20%／30%／40%，持有超過 20 年起遞減；自用住宅 10%。物價指數以主計總處 CPI 年增率逐年粗估。</li>
+      <li>本試算未計入：重購退稅、非自願出售 20%、繼承房貸未償債務、以前年度交易損失、高價宅每坪單價門檻等。</li>
+    </ol>
+    <p style="margin:8px 0 0">本試算僅供參考，實際稅額以國稅局核定為準，建議諮詢地政士或會計師。</p>
+  </details>
+  <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
+</section>
+
+<footer>本試算僅供參考，實際稅額以國稅局核定為準，建議諮詢地政士或會計師<br>資料年度：115 年 12 月查證｜Chinski 汝卿團隊</footer>
+</div>
+
+<script>
+(function(){
+// ===== 規定（115 年 12 月查證）=====
+var CITY={
+ tpe:{n:'臺北市',hi:6000,d:{'中山區':50,'松山區':50,'中正區':50,'大安區':50,'信義區':50,'士林區':48,'內湖區':48,'大同區':48,'南港區':48,'北投區':47,'萬華區':47,'文山區':47}},
+ ntpc:{n:'新北市',hi:4000,d:{'板橋區':47,'永和區':47,'中和區':47,'三重區':47,'新店區':47,'蘆洲區':47,'新莊區':47,'土城區':47,'林口區':47,'汐止區':46,'樹林區':46,'泰山區':41,'五股區':39,'三峽區':34,'淡水區':31,'八里區':27,'深坑區':25,'鶯歌區':24,'萬里區':23,'瑞芳區':23,'三芝區':20,'金山區':19,'石碇區':14,'烏來區':14,'平溪區':14,'坪林區':14,'石門區':14,'雙溪區':14,'貢寮區':14}},
+ tyc:{n:'桃園市',hi:3000,d:{'桃園區':38,'中壢區':38,'八德區':37,'蘆竹區':35,'龜山區':35,'平鎮區':30,'楊梅區':27,'大園區':27,'龍潭區':23,'大溪區':23,'新屋區':18,'觀音區':16,'復興區':8}},
+ tc:{n:'臺中市',hi:3000,d:{'西屯區':40,'南屯區':38,'南區':35,'北屯區':34,'西區':32,'東區':32,'北區':30,'太平區':29,'中區':28,'烏日區':26,'大里區':26,'豐原區':24,'潭子區':23,'沙鹿區':23,'大雅區':22,'龍井區':21,'大肚區':21,'霧峰區':21,'后里區':20,'神岡區':20,'大甲區':19,'梧棲區':18,'清水區':17,'東勢區':15,'外埔區':14,'新社區':12,'大安區':12,'石岡區':10,'和平區':8}},
+ tn:{n:'臺南市',hi:3000,d:{'東區':32,'安南區':30,'北區':30,'中西區':30,'安平區':30,'永康區':28,'南區':28,'善化區':26,'新市區':26,'歸仁區':25,'仁德區':25,'安定區':24,'新營區':21,'官田區':20,'西港區':20,'麻豆區':19,'新化區':19,'柳營區':18,'佳里區':18,'關廟區':17,'鹽水區':16,'學甲區':16,'六甲區':15,'玉井區':14,'白河區':12,'後壁區':12,'東山區':12,'下營區':12,'山上區':12,'將軍區':11,'七股區':11,'龍崎區':8,'北門區':8,'左鎮區':8,'大內區':8,'楠西區':8,'南化區':8}},
+ khh:{n:'高雄市',hi:3000,d:{'左營區':38,'鼓山區':38,'三民區':38,'前金區':37,'新興區':36,'前鎮區':36,'苓雅區':35,'楠梓區':33,'小港區':33,'鳳山區':31,'橋頭區':27,'仁武區':27,'岡山區':26,'鳥松區':26,'鹽埕區':26,'路竹區':25,'燕巢區':21,'大社區':21,'大樹區':20,'梓官區':20,'大寮區':20,'旗津區':20,'湖內區':18,'林園區':17,'美濃區':16,'阿蓮區':16,'茄萣區':15,'旗山區':13,'永安區':13,'彌陀區':13,'田寮區':8,'甲仙區':8,'六龜區':8,'桃源區':8,'茂林區':8,'杉林區':8,'內門區':8,'那瑪夏區':8}},
+ hsz:{n:'新竹縣市',hi:3000,d:null},
+ oth:{n:'其他縣市',hi:2200,d:null}
+};
+var CITY_ORDER=['tpe','ntpc','tyc','hsz','tc','tn','khh','oth'];
+// 主計總處 CPI 年增率（%），西元年；2026 用 1–10 月累計 1.98，之後假設 1.5
+var INF={1981:16.3,1982:3.0,1983:1.4,1984:0.0,1985:-0.2,1986:0.7,1987:0.5,1988:1.3,1989:4.4,1990:4.1,1991:3.6,1992:4.5,1993:2.9,1994:4.1,1995:3.7,1996:3.1,1997:0.9,1998:1.7,1999:0.2,2000:1.3,2001:0.0,2002:-0.2,2003:-0.3,2004:1.6,2005:2.3,2006:0.6,2007:1.8,2008:3.5,2009:-0.9,2010:1.0,2011:1.4,2012:1.9,2013:0.8,2014:1.2,2015:-0.3,2016:1.4,2017:0.62,2018:1.36,2019:0.55,2020:-0.23,2021:1.97,2022:2.95,2023:2.49,2024:2.18,2025:1.66,2026:1.98};
+function cpiIdx(roc){var y=roc+1911,v=1;for(var k=1981;k<=y;k++){v*=1+((INF[k]!=null?INF[k]:(k<1981?3:1.5))/100)}return v}
+function cpiRatio(fromRoc,toRoc){if(toRoc<=fromRoc)return 1;return Math.max(1,cpiIdx(toRoc)/cpiIdx(fromRoc))}
+
+var DEF={step:0,how:'buy',py:90,pm:6,ay:110,am:6,sy:115,sm:12,price:2200,buy:1500,hv0:60,lv0:500,fee:60,doc:1,lvA:420,lv1:520,ls:0,hv1:55,city:'tc',dist:'北屯區',pct:34,mr:12,c1:0,c2:0,c3:0,c4:0};
+var KEY='houseTaxV1';
+function clone(o){return JSON.parse(JSON.stringify(o))}
+var S=clone(DEF);
+try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function num(v){v=+v;return isFinite(v)&&v>0?v:0}
+function fmt(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function wan(w){var neg=w<0;w=Math.abs(w);var t;if(w>=100)t=fmt(w);else t=(Math.round(w*10)/10).toString().replace(/\.0$/,'');return (neg?'－':'')+t+' 萬'}
+function wan0(w){return w>0.05?wan(w):'0 元'}
+function ym(y,m){return (+y)*12+(+m)-1}
+function ymTxt(i){return Math.floor(i/12)+' 年 '+(i%12+1)+' 月'}
+function holdTxt(mo){if(mo<0)return '—';var y=Math.floor(mo/12),m=mo%12;return (y?y+' 年':'')+(m?(y?' ':'')+m+' 個月':(y?'':'未滿 1 個月'))}
+var NAMES=['取得','日期','金額','現值','自住','稅額','總結'];
+var steps=document.querySelectorAll('.step');
+
+function rateOf(mo){if(mo<=24)return 45;if(mo<=60)return 35;if(mo<=120)return 20;return 15}
+function lvtOf(A,B,yrs,self){
+ var I=A-B;if(I<=0||B<=0)return {t:0,I:Math.max(0,I)};
+ if(self)return {t:I*0.10,I:I};
+ var r=I/B,c;
+ if(yrs<=20)c=[0.30,0.10,0.40,0.30];else if(yrs<=30)c=[0.28,0.08,0.36,0.24];else if(yrs<=40)c=[0.27,0.07,0.34,0.21];else c=[0.26,0.06,0.32,0.18];
+ var t=r<=1?I*0.20:(r<=2?I*c[0]-B*c[1]:I*c[2]-B*c[3]);
+ return {t:Math.max(0,t),I:I};
+}
+
+function calc(sellIdx){
+ var R={};
+ R.how=S.how;
+ R.a=ym(S.ay,S.am);R.p=ym(S.py,S.pm);R.s=sellIdx!=null?sellIdx:ym(S.sy,S.sm);
+ R.saleRoc=Math.floor(R.s/12);
+ var y105=ym(105,1),y103=ym(103,1);
+ // 持有起點（稅率用）
+ R.start=(S.how==='inh')?Math.min(R.p,R.a):R.a;
+ R.hold=R.s-R.start;
+ R.ownHold=R.s-R.a;
+ // 新舊制
+ if(S.how==='inh'){
+  if(R.a>=y105)R.reg=(R.p>=y105)?'new':'old';
+  else R.reg='old';
+ }else{
+  if(R.a>=y105)R.reg='new';
+  else if(R.a>y103&&R.hold<=24)R.reg='new';
+  else R.reg='old';
+ }
+ // 費用
+ var P=num(S.price);
+ R.P=P;
+ R.fee=+S.doc?num(S.fee):Math.min(P*0.03,30);
+ // 成本
+ if(S.how==='buy'){R.cost=num(S.buy);R.cpi=1}
+ else{R.cpi=cpiRatio(Math.floor(R.a/12),R.saleRoc);R.cost=(num(S.hv0)+num(S.lv0))*R.cpi}
+ // 土地增值稅
+ R.B0=S.how==='buy'?num(S.lvA):num(S.lv0);
+ R.lcpi=cpiRatio(Math.floor(R.a/12),R.saleRoc);
+ R.B=R.B0*R.lcpi;R.A=num(S.lv1);
+ var L=lvtOf(R.A,R.B,R.ownHold/12,+S.ls);
+ R.lvt=L.t;R.inc=L.I;
+ // 自住
+ R.checks=+S.c1&&+S.c2&&+S.c3&&+S.c4;
+ R.selfHoldOK=R.hold>=72;
+ R.self=R.checks&&R.selfHoldOK;
+ // 新制
+ R.gain=P-R.cost-R.fee;
+ R.taxable=Math.max(0,R.gain-R.inc);
+ R.rate=rateOf(R.hold);
+ if(R.self){R.rateN=10;R.itN=Math.max(0,R.taxable-400)*0.10}
+ else{R.rateN=R.rate;R.itN=R.taxable*R.rate/100}
+ R.totN=R.itN+R.lvt;
+ // 舊制
+ var c=CITY[S.city]||CITY.oth,hv=num(S.hv1),lv=num(S.lv1);
+ R.hiOld=P>=c.hi&&hv+lv>0;
+ if(R.hiOld){R.oldInc=P*hv/(hv+lv)*0.20;R.oldWay='高價：房屋部分賣價 × 20%'}
+ else{R.oldInc=hv*num(S.pct)/100;R.oldWay='房屋評定現值 × '+num(S.pct)+'%'}
+ R.itO=R.oldInc*num(S.mr)/100;
+ R.totO=R.itO+R.lvt;
+ // 實際適用
+ R.canChoose=(R.reg==='old'&&S.how==='inh'&&R.self&&R.a>=y105);
+ if(R.reg==='new')R.use='new';
+ else if(R.canChoose)R.use=R.totN<R.totO?'new':'old';
+ else R.use='old';
+ R.tot=R.use==='new'?R.totN:R.totO;
+ return R;
+}
+function setSeg(id,val){var b=$(id).querySelectorAll('button');for(var i=0;i<b.length;i++){b[i].className=(String(b[i].getAttribute('data-v'))===String(val))?'on':''}}
+function rows(a){var h='';for(var i=0;i<a.length;i++){if(!a[i])continue;h+='<div'+(a[i][2]?' class="tot"':'')+'><span>'+a[i][0]+'</span><b>'+a[i][1]+'</b></div>'}return h}
+function opts(el,list,cur){var h='';for(var i=0;i<list.length;i++){var v=list[i][0];h+='<option value="'+v+'"'+(String(v)===String(cur)?' selected':'')+'>'+list[i][1]+'</option>'}el.innerHTML=h}
+function yrList(from,to){var a=[];for(var y=to;y>=from;y--)a.push([y,'民國 '+y+' 年']);return a}
+function moList(){var a=[];for(var m=1;m<=12;m++)a.push([m,m+' 月']);return a}
+function buildSelects(){
+ opts($('py'),yrList(60,115),S.py);opts($('ay'),yrList(60,115),S.ay);opts($('sy'),yrList(115,130),S.sy);
+ opts($('pm'),moList(),S.pm);opts($('am'),moList(),S.am);opts($('sm'),moList(),S.sm);
+ var cl=[];for(var i=0;i<CITY_ORDER.length;i++)cl.push([CITY_ORDER[i],CITY[CITY_ORDER[i]].n]);
+ opts($('city'),cl,S.city);
+ buildDist();
+}
+function buildDist(){
+ var c=CITY[S.city];
+ if(c&&c.d){
+  var l=[];for(var k in c.d)l.push([k,k+'（'+c.d[k]+'%）']);
+  if(!c.d[S.dist]){S.dist=l[0][0]}
+  opts($('dist'),l,S.dist);S.pct=c.d[S.dist];
+ }
+}
+
+function update(){
+ var R=calc();
+ var ins=document.querySelectorAll('input[data-k]');
+ for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
+ var sel=document.querySelectorAll('select[data-k]');
+ for(var j=0;j<sel.length;j++){sel[j].value=String(S[sel[j].getAttribute('data-k')])}
+ setSeg('howPick',S.how);setSeg('docSeg',S.doc);setSeg('lsSeg',S.ls);setSeg('mrSeg',S.mr);
+ var isB=S.how==='buy',isI=S.how==='inh',isG=S.how==='gift';
+ // 1
+ $('howNote').innerHTML=isB?'成本用<b>當初買價</b>計算。':(isI?'成本用<b>繼承當時</b>的房屋評定現值＋土地公告現值（通常比市價低很多）。持有時間<b>可以加上爸媽持有的時間</b>。':'成本用<b>受贈當時</b>的房屋評定現值＋土地公告現值（通常比市價低很多）。持有時間<b>從受贈那天重新算</b>，不能加上爸媽的時間。');
+ // 2
+ $('pBox').className=isI?'':'hide';
+ $('aLb').innerHTML=isB?'當初買進':(isI?'繼承（過世）日期':'受贈（過戶）日期');
+ $('o_reg').textContent=R.reg==='new'?'新制':'舊制';
+ $('o_regE').textContent=R.reg==='new'?'房地合一稅':'房屋併綜所稅';
+ $('o_hold').textContent=holdTxt(R.hold);
+ $('o_holdE').textContent=R.hold<0?'出售日要在取得日之後':(R.reg==='new'?'稅率 '+R.rate+'%':'舊制不看持有時間');
+ var dn='';
+ if(isI&&R.reg==='old'&&R.a>=ym(105,1))dn='爸媽在 105 年以前買、105 年以後才繼承，適用<b>舊制</b>：土地不課所得稅，只算房屋部分。若符合自住條件，也可以選新制。';
+ else if(isI&&R.reg==='old')dn='105 年以前就繼承，適用<b>舊制</b>。';
+ else if(isI)dn='爸媽 105 年以後才買，適用<b>新制</b>，持有時間從爸媽買進那天算起。';
+ else if(isG&&R.reg==='new')dn='受贈的房子，持有時間從<b>受贈那天</b>算起。'+(R.hold<=24?'現在賣要課 <b>45%</b>。':'');
+ else if(R.reg==='new')dn='105 年以後取得，適用<b>新制</b>（房地合一稅）。';
+ else dn='105 年以前取得，適用<b>舊制</b>：土地不課所得稅，只算房屋部分。';
+ if(R.reg==='new'&&(R.hold===24||R.hold===60||R.hold===120))dn+='<br>剛好在稅率門檻上，以實際買賣日期為準。';
+ $('dateNote').innerHTML=dn;
+ // 3
+ $('buyBox').className=isB?'':'hide';
+ $('valBox').className=isB?'hide':'';
+ $('valLb').innerHTML=(isI?'繼承':'受贈')+'當時的政府價格<small>當作成本</small>';
+ $('feeBox').className='unit'+(+S.doc?'':' hide');
+ $('d_fee').textContent=+S.doc?'':'沒有單據，用賣價 3% 估，最多 30 萬：'+wan(R.fee);
+ $('o_gain').textContent=wan(R.gain);
+ $('o_gainE').textContent=isB?'賣價－買價－費用':('賣價－取得時現值'+(R.cpi>1.0005?'（物價調整 ×'+R.cpi.toFixed(3)+'）':'')+'－費用');
+ // 4
+ $('lvALb').textContent=isB?'買進時':(isI?'繼承時':'受贈時');
+ $('lvA').parentNode.className='unit'+(isB?'':' hide');
+ if(!isB){var lbl=$('lvALb');lbl.innerHTML=(isI?'繼承時':'受贈時')+'<small style="display:block;font-weight:500;font-size:12px;color:var(--mut)">第 3 步已填 '+wan(num(S.lv0))+'</small>'}
+ $('o_lvt').textContent=wan0(R.lvt);
+ $('o_lvtE').textContent=R.inc>0?'土地漲價約 '+wan(R.inc)+'（'+(+S.ls?'自用 10%':'一般稅率')+'）':'公告現值沒有上漲，不用繳';
+ var c=CITY[S.city]||CITY.oth;
+ $('distBox').className=c.d?'':'hide';
+ $('pctBox').className=c.d?'hide':'';
+ $('pctNote').innerHTML=c.d?'114 年度標準：'+(S.dist||'')+' <b>'+num(S.pct)+'%</b>':(S.city==='hsz'?'竹北市 42%，其他鄉鎮請查財政部規定':'各縣市 8%～42% 不等，請查財政部規定');
+ // 5
+ $('c2T').innerHTML='連續住滿 <b>6 年</b>'+(isI?'（可以加上爸媽住的時間）':(isG?'（從受贈那天算起）':''));
+ var cb=$('chk').querySelectorAll('button');for(var q=0;q<cb.length;q++){cb[q].className=+S[cb[q].getAttribute('data-c')]?'on':''}
+ if(R.self){$('o_self').textContent='符合';$('o_selfE').textContent=R.taxable<=400?'所得 '+wan(R.taxable)+'，在 400 萬以內，免稅':'400 萬以內免稅，超過的 '+wan(R.taxable-400)+' 課 10%';$('b_self').className='big good'}
+ else if(R.checks&&!R.selfHoldOK){$('o_self').textContent='還不行';$('o_selfE').textContent='持有時間 '+holdTxt(R.hold)+'，要滿 6 年';$('b_self').className='big'}
+ else{$('o_self').textContent='不適用';$('o_selfE').textContent='四項都符合才能用';$('b_self').className='big'}
+ // 6
+ var useN=R.use==='new';
+ $('colN').className='col'+(useN?' use':' dim');$('colO').className='col'+(useN?' dim':' use');
+ $('tgN').innerHTML=useN?'<span class="tag">適用</span>':'<span class="tag off">對照用</span>';
+ $('tgO').innerHTML=useN?'<span class="tag off">對照用</span>':'<span class="tag">適用</span>';
+ $('p_new').innerHTML=rows([['賺的錢',wan(R.gain)],R.inc>0?['減土地漲價','－'+wan(R.inc)]:null,['課稅所得',wan(R.taxable)],R.self?['自住免稅','－'+wan(Math.min(400,R.taxable))]:null,['稅率',R.rateN+'%'],['所得稅',wan0(R.itN)],['土地增值稅',wan0(R.lvt)]]);
+ $('p_old').innerHTML=rows([['土地所得','免稅'],['房屋所得',wan(R.oldInc)],['綜所稅率',num(S.mr)+'%'],['所得稅',wan0(R.itO)],['土地增值稅',wan0(R.lvt)]]);
+ $('o_newT').textContent=wan0(R.totN);$('o_oldT').textContent=wan0(R.totO);
+ $('resSub').textContent='持有 '+holdTxt(R.hold)+'・賣價 '+wan(R.P);
+ var rn='';
+ if(R.canChoose)rn='繼承舊制的房子，符合自住條件，<b>可以選新制</b>。這裡自動選比較少的：<b>'+(useN?'新制':'舊制')+'</b>。';
+ else if(R.reg==='new')rn='105 年以後取得，依法用<b>新制</b>；舊制只是讓你看看差多少。';
+ else rn='這間適用<b>舊制</b>，土地不課所得稅；舊制房屋所得算法：'+R.oldWay+'。新制只是對照。';
+ $('resNote').innerHTML=rn;
+ var lb=useN?(R.self?10:R.rate):-1;
+ var ld=$('lad').children;for(var z=0;z<ld.length;z++)ld[z].className=(+ld[z].getAttribute('data-b')===lb)?'on':'';
+ $('lad').className='lad'+(useN?'':' hide');
+ // 7
+ $('s_tax').textContent=wan0(R.tot);
+ $('s_taxP').textContent=(useN?'新制所得稅 ':'舊制所得稅 ')+wan0(useN?R.itN:R.itO)+'＋土地增值稅 '+wan0(R.lvt);
+ $('s_price').textContent=wan(R.P);$('s_net').textContent=wan(R.P-R.tot);
+ $('s_file').innerHTML=useN?'新制要在<b>過戶完成後 30 天內</b>申報，賠錢或免稅也要報。':'舊制在<b>隔年 5 月</b>報綜合所得稅時一起申報。';
+ // 等待表
+ if(useN&&R.hold>=0){
+  var list=[[R.s,'現在賣',0]],cand=[[24,'超過 2 年'],[60,'超過 5 年'],[120,'超過 10 年']];
+  for(var w=0;w<cand.length;w++){if(R.hold<=cand[w][0])list.push([R.start+cand[w][0]+1,cand[w][1],1])}
+  if(R.checks&&!R.selfHoldOK)list.push([R.start+72,'自住滿 6 年',1]);
+  list.sort(function(x,y){return x[0]-y[0]});
+  var base=calc().itN,h='',best=0,bestI=0,rs=[];
+  for(var u=0;u<list.length;u++){var Ru=calc(list[u][0]);rs.push(Ru);if(base-Ru.itN>best){best=base-Ru.itN;bestI=u}}
+  for(u=0;u<list.length;u++){var r=rs[u],sv2=base-r.itN;
+   h+='<tr class="'+(u===0?'now':(u===bestI&&best>0?'best':''))+'"><td>'+list[u][1]+'<small>'+(u===0?ymTxt(list[u][0]):ymTxt(list[u][0])+'起')+'</small></td><td>'+r.rateN+'%</td><td>'+wan0(r.itN)+'</td><td class="sv">'+(u===0?'—':(sv2>0.05?wan(sv2):'0'))+'</td></tr>'}
+  $('waitTb').innerHTML=h;
+  $('waitT').innerHTML=list.length>1?(best>0?'再等一下，所得稅最多可以少繳 <b>'+wan(best)+'</b>。':'晚一點賣，稅金差不多。'):(R.self?'已經用自住優惠，稅率最低了。':'已經持有超過 10 年，稅率是最低的 15%。');
+  $('waitTb').parentNode.className='w'+(list.length>1?'':' hide');
+  $('waitBox').className='plan';
+ }else{
+  $('waitBox').className='plan';
+  $('waitT').innerHTML='舊制的房屋所得<b>不看持有時間</b>，晚點賣稅金不會因此變少（土地增值稅持有超過 20 年起會略減）。';
+  $('waitTb').parentNode.className='w hide';
+ }
+ dots();save();
+}
+function dots(){
+ var h='';for(var i=0;i<NAMES.length;i++){h+='<button data-go="'+i+'" class="'+(i===S.step?'on':(i<S.step?'done':''))+'"><i>'+(i+1)+'</i>'+NAMES[i]+'</button>'}
+ $('dots').innerHTML=h;
+}
+function go(n){
+ S.step=Math.max(0,Math.min(steps.length-1,n));
+ for(var i=0;i<steps.length;i++)steps[i].className='card step'+(i===S.step?' on':'');
+ update();
+ try{window.scrollTo(0,0)}catch(e){}
+}
+document.addEventListener('input',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k||t.tagName==='SELECT')return;
+ S[k]=t.value===''?'':+t.value;
+ update();
+});
+document.addEventListener('change',function(e){
+ var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k||t.tagName!=='SELECT')return;
+ if(k==='city'||k==='dist'){S[k]=t.value;if(k==='city'){if(t.value==='hsz')S.pct=42;else if(t.value==='oth')S.pct=20;buildDist()}else{S.pct=CITY[S.city].d[S.dist]}}
+ else S[k]=+t.value;
+ update();
+});
+document.addEventListener('click',function(e){
+ var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
+ if(!t||t===document)return;
+ var p=t.parentNode,v=t.getAttribute('data-v');
+ if(t.getAttribute('data-go')!=null){go(+t.getAttribute('data-go'));return}
+ if(t.hasAttribute('data-next')){go(S.step+1);return}
+ if(t.hasAttribute('data-prev')){go(S.step-1);return}
+ if(t.getAttribute('data-c')){var c=t.getAttribute('data-c');S[c]=+S[c]?0:1;update();return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}buildSelects();go(0);return}
+ if(v==null)return;
+ switch(p.id){
+  case 'howPick':
+   if(S.how!==v){S.how=v;
+    if(v==='buy'){S.ay=110;S.am=6}
+    else if(v==='inh'){S.py=88;S.pm=6;S.ay=112;S.am=3;S.hv0=55;S.lv0=430}
+    else{S.ay=113;S.am=9;S.hv0=55;S.lv0=460}
+   }break;
+  case 'docSeg':S.doc=+v;break;
+  case 'lsSeg':S.ls=+v;break;
+  case 'mrSeg':S.mr=+v;break;
+  default:return;
+ }
+ update();
+});
+buildSelects();
+go(S.step||0);
+})();
+
+</script>
+</body>
+</html>
