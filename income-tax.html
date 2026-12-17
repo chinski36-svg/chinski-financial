@@ -591,10 +591,10 @@ function renderOpts(P){
  $('shResV').textContent=dE>0?'少繳 '+yuan(dE):(dE<0?'多繳 '+yuan(-dE):'差不多');
  $('shResE').textContent=tot(D.total)+' → '+tot(P.E.total);
  var r=Math.round(Math.max(D.rate||0,0)*100),t;
- if(dE<0)t='稅率 '+r+'% 的家庭，國內股利有 8.5% 抵減，留在國內反而比較省。';
+ if(dE<0)t='你們適用 '+r+'% 稅率，但國內股利可以抵減 8.5%，抵減比稅率還高，所以這 '+wan(P.shA)+' 股利留在國內，每年反而幫你們少繳約 '+yuan(-dE)+'；改放海外基金，這筆抵減就沒了。';
  else if(P.E.ovsIn)t='全家海外收益 '+wan(P.E.ovs)+'，超過 100 萬，要算進最低稅負制'+(P.E.amt?'，已多算 '+yuan(P.E.amt)+'。':'，但還不用多繳。');
  else t='這 '+wan(P.shA)+' 原本要按 '+r+'% 稅率算稅'+(D.divSep?'':'（扣掉 8.5% 抵減）')+'；改放海外基金後，全家海外收益 '+wan(P.E.ovs)+'，未滿 100 萬，不用算稅。';
- if(nhi>0)t+='健保補充保費一年也少扣約 '+yuan(nhi)+'。';
+ if(nhi>0){if(dE>=0)t+='健保補充保費一年也少扣約 '+yuan(nhi)+'。';else{var nt=nhi+dE;t+='健保補充保費一年可少扣約 '+yuan(nhi)+'，兩者相抵，'+(nt>=0?'合計約省 '+yuan(nt)+'。':'合計仍多付約 '+yuan(-nt)+'。')}}
  $('shNote').textContent=t;
 }
 function renderSum(P){
