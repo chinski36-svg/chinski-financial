@@ -522,7 +522,8 @@ function update(){
   ['所得淨額',wan(Math.max(0,A.net+A.sepNet)),1],
   A.method!=='join'&&mar?['（其中分開計算部分）',wan(Math.max(0,A.sepNet))]:null,
   ['稅額（'+(A.rate*100)+'% 級距）',yuan(A.incTax)],
-  A.credit?['減：股利可抵減稅額（8.5%）','－'+yuan(A.credit)]:null,
+  (A.method==='join'||!mar)&&A.net>0&&BR[band(A.net)][2]?['　＝'+wan(A.net)+' × '+Math.round(BR[band(A.net)][1]*100)+'% － 累進差額 '+fmt(BR[band(A.net)][2]),'']:null,
+  A.credit?['減：股利可抵減稅額（'+wan(A.divT)+' × 8.5%'+(A.credit>=DIV_CAP?'，上限 8 萬':'')+'）','－'+yuan(A.credit)]:null,
   A.divTax?['加：股利分開計稅（28%）',yuan(A.divTax)]:null,
   A.amt?['加：最低稅負制差額（基本稅額 20%）',yuan(A.amt)]:null]);
  $('o_tax').textContent=yuan(Math.abs(A.total));
