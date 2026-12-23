@@ -361,8 +361,14 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <h2>已經準備了多少？</h2>
   <p class="sub">沒有就填 0</p>
   <label for="sav">現在已存的教育金（存款、基金等）</label>
-  <p class="why" style="margin:0 0 6px">試算會以定存 1.5% 估算這筆錢</p>
   <div class="unit"><input type="number" id="sav" inputmode="decimal" data-k="sav"><span>萬</span></div>
+  <div id="sRW">
+    <span class="lb">這筆錢現在放哪裡？</span>
+    <p class="why" style="margin:0 0 6px">每年報酬率（假設值，非保證）</p>
+    <div class="seg sm" id="sRSeg"><button data-v="1.5">定存<small>1.5%</small></button><button data-v="3">保守<small>3%</small></button><button data-v="4">穩健<small>4%</small></button><button data-v="6">積極<small>6%</small></button><button data-v="c">自填<small id="sRCus">%</small></button></div>
+    <div id="sRBox"><label for="sRC">每年報酬率</label><div class="unit"><input type="number" id="sRC" inputmode="decimal" data-k="sRC"><span>%</span></div></div>
+  </div>
+  <p class="why" id="sRNote" style="margin:6px 0 0">這筆錢在第 5 步可以選擇怎麼放；這裡先以定存 1.5% 估算</p>
   <div id="splitW">
     <span class="lb">這筆錢怎麼分給孩子？</span>
     <div class="seg sm" id="splitSeg"><button data-v="need">依需要分<small>建議</small></button><button data-v="eq">平均分</button><button data-v="own">自己分</button></div>
@@ -503,7 +509,7 @@ var AB={
 function kidDef(){return {uT:0,sx:'F',born:1,age:2,wait:1,k:'qp',e:'pub',j:'pub',h:'pub',u:'dpri',uc:'us',ut:'pub',ul:'out',g:'none',gc:'us',gt:'pub',gl:'out'}}
 var DEF={step:0,n:1,tab:0,kids:[kidDef(),kidDef(),kidDef()],
  art:{on:0,m:3000,a:4,b:12},tut:{on:0,m:5000,a:12,b:17},trip:{on:0,w:15,a:16},
- gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0,cName:'',adv:'',lump:'dep',uy:9,split:'need',sp:[0,0,0]};
+ gD:2,gA:3,sav:0,mon:0,pol:[0,0,0],rSel:'3',rC:5,scope:'big',usd:0,pct:'100',pctC:80,tool:'self',uT:6,ins:'b',fa:35,ma:33,fs:50,uR:'6',uRC:4,uSv:'min',pa:35,ps:'女',pro:0,cName:'',adv:'',lump:'dep',uy:9,sR:'1.5',sRC:3,split:'need',sp:[0,0,0]};
 DEF.kids[1].age=0;DEF.kids[1].born=0;DEF.kids[1].wait=2;DEF.kids[2].born=0;DEF.kids[2].wait=4;
 var KEY='eduV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
@@ -526,6 +532,7 @@ var NAMES=['家庭','讀書規劃','需要','已準備','怎麼準備','總結']
 var steps=document.querySelectorAll('.step');
 function kname(i){return S.n>1?['老大','老二','老三'][i]:'孩子'}
 function a0of(K){return K.born?Math.min(17,Math.floor(num(K.age))):-Math.max(1,Math.round(num(K.wait)||1))}
+function savr(){if(S.pro)return 1.5;return S.sR==='c'?Math.max(0,Math.min(15,+S.sRC||0)):+S.sR}
 function rate(){if(S.pro)return 1.5;return S.rSel==='c'?Math.max(0,Math.min(15,+S.rC||0)):+S.rSel}
 
 /* ---------- 費用 ---------- */
@@ -559,9 +566,8 @@ function inScope(it){return S.scope==='all'||it.a>=18||it.cat==='trip'}
 
 /* ---------- 存錢模擬 ---------- */
 function mi(){return Math.pow(1+rate()/100,1/12)-1}
-var SAVR=1.5;
 function sim(W,N,maxM,C,S0,pol,delay){
- var i=mi(),iS=Math.pow(1+SAVR/100,1/12)-1,sb=S0,cb=0,Y=0,ok=true;
+ var i=mi(),iS=Math.pow(1+savr()/100,1/12)-1,sb=S0,cb=0,Y=0,ok=true;
  for(var m=0;m<=maxM;m++){
   if(m===N){sb+=pol;Y=sb+cb}
   if(W[m]){var w=W[m],u=Math.min(Math.max(sb,0),w);sb-=u;cb-=w-u;if(cb<-0.5)ok=false}
@@ -698,6 +704,7 @@ function update(){
  $('toolWhy').innerHTML=tl==='self'?'':tl==='USD'?'規劃教育金，<b>父母的壽險很重要</b>：萬一父母發生事情，孩子還是有錢讀書。孩子最後沒用到的部分，還可以當父母的退休金。':'每月定期定額投資，同時有壽險保障，萬一父母發生事情，孩子還是有錢讀書；投資有賺有賠，不保本。';
  $('rW').style.display=tl==='self'?'':'none';
  $('selfOut').style.display=tl==='self'?'':'none';$('selfNote').style.display=tl==='self'?'':'none';setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
+ setSeg('sRSeg',S.sR);$('sRW').style.display=S.pro?'none':'';$('sRBox').style.display=S.sR==='c'?'':'none';$('sRCus').textContent=S.sR==='c'?savr()+'%':'%';$('sRNote').style.display=S.pro?'':'none';
  $('rBox').style.display=S.rSel==='c'?'':'none';$('rCus').textContent=S.rSel==='c'?rate()+'%':'自填';
  need();
  var R=plan();R.T=S.pro?toolPlan(R):null;
@@ -770,8 +777,8 @@ function chart(years,minY,maxY){
 function monthly(R){
  if(R.T){$('o_waitB').style.display='none';$('usdBox').style.display='none';return}
  var E=num(S.mon);
- var enough=R.X<=0,exS=0,exP=0,exV=0;R.kids.forEach(function(k){exS+=k.S0;exP+=k.pol;exV+=k.S0*Math.pow(1+SAVR/100,k.N/12)});
- var exT=(exS>0||exP>0)?'已有的準備已先扣掉：'+(exS>0?'已存的 '+wan(exS)+'（以定存 '+SAVR+'% 估）到 18 歲約 '+wan(exV):'')+(exS>0&&exP>0?'，加上':'')+(exP>0?'保單 18 歲可領 '+wan(exP):'')+(enough?'。':'，所以每月只要再存這些。'):'';
+ var enough=R.X<=0,exS=0,exP=0,exV=0;R.kids.forEach(function(k){exS+=k.S0;exP+=k.pol;exV+=k.S0*Math.pow(1+savr()/100,k.N/12)});
+ var exT=(exS>0||exP>0)?'已有的準備已先扣掉：'+(exS>0?'已存的 '+wan(exS)+'（以'+(S.sR==='1.5'||S.pro?'定存 ':'每年 ')+savr()+'% 估，非保證）到 18 歲約 '+wan(exV):'')+(exS>0&&exP>0?'，加上':'')+(exP>0?'保單 18 歲可領 '+wan(exP):'')+(enough?'。':'，所以每月只要再存這些。'):'';
  $('o_mon').textContent=enough?(R.need>0?'不用另外存':'沒有要準備的費用'):yuan(R.X);
  $('o_monE').innerHTML=(exT?'<span style="display:block;margin-bottom:4px">'+exT+'</span>':'')+(enough&&R.need>0?'已有的準備到 18 歲時約 <b style="color:var(--deep)">'+wan(R.noY)+'</b>，已超過需要的 '+wan(R.need)+'，目前的準備已經夠了':E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）');
  var h='';
@@ -1095,7 +1102,7 @@ document.addEventListener('click',function(e){
   case 'gSeg':K.g=v;break;case 'gcSeg':K.gc=v;break;case 'gtSeg':K.gt=v;break;case 'glSeg':K.gl=v;break;
   case 'artSeg':S.art.on=+v;break;case 'tutSeg':S.tut.on=+v;break;case 'tripSeg':S.trip.on=+v;break;
   case 'gdSeg':S.gD=+v;break;case 'gaSeg':S.gA=+v;break;
-  case 'scSeg':S.scope=v;break;case 'splitSeg':if(v==='own'&&S.split!=='own'){var Rq=plan();for(var z=0;z<3;z++)S.sp[z]=z<Rq.kids.length?Math.round(Rq.kids[z].S0/1e3)/10:0}S.split=v;break;case 'lumpSeg':S.lump=v;break;case 'pctPick':S.pct=v;break;case 'toolPick':S.tool=v;break;case 'termSeg':S.uT=+v;for(var z=0;z<3;z++)S.kids[z].uT=0;break;case 'insSeg':S.ins=v;break;case 'uRSeg':S.uR=v;break;case 'uSvSeg':S.uSv=v;break;case 'psSeg':S.ps=v;break;case 'rPick':S.rSel=v;break;case 'usdSeg':S.usd=+v;break;
+  case 'scSeg':S.scope=v;break;case 'splitSeg':if(v==='own'&&S.split!=='own'){var Rq=plan();for(var z=0;z<3;z++)S.sp[z]=z<Rq.kids.length?Math.round(Rq.kids[z].S0/1e3)/10:0}S.split=v;break;case 'lumpSeg':S.lump=v;break;case 'pctPick':S.pct=v;break;case 'toolPick':S.tool=v;break;case 'termSeg':S.uT=+v;for(var z=0;z<3;z++)S.kids[z].uT=0;break;case 'insSeg':S.ins=v;break;case 'uRSeg':S.uR=v;break;case 'uSvSeg':S.uSv=v;break;case 'psSeg':S.ps=v;break;case 'rPick':S.rSel=v;break;case 'sRSeg':S.sR=v;break;case 'usdSeg':S.usd=+v;break;
   default:return;
  }
  update();
