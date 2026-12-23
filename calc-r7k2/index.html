@@ -83,10 +83,9 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
   <label>房貸類型</label>
   <div class="chips" id="goalChips"><button type="button" data-goal="debt">一般型房貸</button><button type="button" data-goal="cash">回復型房貸</button></div>
   <p class="meta" id="o_goalN"></p>
-  <div class="row2">
-    <div><label for="age">保險年齡</label><input type="number" id="age" inputmode="numeric"></div>
-    <div><label for="sex">性別</label><select id="sex"><option>女</option><option>男</option></select></div>
-  </div>
+  <label>被保險人出生年月（民國）・性別</label>
+  <div class="row3"><div><input type="number" id="by" inputmode="numeric" aria-label="出生年（民國）"></div><div><select id="bm" aria-label="出生月"><option value="1">1 月</option><option value="2">2 月</option><option value="3">3 月</option><option value="4">4 月</option><option value="5">5 月</option><option value="6">6 月</option><option value="7">7 月</option><option value="8">8 月</option><option value="9">9 月</option><option value="10">10 月</option><option value="11">11 月</option><option value="12">12 月</option></select></div><div><select id="sex" aria-label="性別"><option>女</option><option>男</option></select></div></div>
+  <p class="meta" id="o_ageN"></p>
   <label class="chk"><input type="checkbox" id="hasOld"> 房子目前還有房貸</label>
   <div class="loan" id="oldBox"><h3>原本的房貸（增貸時會先還清）</h3>
     <div class="row2"><div><label for="oldBal">剩餘本金（萬）</label><input type="number" id="oldBal" inputmode="decimal"></div><div><label for="oldRate">年利率（%）</label><input type="number" id="oldRate" step="0.01" inputmode="decimal"></div></div>
@@ -135,6 +134,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
   <div class="split"><i id="barI" style="background:var(--navy)"></i><i id="barP" style="background:var(--gold)"></i></div>
   <label for="pct">投資型保單比例：<span id="o_pct"></span>%</label>
   <input type="range" id="pct" min="0" max="100" step="5">
+  <p class="meta">常見設定：一般型房貸約 60%、回復型房貸約 70%</p>
   <div class="alloc">
     <h3>投資型保單<em id="o_pctI"></em></h3>
     <strong id="o_inv"></strong>
@@ -162,7 +162,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
 
 <section class="card step" data-s="3">
   <h2>投資型保單</h2>
-  <p class="sub">以投資型保單投入，扣除保費費用後，依年化配息率估算每月配息</p>
+  <p class="sub">這頁是依前面條件算出的試算結果</p>
   <div class="fund"><h3>投資型保單（變額壽險・甲型）</h3><p class="meta">附加自動調整基本保額批註條款｜躉繳｜新臺幣計價</p>
   <div class="row2"><div class="stat"><small>基本保額（最低）</small><strong id="o_cov"></strong><small id="o_covM"></small></div><div class="stat"><small>第一年保險成本</small><strong id="o_coi1"></strong><small>依淨危險保額計算</small></div></div>
   <p class="meta" id="o_uosWarn" style="color:var(--red)"></p>
@@ -195,7 +195,7 @@ details.adv{background:var(--soft);border:0;margin-top:18px}
 </style>
 <section class="card step" data-s="4">
   <h2>分紅保單</h2>
-  <p class="sub">累積解約金，作為未來的備用資金</p>
+  <p class="sub">這頁會依前面條件自動換算保額，通常不用修改</p>
   <label for="payy">繳費年期</label>
   <select id="payy"><option value="2">2 年繳</option><option value="1">躉繳</option></select>
   <label for="prod">商品（預設帶入保價金較高的一張）</label>
@@ -278,7 +278,7 @@ footer a{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',wr:7.5,wrC:false,acc:8,accC:false,accR:5,accH:'110',grace:'0',save:false,goal:'debt',ext:'repay',extY:90,rgy:'0',rgr:2.4,n2:false,amt2:300,rate2:2.8,yrs2:30,grace2:'0',ext2:'repay',extY2:90,hasOld:false,oldBal:300,oldRate:2.2,oldYrs:0,oldPay:0,cvIn:'',yr:12,step:1,
+const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',by:0,bm:12,wr:7.5,wrC:false,acc:8,accC:false,accR:5,accH:'110',grace:'0',save:false,goal:'debt',ext:'repay',extY:90,rgy:'0',rgr:2.4,n2:false,amt2:300,rate2:2.8,yrs2:30,grace2:'0',ext2:'repay',extY2:90,hasOld:false,oldBal:300,oldRate:2.2,oldYrs:0,oldPay:0,cvIn:'',yr:12,step:1,
  funds:[{k:'JFP11',cur:'USD',nav:68.93,div:0.586,p:30},{k:'DSP5',cur:'USD',nav:7.7847,div:0.06,p:40},{k:'FRP4',cur:'USD',nav:9.45,div:0.067,p:30}]};
 const CVB=[305094,719256,755744,842239,1056244,1190067,1242255,1295000,1349000,1407000,1465000,1524000,1587000,1650000,1715000,1782000,1851000,1922000,1995000,2070000,2147000,2227000,2310000,2396000,2485000,2577000,2672000,2770000,2872000,2977000],CVBASE=1200000;
 const NAMES=['資金來源','條件','資金配置','投資型保單','分紅保單',null,'選擇'];
@@ -368,7 +368,7 @@ const HOUSE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const CASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>';
 
 function bestProd(){if(!PD||custom().length)return S.prod;const keep=S.prod;let best=null;for(const p of ['PFK','FPE']){S.prod=p;if(!parInfo())continue;const h=hitYear(),c=cv(h||15),sc=(h?1000-h:0)*1e9+c;if(!best||sc>best.sc)best={p,sc}}S.prod=keep;return best?best.p:keep}
-function update(){{const cs=S.goal==='cash';if(cs)S.n2=false;if(cs&&S.grace!=='R'){S.grace='R'}if(!cs&&S.grace==='R'){S.grace='0'}$('grace').value=S.grace;$('grace').style.display=cs?'none':'';document.querySelector('label[for=grace]').style.display=cs?'none':'';const o=$('grace').querySelector('option[value=R]');if(o)o.hidden=!cs}{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45);const k=S.accR;S.accR=0;UZ=uos(70);S.accR=k}if(!S.prodM){S.prod=bestProd()}{const e=$('prod');if(e)e.value=S.prod}
+function update(){{const now=new Date(),Y=now.getFullYear()-1911,Mo=now.getMonth()+1,d=(Y-(+S.by||0))*12+(Mo-(+S.bm||1));if(+S.by>0&&d>=0){S.age=Math.floor(d/12)+((d%12)>=6?1:0)}const e=$('o_ageN');if(e)e.textContent=`保險年齡 ${S.age} 歲（實際年齡 ${Math.floor(Math.max(0,d)/12)} 歲；滿半歲以上加 1 歲）`}{const cs=S.goal==='cash';if(cs)S.n2=false;if(cs&&S.grace!=='R'){S.grace='R'}if(!cs&&S.grace==='R'){S.grace='0'}$('grace').value=S.grace;$('grace').style.display=cs?'none':'';document.querySelector('label[for=grace]').style.display=cs?'none':'';const o=$('grace').querySelector('option[value=R]');if(o)o.hidden=!cs}{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45);const k=S.accR;S.accR=0;UZ=uos(70);S.accR=k}if(!S.prodM){S.prod=bestProd()}{const e=$('prod');if(e)e.value=S.prod}
  document.body.dataset.mode=S.mode;
  const F=funds(),div=F.reduce((a,f)=>a+f.m,0),p=payAt(ENDY()),inv=P()*S.pct/100,pr=par(),M=maxY();
  if(S.yr>M)S.yr=M;
@@ -379,7 +379,7 @@ function update(){{const cs=S.goal==='cash';if(cs)S.n2=false;if(cs&&S.grace!=='R
  ['',2].forEach(k=>{const g=S['grace'+k],e=S['ext'+k];$('yrs'+k).parentNode.style.visibility=g==='R'?'hidden':'visible';$('extRow'+k).style.display=g==='R'?'':'none';$('extYBox'+k).style.visibility=e==='extend'?'visible':'hidden'});
  const lt=(L,i)=>{const g=lg(L),nm=S.n2?`第 ${i+1} 筆 ${wan(L.a)}：`:`${wan(L.a)}：`;if(L.g==='R')return nm+(L.gy?`寬限期 ${L.gy} 年每月繳息 <b>${ntd(lio(L,1))}</b>（利率 ${L.gr}%），之後每月 <b>${ntd(lio(L))}</b>（利率 ${L.r}%）；`:'')+(L.ext==='extend'?`${L.gy?'':`每月 <b>${ntd(lio(L))}</b>，`}只繳息到 ${S.age+lend(L)} 歲（第 ${lend(L)} 年），到期需償還本金。`:`${L.gy?'':`前 20 年每月只繳息 <b>${ntd(lio(L))}</b>，`}第 20 年需償還本金。`);return nm+(g?`前 ${g} 年每月只繳息 <b>${ntd(lio(L))}</b>，之後 ${L.n-g} 年每月 <b>${ntd(lpmt(L))}</b>。`:`每月 <b>${ntd(lpmt(L))}</b>（本利平均攤還，${L.n} 年）。`)};
  $('o_pmtN').innerHTML=LS().map(lt).join('<br>')+(S.n2||PH.length>1?'<br>合計：'+PH.map(x=>`${yr2(x.from,x.to)}每月 <b>${ntd(x.v)}</b>`).join('；')+'。':'')+(anyR()?'<br>回復型房貸多為浮動利率，滿 20 年能否延長依銀行審核，銀行也可能調整額度。':'')+(LS().some(L=>L.g!=='R'&&lg(L)>0)?'<br>寬限期能否申請依銀行與房貸規定。':'');
- document.querySelectorAll('#goalChips button').forEach(b=>b.classList.toggle('on',b.dataset.goal===(S.goal||'debt')));$('o_goalN').textContent=S.goal==='cash'?'20 年只繳利息：配息扣掉利息後，每月多一筆收入（適合退休長輩）；已帶入投資型保單 70%，到期還清後較有餘裕，可再調整':'本利攤還（可選寬限期）：配息幫忙繳房貸，再用分紅保單解約金提早還清';
+ document.querySelectorAll('#goalChips button').forEach(b=>b.classList.toggle('on',b.dataset.goal===(S.goal||'debt')));$('o_goalN').textContent=S.goal==='cash'?'20 年只繳利息：配息扣掉利息後，每月多一筆收入；已帶入投資型保單 70%，到期還清後較有餘裕，可再調整'+(S.age<55?'。回復型房貸多用在退休前後、想增加每月收入的規劃':''):'本利攤還（可選寬限期）：配息幫忙繳房貸，再用分紅保單解約金提早還清';
  $('o_old65').textContent=S.age>=65?'被保險人 65 歲以上，投保投資型保單需進行高齡客戶適合度評估，建議家人一同了解。':'';
  $('o_planN').textContent=S.hasOld?`可規劃資金 ${wan(P())}＝新貸款 ${wan(LOAN())} − 償還原貸 ${wan(OLD())}`:'';
  $('o_ba').innerHTML=S.hasOld?`<div class="ba"><div><h4>規劃前</h4><p>房貸餘額</p><b>${wan(OLD())}</b><p>每月還款</p><b>${ntd(oldPmt())}</b><p>約還剩 ${oldNt()}</p></div><div class="us"><h4>規劃後</h4><p>新貸款總額</p><b>${wan(LOAN())}</b><p>第 1 年每月還款</p><b>${ntd(p1)}</b><p>還清原貸後可規劃 ${wan(P())}</p></div></div><div class="note">${LOAN()<OLD()?`<b style="color:var(--red)">新貸款 ${wan(LOAN())} 不足以還清原本房貸 ${wan(OLD())}，還差 ${wan(OLD()-LOAN())}，請提高貸款金額。</b><br>`:''}增貸 ${wan(LOAN())} 會先還清原本房貸 ${wan(OLD())}，剩下的 ${wan(P())} 才拿來規劃。第 1 年每月房貸比原本${p1>=oldPmt()?'多':'少'} ${ntd(Math.abs(p1-oldPmt()))}。</div>`:'';
@@ -478,6 +478,7 @@ const DEFF=S.funds.map(f=>({...f}));
 try{const sv=JSON.parse(localStorage.getItem('planV8')||'null');if(sv&&sv.funds)Object.assign(S,sv)}catch(e){}
 S.funds=DEFF.map(d=>{const o=(S.funds||[]).find(x=>x.k===d.k)||{};return{...d,p:o.p??d.p}});
 S.yrM=false;S.prodM=false;
+if(!(+S.by>0)){const Y=new Date().getFullYear()-1911,Mo=new Date().getMonth()+1;S.by=Y-S.age;S.bm=Mo}
 $('resetBtn').addEventListener('click',()=>{window.__rst=1;try{localStorage.removeItem('planV8')}catch(x){}location.reload()});
 if(!(+S.extY>40))S.extY=90;if(!(+S.extY2>40))S.extY2=90;
 $('goalChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=b.dataset.goal;if(S.goal==='cash'){S.grace='R';S.ext='repay';S.pct=70}else{S.grace='0';S.pct=60}['grace','ext','pct'].forEach(k=>{$(k).value=S[k]});S.yrM=false;update();if(!window.__rst)try{localStorage.setItem('planV8',JSON.stringify(S))}catch(x){}});
@@ -492,7 +493,7 @@ fetch('par.json').then(r=>r.json()).then(d=>{PD=d;update()}).catch(()=>{});
 renderFunds();
 $('allocF').innerHTML=S.funds.map((f,i)=>`<div class="fa"><div><b>標的 ${esc(f.k[0])}</b><span data-fa="${i}"></span></div><input type="number" inputmode="numeric" aria-label="標的 ${esc(f.k[0])} 比例（%）" data-f="${i}" data-fk="p" value="${f.p}"></div>`).join('');
 $('allocF').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i].p=+t.value||0;update();if(!window.__rst)try{localStorage.setItem('planV8',JSON.stringify(S))}catch(e){}});
-['amt','age','sex','rate','yrs','ext','extY','rgy','rgr','amt2','rate2','yrs2','grace2','ext2','extY2','oldBal','oldRate','oldYrs','oldPay','pct','buy','sell','wr','acc','accR','accH','payy','prod','cvIn','grace','yr'].forEach(k=>{const el=$(k);el.value=(k==='oldPay'||k==='oldYrs')&&!+S[k]?'':S[k];el.addEventListener('input',()=>{S.yrM=k==='yr';if(k==='prod')S.prodM=true;S[k]=el.type==='number'||el.type==='range'?(+el.value||0):el.value;update();if(!window.__rst)try{localStorage.setItem('planV8',JSON.stringify(S))}catch(e){}})});
+['amt','by','bm','sex','rate','yrs','ext','extY','rgy','rgr','amt2','rate2','yrs2','grace2','ext2','extY2','oldBal','oldRate','oldYrs','oldPay','pct','buy','sell','wr','acc','accR','accH','payy','prod','cvIn','grace','yr'].forEach(k=>{const el=$(k);el.value=(k==='oldPay'||k==='oldYrs')&&!+S[k]?'':S[k];el.addEventListener('input',()=>{S.yrM=k==='yr';if(k==='prod')S.prodM=true;S[k]=el.type==='number'||el.type==='range'?(+el.value||0):el.value;update();if(!window.__rst)try{localStorage.setItem('planV8',JSON.stringify(S))}catch(e){}})});
 $('funds').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i][t.dataset.fk]=t.dataset.fk==='cur'?t.value:(+t.value||0);update()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode],button[data-go]');if(!b)return;if(b.dataset.mode){S.mode=b.dataset.mode;update();go(0)}else{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}});
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
