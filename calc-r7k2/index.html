@@ -390,7 +390,7 @@ $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來
  const w=[];if(inv>0&&inv<2e5)w.push('最低保險費 20 萬元');if(inv>6e7)w.push('累計最高保險費 6,000 萬元');if(S.age>80)w.push('被保險人投保年齡限 0～80 歲');$('o_uosWarn').textContent=w.length?'投保規則：'+w.join('、'):'';
  $('uosTbl').innerHTML='<tr><th>年度</th><th>年齡</th><th>基本保額</th><th>保險成本</th><th>年度末帳戶價值</th></tr>'+U.rows.map(r=>`<tr><td>${r.y}</td><td>${r.age}</td><td>${n(r.cov)}</td><td>${n(r.coi)}</td><td>${n(r.av)}</td></tr>`).join('');
  // step 6
- const Y=hy||S.yr,UY=U.rows[Math.min(Y,U.rows.length)-1],divY=U.dv0?div*UY.dv/U.dv0:div;
+ const Y=hy||(BL.length?BL[0].y:S.yr),UY=U.rows[Math.min(Y,U.rows.length)-1],divY=U.dv0?div*UY.dv/U.dv0:div;
  const U0=(()=>{const k=S.accR;S.accR=0;const u=uos(Math.max(Y,1));S.accR=k;return u})(),UY0=U0.rows[Math.min(Y,U0.rows.length)-1],val=UY0.av-UY0.sc;
  let tot=0;for(let k=1;k<=Y;k++)tot+=12*(payAt(k)-divAt(k));
  if(S.mode==='B'){
@@ -403,7 +403,7 @@ $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來
   ${S.hasOld?`<div class="stat dk"><small>和規劃前相比（原本每月 ${ntd(oldPmt())}，第 1 年扣掉配息後）</small><strong>每月${p1-divY>oldPmt()?'多付':'少付'} ${ntd(Math.abs(p1-divY-oldPmt()))}</strong></div>`:''}
   ${PH.filter(x=>x.from<=Y&&x.v).map(x=>{const d=x.v-divY;return`<div class="stat"><small>${PH.length>1?yr2(x.from,Math.min(x.to,Y)):`這 ${Y} 年間`}每月${d>0?'自付':'多出'}約</small><strong>${ntd(Math.abs(d))}</strong></div>`}).join('')}
   <div class="opt"><h3>維持原本的安排</h3>${HOUSE}<p>現在</p><p style="font-weight:400">${S.hasOld?`房貸餘額 ${wan(OLD())}，每月 ${ntd(oldPmt())}`:'沒有貸款的房子'}</p><div class="t">${Y} 年後</div>${HOUSE}<p>${S.hasOld?(oldN()<=Y?'原本房貸已繳完':`原本房貸還剩 ${wan(am(OLD(),+S.oldRate||0,(+S.oldYrs||0)*12)*0+(()=>{const r=(+S.oldRate||0)/1200,m=Y*12,pp=oldPmt();if(!r)return Math.max(0,OLD()-pp*m);const G=(1+r)**m;return Math.max(0,OLD()*G-pp*(G-1)/r)})())}`):'房子仍沒有貸款'}</p><p style="font-weight:400">${S.hasOld?'期間每月繼續繳房貸，沒有額外現金流':'維持原本的安排'}</p></div>
-  <div class="opt us"><h3>採用這份規劃</h3>${HOUSE}<p>預估 ${Y} 年後清償</p><p style="font-weight:400">這 ${Y} 年合計${tot>0?'自付':'多出'}約 <b>${wan(Math.abs(tot))}</b></p><div class="t">${Y} 年後</div>${HOUSE}<p>房貸已清償</p><p style="font-weight:400">還多一份每月配息收入</p><p class="big">預估每月 ${ntd(divY)}</p></div>
+  <div class="opt us"><h3>採用這份規劃</h3>${HOUSE}<p>${hy?`預估 ${Y} 年後清償`:`第 ${Y} 年需償還本金 ${wan(bal(Y))}`}</p><p style="font-weight:400">這 ${Y} 年合計${tot>0?'自付':'多出'}約 <b>${wan(Math.abs(tot))}</b></p><div class="t">${Y} 年後</div>${HOUSE}${hy?'<p>房貸已清償</p>':`<p>解約金約 ${wan(cv(Y))}，還差 ${wan(bal(Y)-fund(Y))}</p><p style="font-weight:400;color:var(--red)">差額需另外準備，才能還清房貸</p>`}<p style="font-weight:400">${hy?'還多一份每月配息收入':'投資型保單的每月配息仍會持續'}</p><p class="big">預估每月 ${ntd(divY)}</p></div>
   <div class="note">風險提醒：若配息減少、淨值下跌或匯率變動，自付金額可能增加、清償時點可能延後；房貸無論如何都需按月繳付。</div>`;
  }else{
   $('o_lead').textContent=`同樣一筆 ${wan(P())}，放著，或分成兩個用途。`;
