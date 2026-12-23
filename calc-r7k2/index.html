@@ -101,6 +101,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
     <div class="row2"><div><label for="rate">年利率（%）</label><input type="number" id="rate" step="0.01" inputmode="decimal"></div><div><label for="yrs">年期（年）</label><input type="number" id="yrs" inputmode="numeric"></div></div>
     <label for="grace">還款方式</label>
     <select id="grace"><option value="0">無寬限期（本利平均攤還）</option><option value="1">寬限期 1 年</option><option value="3">寬限期 3 年</option><option value="5">寬限期 5 年</option><option value="R">回復型房貸（20 年只繳息）</option></select>
+    <div class="row2" id="rgRow"><div><label for="rgy">寬限期</label><select id="rgy"><option value="0">無</option><option value="1">1 年</option><option value="2">2 年</option><option value="3">3 年</option></select></div><div id="rgrBox"><label for="rgr">寬限期利率（%）</label><input type="number" id="rgr" step="0.01" inputmode="decimal"></div></div>
     <div class="row2 extRow" id="extRow"><div><label for="ext">滿 20 年時</label><select id="ext"><option value="repay">繳回本金</option><option value="extend">延長只繳息</option></select></div><div class="extY" id="extYBox"><label for="extY">延長到幾歲（最高 90）</label><input type="number" id="extY" inputmode="numeric"></div></div>
   </div>
   <div class="loan" id="loanBox2"><h3>第 2 筆</h3>
@@ -276,7 +277,7 @@ footer a{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',wr:7.5,wrC:false,acc:8,accC:false,accR:5,accH:'110',grace:'0',save:false,goal:'debt',ext:'repay',extY:90,n2:false,amt2:300,rate2:2.8,yrs2:30,grace2:'0',ext2:'repay',extY2:90,hasOld:false,oldBal:300,oldRate:2.2,oldYrs:0,oldPay:0,cvIn:'',yr:12,step:1,
+const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',wr:7.5,wrC:false,acc:8,accC:false,accR:5,accH:'110',grace:'0',save:false,goal:'debt',ext:'repay',extY:90,rgy:'0',rgr:2.4,n2:false,amt2:300,rate2:2.8,yrs2:30,grace2:'0',ext2:'repay',extY2:90,hasOld:false,oldBal:300,oldRate:2.2,oldYrs:0,oldPay:0,cvIn:'',yr:12,step:1,
  funds:[{k:'JFP11',cur:'USD',nav:68.93,div:0.586,p:30},{k:'DSP5',cur:'USD',nav:7.7847,div:0.06,p:40},{k:'FRP4',cur:'USD',nav:9.45,div:0.067,p:30}]};
 const CVB=[305094,719256,755744,842239,1056244,1190067,1242255,1295000,1349000,1407000,1465000,1524000,1587000,1650000,1715000,1782000,1851000,1922000,1995000,2070000,2147000,2227000,2310000,2396000,2485000,2577000,2672000,2770000,2872000,2977000],CVBASE=1200000;
 const NAMES=['資金來源','條件','資金配置','投資型保單','分紅保單',null,'選擇'];
@@ -285,13 +286,13 @@ const wan=v=>(Math.round(v/1000)/10).toLocaleString('zh-TW',{minimumFractionDigi
 const n=v=>Math.round(v).toLocaleString('zh-TW');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const LS=()=>{const a=[{a:S.amt*1e4,r:+S.rate||0,n:Math.max(1,+S.yrs||1),g:S.grace,ext:S.ext,ey:Math.min(90,+S.extY||90)-S.age}];if(S.n2)a.push({a:S.amt2*1e4,r:+S.rate2||0,n:Math.max(1,+S.yrs2||1),g:S.grace2,ext:S.ext2,ey:Math.min(90,+S.extY2||90)-S.age});return a};
+const LS=()=>{const a=[{a:S.amt*1e4,r:+S.rate||0,n:Math.max(1,+S.yrs||1),g:S.grace,ext:S.ext,ey:Math.min(90,+S.extY||90)-S.age,gy:S.grace==='R'?(+S.rgy||0):0,gr:+S.rgr||0}];if(S.n2)a.push({a:S.amt2*1e4,r:+S.rate2||0,n:Math.max(1,+S.yrs2||1),g:S.grace2,ext:S.ext2,ey:Math.min(90,+S.extY2||90)-S.age});return a};
 const lg=L=>L.g==='R'?20:Math.min(+L.g||0,L.n-1);
 const lend=L=>L.g==='R'?(L.ext==='extend'?Math.max(21,L.ey):20):L.n;
-const lio=L=>L.a*L.r/1200;
+const lio=(L,y)=>L.a*((y&&L.gy&&y<=L.gy)?L.gr:L.r)/1200;
 const am=(a,rate,n)=>{const r=rate/1200;return n>0?(r?a*r/(1-(1+r)**-n):a/n):0};
 const lpmt=L=>L.g==='R'?lio(L):am(L.a,L.r,(L.n-lg(L))*12);
-const lpay=(L,y)=>y>lend(L)?0:(L.g==='R'||y<=lg(L))?lio(L):lpmt(L);
+const lpay=(L,y)=>y>lend(L)?0:(L.g==='R'||y<=lg(L))?lio(L,y):lpmt(L);
 const lbal=(L,y)=>{if(y>lend(L))return 0;const g=lg(L);if(L.g==='R'||y<=g)return L.a;const r=L.r/1200,m=(y-g)*12,p=lpmt(L);if(!r)return Math.max(0,L.a-p*m);const G=(1+r)**m;return Math.max(0,L.a*G-p*(G-1)/r)};
 const LOAN=()=>LS().reduce((t,L)=>t+L.a,0);
 const OLD=()=>S.hasOld?(+S.oldBal||0)*1e4:0;
@@ -365,15 +366,16 @@ const HOUSE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const CASH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/></svg>';
 
 function bestProd(){if(!PD||custom().length)return S.prod;const keep=S.prod;let best=null;for(const p of ['PFK','FPE']){S.prod=p;if(!parInfo())continue;const h=hitYear(),c=cv(h||15),sc=(h?1000-h:0)*1e9+c;if(!best||sc>best.sc)best={p,sc}}S.prod=keep;return best?best.p:keep}
-function update(){{const cs=S.goal==='cash';if(cs&&S.grace!=='R'){S.grace='R'}if(!cs&&S.grace==='R'){S.grace='0'}$('grace').value=S.grace;$('grace').style.display=cs?'none':'';document.querySelector('label[for=grace]').style.display=cs?'none':'';const o=$('grace').querySelector('option[value=R]');if(o)o.hidden=!cs}{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45);const k=S.accR;S.accR=0;UZ=uos(70);S.accR=k}if(!S.prodM){S.prod=bestProd()}{const e=$('prod');if(e)e.value=S.prod}
+function update(){{const cs=S.goal==='cash';if(cs)S.n2=false;if(cs&&S.grace!=='R'){S.grace='R'}if(!cs&&S.grace==='R'){S.grace='0'}$('grace').value=S.grace;$('grace').style.display=cs?'none':'';document.querySelector('label[for=grace]').style.display=cs?'none':'';const o=$('grace').querySelector('option[value=R]');if(o)o.hidden=!cs}{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45);const k=S.accR;S.accR=0;UZ=uos(70);S.accR=k}if(!S.prodM){S.prod=bestProd()}{const e=$('prod');if(e)e.value=S.prod}
  document.body.dataset.mode=S.mode;
  const F=funds(),div=F.reduce((a,f)=>a+f.m,0),p=payAt(ENDY()),inv=P()*S.pct/100,pr=par(),M=maxY();
  if(S.yr>M)S.yr=M;
  const p1=payAt(1),PH=phases(),BL=balloon(),yr2=(a,b)=>a===b?`第 ${a} 年`:`第 ${a}～${b} 年`;
  document.querySelectorAll('#nChips button').forEach(b=>b.classList.toggle('on',(b.dataset.n==='2')===!!S.n2));$('loanBox2').style.display=S.n2?'':'none';$('o_l1t').textContent=S.n2?'第 1 筆':'新貸款';
  $('hasOld').checked=!!S.hasOld;$('oldBox').style.display=S.hasOld?'':'none';$('o_oldN').textContent=!S.hasOld?'':(+S.oldPay>0?(oldN()===Infinity?'每月還款低於利息，請確認金額':`依每月還款推算，約還剩 ${oldNt()}`):(+S.oldYrs>0?`推算目前每月約 ${ntd(oldPmt())}（本利平均攤還）`:'請填每月還款或剩餘年數'));
+ {const cs=S.goal==='cash';$('rgRow').style.display=cs?'':'none';$('rgrBox').style.visibility=+S.rgy>0?'visible':'hidden';$('nChips').style.display=cs?'none':'';$('nChips').previousElementSibling.style.display=cs?'none':'';document.querySelector('label[for=rate]').textContent=cs?'回復型利率（%）':'年利率（%）'}
  ['',2].forEach(k=>{const g=S['grace'+k],e=S['ext'+k];$('yrs'+k).parentNode.style.visibility=g==='R'?'hidden':'visible';$('extRow'+k).style.display=g==='R'?'':'none';$('extYBox'+k).style.visibility=e==='extend'?'visible':'hidden'});
- const lt=(L,i)=>{const g=lg(L),nm=S.n2?`第 ${i+1} 筆 ${wan(L.a)}：`:`${wan(L.a)}：`;if(L.g==='R')return nm+(L.ext==='extend'?`只繳息到 ${S.age+lend(L)} 歲（第 ${lend(L)} 年），每月 <b>${ntd(lio(L))}</b>，到期需償還本金。`:`前 20 年每月只繳息 <b>${ntd(lio(L))}</b>，第 20 年需償還本金。`);return nm+(g?`前 ${g} 年每月只繳息 <b>${ntd(lio(L))}</b>，之後 ${L.n-g} 年每月 <b>${ntd(lpmt(L))}</b>。`:`每月 <b>${ntd(lpmt(L))}</b>（本利平均攤還，${L.n} 年）。`)};
+ const lt=(L,i)=>{const g=lg(L),nm=S.n2?`第 ${i+1} 筆 ${wan(L.a)}：`:`${wan(L.a)}：`;if(L.g==='R')return nm+(L.gy?`寬限期 ${L.gy} 年每月繳息 <b>${ntd(lio(L,1))}</b>（利率 ${L.gr}%），之後每月 <b>${ntd(lio(L))}</b>（利率 ${L.r}%）；`:'')+(L.ext==='extend'?`${L.gy?'':`每月 <b>${ntd(lio(L))}</b>，`}只繳息到 ${S.age+lend(L)} 歲（第 ${lend(L)} 年），到期需償還本金。`:`${L.gy?'':`前 20 年每月只繳息 <b>${ntd(lio(L))}</b>，`}第 20 年需償還本金。`);return nm+(g?`前 ${g} 年每月只繳息 <b>${ntd(lio(L))}</b>，之後 ${L.n-g} 年每月 <b>${ntd(lpmt(L))}</b>。`:`每月 <b>${ntd(lpmt(L))}</b>（本利平均攤還，${L.n} 年）。`)};
  $('o_pmtN').innerHTML=LS().map(lt).join('<br>')+(S.n2||PH.length>1?'<br>合計：'+PH.map(x=>`${yr2(x.from,x.to)}每月 <b>${ntd(x.v)}</b>`).join('；')+'。':'')+(anyR()?'<br>回復型房貸多為浮動利率，滿 20 年能否延長依銀行審核，銀行也可能調整額度。':'')+(LS().some(L=>L.g!=='R'&&lg(L)>0)?'<br>寬限期能否申請依銀行與房貸規定。':'');
  document.querySelectorAll('#goalChips button').forEach(b=>b.classList.toggle('on',b.dataset.goal===(S.goal||'debt')));$('o_goalN').textContent=S.goal==='cash'?'20 年只繳利息：配息扣掉利息後，每月多一筆收入（適合退休長輩）；已帶入投資型保單 80%，可再調整':'本利攤還（可選寬限期）：配息幫忙繳房貸，再用分紅保單解約金提早還清';
  $('o_old65').textContent=S.age>=65?'被保險人 65 歲以上，投保投資型保單需進行高齡客戶適合度評估，建議家人一同了解。':'';
@@ -487,7 +489,7 @@ fetch('par.json').then(r=>r.json()).then(d=>{PD=d;update()}).catch(()=>{});
 renderFunds();
 $('allocF').innerHTML=S.funds.map((f,i)=>`<div class="fa"><div><b>標的 ${esc(f.k[0])}</b><span data-fa="${i}"></span></div><input type="number" inputmode="numeric" aria-label="標的 ${esc(f.k[0])} 比例（%）" data-f="${i}" data-fk="p" value="${f.p}"></div>`).join('');
 $('allocF').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i].p=+t.value||0;update();try{localStorage.setItem('planV8',JSON.stringify(S))}catch(e){}});
-['amt','age','sex','rate','yrs','ext','extY','amt2','rate2','yrs2','grace2','ext2','extY2','oldBal','oldRate','oldYrs','oldPay','pct','buy','sell','wr','acc','accR','accH','payy','prod','cvIn','grace','yr'].forEach(k=>{const el=$(k);el.value=(k==='oldPay'||k==='oldYrs')&&!+S[k]?'':S[k];el.addEventListener('input',()=>{S.yrM=k==='yr';if(k==='prod')S.prodM=true;S[k]=el.type==='number'||el.type==='range'?(+el.value||0):el.value;update();try{localStorage.setItem('planV8',JSON.stringify(S))}catch(e){}})});
+['amt','age','sex','rate','yrs','ext','extY','rgy','rgr','amt2','rate2','yrs2','grace2','ext2','extY2','oldBal','oldRate','oldYrs','oldPay','pct','buy','sell','wr','acc','accR','accH','payy','prod','cvIn','grace','yr'].forEach(k=>{const el=$(k);el.value=(k==='oldPay'||k==='oldYrs')&&!+S[k]?'':S[k];el.addEventListener('input',()=>{S.yrM=k==='yr';if(k==='prod')S.prodM=true;S[k]=el.type==='number'||el.type==='range'?(+el.value||0):el.value;update();try{localStorage.setItem('planV8',JSON.stringify(S))}catch(e){}})});
 $('funds').addEventListener('input',e=>{const t=e.target,i=t.dataset.f;if(i==null)return;S.funds[i][t.dataset.fk]=t.dataset.fk==='cur'?t.value:(+t.value||0);update()});
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-mode],button[data-go]');if(!b)return;if(b.dataset.mode){S.mode=b.dataset.mode;update();go(0)}else{go(+b.dataset.go);window.scrollTo({top:0,behavior:'smooth'})}});
 const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
