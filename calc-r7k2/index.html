@@ -81,7 +81,7 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
 <section class="card step" data-s="1">
   <h2>先決定貸款的條件</h2>
   <label>規劃目標</label>
-  <div class="chips" id="goalChips"><button type="button" data-goal="debt">降低房貸壓力</button><button type="button" data-goal="cash">增加現金流</button></div>
+  <div class="chips" id="goalChips"><button type="button" data-goal="debt">提早還清貸款</button><button type="button" data-goal="cash">增加每月現金流</button></div>
   <p class="meta" id="o_goalN"></p>
   <div class="row2">
     <div><label for="age">保險年齡</label><input type="number" id="age" inputmode="numeric"></div>
@@ -375,7 +375,7 @@ function update(){{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45);co
  ['',2].forEach(k=>{const g=S['grace'+k],e=S['ext'+k];$('yrs'+k).parentNode.style.visibility=g==='R'?'hidden':'visible';$('extRow'+k).style.display=g==='R'?'':'none';$('extYBox'+k).style.visibility=e==='extend'?'visible':'hidden'});
  const lt=(L,i)=>{const g=lg(L),nm=S.n2?`第 ${i+1} 筆 ${wan(L.a)}：`:`${wan(L.a)}：`;if(L.g==='R')return nm+(L.ext==='extend'?`只繳息到 ${S.age+lend(L)} 歲（第 ${lend(L)} 年），每月 <b>${ntd(lio(L))}</b>，到期需償還本金。`:`前 20 年每月只繳息 <b>${ntd(lio(L))}</b>，第 20 年需償還本金。`);return nm+(g?`前 ${g} 年每月只繳息 <b>${ntd(lio(L))}</b>，之後 ${L.n-g} 年每月 <b>${ntd(lpmt(L))}</b>。`:`每月 <b>${ntd(lpmt(L))}</b>（本利平均攤還，${L.n} 年）。`)};
  $('o_pmtN').innerHTML=LS().map(lt).join('<br>')+(S.n2||PH.length>1?'<br>合計：'+PH.map(x=>`${yr2(x.from,x.to)}每月 <b>${ntd(x.v)}</b>`).join('；')+'。':'')+(anyR()?'<br>回復型房貸多為浮動利率，滿 20 年能否延長依銀行審核，銀行也可能調整額度。':'')+(LS().some(L=>L.g!=='R'&&lg(L)>0)?'<br>寬限期能否申請依銀行與房貸規定。':'');
- document.querySelectorAll('#goalChips button').forEach(b=>b.classList.toggle('on',b.dataset.goal===(S.goal||'debt')));$('o_goalN').textContent=S.goal==='cash'?'適合想每月多一筆收入的客戶（例如退休長輩）：已帶入回復型房貸、投資型保單 80%，可再自行調整':'適合想減輕每月房貸、並用解約金提早清償的客戶';
+ document.querySelectorAll('#goalChips button').forEach(b=>b.classList.toggle('on',b.dataset.goal===(S.goal||'debt')));$('o_goalN').textContent=S.goal==='cash'?'配息扣掉利息後，每月多一筆收入（適合退休長輩）；已帶入回復型房貸、投資型保單 80%，可再調整':'配息先幫忙繳房貸，再用分紅保單解約金提早還清貸款'+(S.hasOld?'；原本的房貸也會一起整合':'');
  $('o_old65').textContent=S.age>=65?'被保險人 65 歲以上，投保投資型保單需進行高齡客戶適合度評估，建議家人一同了解。':'';
  $('o_planN').textContent=S.hasOld?`可規劃資金 ${wan(P())}＝新貸款 ${wan(LOAN())} − 償還原貸 ${wan(OLD())}`:'';
  $('o_ba').innerHTML=S.hasOld?`<div class="ba"><div><h4>規劃前</h4><p>房貸餘額</p><b>${wan(OLD())}</b><p>每月還款</p><b>${ntd(oldPmt())}</b><p>約還剩 ${oldNt()}</p></div><div class="us"><h4>規劃後</h4><p>新貸款總額</p><b>${wan(LOAN())}</b><p>第 1 年每月還款</p><b>${ntd(p1)}</b><p>還清原貸後可規劃 ${wan(P())}</p></div></div><div class="note">${LOAN()<OLD()?`<b style="color:var(--red)">新貸款 ${wan(LOAN())} 不足以還清原本房貸 ${wan(OLD())}，還差 ${wan(OLD()-LOAN())}，請提高貸款金額。</b><br>`:''}增貸 ${wan(LOAN())} 會先還清原本房貸 ${wan(OLD())}，剩下的 ${wan(P())} 才拿來規劃。第 1 年每月房貸比原本${p1>=oldPmt()?'多':'少'} ${ntd(Math.abs(p1-oldPmt()))}。</div>`:'';
