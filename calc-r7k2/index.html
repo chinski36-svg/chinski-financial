@@ -64,6 +64,8 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
 .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.row3 label{font-size:14px}
 .ba{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}.ba div{background:var(--soft);border-radius:14px;padding:12px;text-align:center}.ba div.us{background:var(--hi);border:2px solid #c9dcf3}.ba h4{margin:0 0 6px;font-size:16px}.ba p{margin:2px 0;font-size:14px;color:var(--mut)}.ba b{display:block;font-size:20px;color:var(--ink)}
 @media(max-width:520px){.fund .row2{grid-template-columns:minmax(0,1fr)}}
+.mh{text-align:center;font-size:18px;margin:18px 0 4px}.plan{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px}.plan h4{margin:2px 0;text-align:center;font-size:16px}.plan p{font-size:14px;margin:8px 0 2px}
+.mat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}.mat div{background:var(--soft);border-radius:14px;padding:10px 6px;text-align:center}.mat span{display:inline-block;width:28px;height:28px;line-height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700}.mat p{margin:6px 0 2px;font-size:14px;color:var(--mut)}.mat b{font-size:19px}.mat .ok span{background:#3c8b5e}.mat .bad span{background:var(--red)}
 .step{display:none}.step.on{display:block}
 .pick{display:grid;gap:10px}
 .pick button{text-align:left;border:2px solid var(--line);background:var(--soft);border-radius:16px;padding:16px;cursor:pointer}
@@ -223,6 +225,7 @@ td.neg{color:var(--red)}
 <section class="card step" data-s="5">
   <h2 id="o_s5h">清償時點</h2>
   <p class="sub"><span class="onlyA">比較同一年「解約金」和「當初放進去的錢」</span><span class="onlyB" id="o_s5s">不用等解約金超過最初借款金額；要比較的是同一年「還剩多少貸款」</span></p>
+  <div id="s5main">
   <label for="yr">查看年度</label>
   <div class="yr"><input type="range" id="yr" min="1" max="20"><b id="o_yr"></b></div>
   <div class="stat"><small id="o_cmpL"></small><strong id="o_cmp"></strong></div>
@@ -233,6 +236,8 @@ td.neg{color:var(--red)}
   <svg id="chart" role="img" aria-label="逐年比較圖"></svg>
   <div class="lg"><span><i style="background:var(--navy)"></i><span id="o_lgA"></span></span><span><i style="background:var(--gold)"></i><span id="o_lgB">分紅保單預估解約金</span></span><span id="o_lgC"><i style="background:#3c8b5e"></i>保障金額</span></div>
   <div class="okn" id="o_hit"></div>
+  </div>
+  <div id="s5cash"></div>
   <details>
     <summary>完整年度試算</summary>
     <div class="scroll"><table id="tbl"></table></div>
@@ -299,6 +304,7 @@ const HZ=()=>{const b=balloon();return b.length?Math.min(ENDY(),b[0].y):ENDY()};
 const anyR=()=>LS().some(L=>L.g==='R');
 const payAt=y=>LS().reduce((t,L)=>t+lpay(L,y),0);
 const bal=y=>LS().reduce((t,L)=>t+lbal(L,y),0);
+const BL0=()=>balloon();
 const balloon=()=>LS().filter(L=>L.g==='R').map(L=>({y:lend(L),a:L.a})).sort((p,q)=>p.y-q.y);
 function phases(){const out=[];for(let y=1;y<=ENDY();y++){const v=Math.round(payAt(y));const l=out[out.length-1];if(l&&Math.abs(l.v-v)<2)l.to=y;else out.push({from:y,to:y,v})}return out}
 let UC=null,DIV0=0;
@@ -307,7 +313,12 @@ const saved=y=>{if(!S.save)return 0;let t=0;for(let k=1;k<=y;k++)t+=12*Math.max(
 let UZ=null;
 const avZ=y=>{if(!UZ)return 0;const r=UZ.rows[Math.min(y,UZ.rows.length)-1];return r.av-r.sc};
 const dthAt=y=>{if(!UZ)return 0;const r=UZ.rows[Math.min(y,UZ.rows.length)-1];return r.cov+(dw(y)||0)};
-const fund=y=>S.goal==='cash'?cv(y)+avZ(y):cv(y)+saved(y);
+const fund=y=>cv(y)+saved(y);
+function matPlan(){const E=BL0().length?BL0()[0].y:ENDY(),P0=bal(E),C=cv(E),r=UZ?UZ.rows[Math.min(E,UZ.rows.length)-1]:{ac:0,dv:0},wr=(+S.wr||0)/100;
+ const before=divAt(E)-payAt(E),need=Math.max(0,P0-C),fromInv=Math.min(need,r.ac+r.dv),takeDv=Math.max(0,fromInv-r.ac),dvLeft=r.dv-takeDv,after=dvLeft*wr/12;
+ let minD=Infinity;for(let y=2;y<=E;y++)minD=Math.min(minD,dthAt(y)-bal(y));
+ const ir=((LS().find(L=>L.g==='R')||{r:+S.rate||0}).r)/100,useC=Math.min(C,P0),X=wr>ir?(r.ac*wr+useC*ir)/(wr-ir):0,invB=Math.max(0,Math.min(X,r.ac+r.dv,P0-useC)),shortB=Math.max(0,P0-useC-invB),after1=(r.dv-Math.max(0,invB-r.ac))*wr/12-shortB*ir/12;
+ return{E,age:S.age+E,P0,C,useC,leftC:Math.max(0,C-P0),fromInv,short:need-fromInv,after,before,minD,d2:dthAt(Math.min(2,E)),invB,shortB,after1,same:shortB<1}}
 const custom=()=>S.cvIn.split(/[\s,，、]+/).map(x=>+x.replace(/[^\d.]/g,'')).filter(x=>x>0);
 const par=()=>P()*(100-S.pct)/100;
 let PD=null;
@@ -385,7 +396,8 @@ $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來
  {const h=hitYear();if(!S.yrM&&h)S.yr=h}
  const yr=$('yr');yr.max=M;yr.value=S.yr;$('o_yr').textContent='第 '+S.yr+' 年';
  const y=S.yr,C=fund(y),hy=hitYear();$('o_cv').textContent=wan(S.goal==='cash'?fund(y):cv(y));$('o_savB').style.display=S.save?'':'none';$('o_sav').textContent=wan(saved(y));$('o_lgB').textContent=S.save?'解約金＋累積存款':'分紅保單預估解約金';
- {const cs=S.goal==='cash';$('o_s5h').textContent=cs?'到期準備':'清償時點';$('o_s5s').textContent=cs?'看看兩張保單的價值，到期時能不能還上本金':'不用等解約金超過最初借款金額；要比較的是同一年「還剩多少貸款」';$('o_cvL').textContent=cs?'兩張保單價值合計（投資型＋分紅，不計投資報酬）':'分紅保單預估解約金（含最可能紅利）';$('o_dthB').style.display=cs?'':'none';$('o_dth').textContent=wan(dthAt(y));$('o_lgC').style.display=cs?'':'none';$('o_lgB').textContent=cs?'兩張保單價值合計':(S.save?'解約金＋累積存款':'分紅保單預估解約金')}
+ {const cs=S.goal==='cash';$('o_s5h').textContent=cs?'到期準備':'清償時點';$('o_s5s').textContent=cs?'到期時本金怎麼還、還完每月還能拿多少':'不用等解約金超過最初借款金額；要比較的是同一年「還剩多少貸款」';$('o_cvL').textContent=cs?'兩張保單價值合計（投資型＋分紅，不計投資報酬）':'分紅保單預估解約金（含最可能紅利）';$('o_dthB').style.display='none';$('s5main').style.display=cs?'none':'';$('s5cash').style.display=cs?'':'none';$('tbl').parentNode.parentNode.style.display=cs?'none':'';if(cs){const m=matPlan(),row=(a,b,c)=>`<div class="mat"><div><span>①</span><p>分紅保單解約</p><b>${wan(a)}</b></div><div><span>②</span><p>投資型部分提領</p><b>${wan(b)}</b></div><div class="${c>1?'bad':'ok'}"><span>${c>1?'！':'✓'}</span><p>${c>1?'剩下本金':'房貸還清'}</p><b>${c>1?wan(c):''}</b></div></div>`;
+ $('s5cash').innerHTML=`<div class="stat"><small>第 ${m.E} 年（${m.age} 歲）到期，要還的本金</small><strong>${wan(m.P0)}</strong><small>到期前，每月實拿（配息扣掉利息）約 ${ntd(m.before)}</small></div>`+(m.same?`<h3 class="mh">到期時這樣還</h3>${row(m.useC,m.fromInv,0)}<div class="stat dk"><small>還清房貸後，每月配息</small><strong>${ntd(m.after)}</strong><small>${m.after>=m.before-50?'跟到期前的感覺一樣，甚至更多':'會比到期前少一些'}</small></div>`:`<h3 class="mh">到期時有兩種做法</h3><div class="plan"><h4>做法一：每月感覺不變</h4>${row(m.useC,m.invB,m.shortB)}<p>每月實拿維持約 <b>${ntd(m.after1)}</b>（配息扣掉剩下本金的利息）。剩下的 ${wan(m.shortB)} ${m.age<90?'繼續只繳息（延長房貸，最高約到 90 歲），或':''}留待身故時以保險金清償。</p></div><div class="plan"><h4>做法二：一次還清</h4>${row(m.useC,m.fromInv,m.short)}<p>${m.short>1?`還差 ${wan(m.short)} 需另外準備。`:''}還清後每月配息約 <b>${ntd(m.after)}</b>。</p></div>`)+`<div class="note">${m.minD>=0?`萬一期間身故：第 2 年起保險金都足以先還清房貸（例如第 2 年約 ${wan(m.d2)}），房子留給家人。`:`萬一期間身故：保險金大多可先還清房貸，房子留給家人（實際以建議書為準）。`}</div>`}$('o_dth').textContent=wan(dthAt(y));$('o_lgC').style.display=cs?'':'none';$('o_lgB').textContent=cs?'兩張保單價值合計':(S.save?'解約金＋累積存款':'分紅保單預估解約金')}
  if(S.mode==='B'){const b=bal(y),d=C-b;$('o_cmpL').textContent='當年貸款餘額';$('o_cmp').textContent=wan(b);$('o_diffL').textContent=d>=0?(S.save?'清償後剩餘（解約金＋存款－貸款餘額）':'清償後分紅保單餘額（解約金減去貸款餘額）'):(S.save?'距離清償還差（解約金＋存款－貸款餘額）':'距離清償還差（解約金減去貸款餘額）');$('o_diff').textContent=wan(Math.abs(d));$('o_lgA').textContent='貸款餘額';
   if(S.goal==='cash'){const E=BL.length?BL[0].y:ENDY();$('o_diffL').textContent=d>=0?'還本後剩餘（保單價值合計減去貸款）':'到期還差（保單價值合計減去貸款）';$('o_hit').textContent=hy?`第 ${hy} 年起，兩張保單價值合計已足以償還貸款本金。`:`第 ${E} 年到期時，保單價值合計還差 ${wan(bal(E)-fund(E))}，可延長房貸或搭配其他方式處理。`;$('o_hit').textContent+=` 若期間發生身故，第 ${y} 年的保障金額約 ${wan(dthAt(y))}，可用來償還房貸，房子留給家人。`}else $('o_hit').textContent=hy?`第 ${hy} 年，${S.save?'分紅保單解約金加上累積存款':'分紅保單預估解約金'}足以清償當時貸款餘額。`:(BL.length?`第 ${BL[0].y} 年需償還本金，解約金還差 ${wan(bal(BL[0].y)-fund(BL[0].y))}。`:`試算期間內，解約金尚未超過貸款餘額。`);
   if(S.goal==='cash')$('tbl').innerHTML='<tr><th>年度</th><th>年齡</th><th>貸款餘額</th><th>保單價值合計</th><th>保障金額</th></tr>'+Array.from({length:M},(_,i)=>`<tr><td>${i+1}</td><td>${S.age+i+1}</td><td>${n(bal(i+1))}</td><td>${n(fund(i+1))}</td><td>${n(dthAt(i+1))}</td></tr>`).join('');else $('tbl').innerHTML='<tr><th>年度</th><th>貸款餘額</th><th>預估解約金</th>'+(S.save?'<th>累積存款</th>':'')+'<th>清償差額</th></tr>'+Array.from({length:M},(_,i)=>{const b=bal(i+1),v=fund(i+1);return`<tr><td>${i+1}</td><td>${n(b)}</td><td>${n(cv(i+1))}</td>${S.save?`<td>${n(saved(i+1))}</td>`:''}<td class="${v-b<0?'neg':''}">${n(v-b)}</td></tr>`}).join('');
@@ -411,7 +423,7 @@ $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來
   <div class="stat"><small>${YC} 年合計${tc>0?'多出':'自付'}</small><strong>${wan(Math.abs(tc))}</strong></div>
   <div class="stat"><small>第 ${YC} 年留下的投資型保單資產（依目前淨值、不計投資報酬）</small><strong>${wan(vc)}</strong></div>
   <div class="stat"><small>第 ${YC} 年分紅保單預估解約金</small><strong>${wan(cvY)}</strong></div>
-  ${BL.length?`<div class="note"><b>第 ${YC} 年到期時，本金 ${wan(pr0)} 可以這樣處理（屆時兩張保單合計約 ${wan(vc+cvY)}${vc+cvY>=pr0?'，足以償還本金':''}）：</b><br>① 延長回復型房貸，最高約可延長到 90 歲（依銀行審核）<br>② 用分紅保單解約金償還，不足部分可搭配投資型保單部分提領（預估約 ${wan(cvY)}${cvY<pr0?`，還差 ${wan(pr0-cvY)}`:'，足以償還'}）<br>③ 分紅保單保單借款（利率通常較房貸高，借款加利息超過保單價值時保單可能停效）<br>④ 不提前償還，留待身故時以保險金或遺產清償，房子留給家人${(()=>{const d=dw(YC),u=Uc.cov;return `<br>　若第 ${YC} 年（${S.age+YC} 歲）身故，預估身故保險金：投資型約 ${wan(u)}${d!=null?`＋分紅約 ${wan(d)}＝合計約 <b>${wan(u+d)}</b>`:''}，房貸本金 ${wan(pr0)}`})()}</div>`:''}
+  ${BL.length?`<div class="note"><b>第 ${YC} 年到期時，本金 ${wan(pr0)} 可以這樣處理（屆時兩張保單合計約 ${wan(vc+cvY)}${vc+cvY>=pr0?'，足以償還本金':''}）：</b><br>① 延長回復型房貸，最高約可延長到 90 歲（依銀行審核）<br>② ${(()=>{const m=matPlan();return m.same?`分紅保單解約約 ${wan(m.useC)}＋投資型部分提領約 ${wan(m.fromInv)}，還清後每月配息約 ${ntd(m.after)}`:`分紅保單解約＋投資型部分提領：要維持每月約 ${ntd(m.before)}，可先還 ${wan(m.P0-m.shortB)}，剩 ${wan(m.shortB)} 延長或留待身故清償；若一次還清，之後每月配息約 ${ntd(m.after)}`})()}<br>③ 分紅保單保單借款（利率通常較房貸高，借款加利息超過保單價值時保單可能停效）<br>④ 不提前償還，留待身故時以保險金或遺產清償，房子留給家人${(()=>{const d=dw(YC),u=Uc.cov;return `<br>　若第 ${YC} 年（${S.age+YC} 歲）身故，預估身故保險金：投資型約 ${wan(u)}${d!=null?`＋分紅約 ${wan(d)}＝合計約 <b>${wan(u+d)}</b>`:''}，房貸本金 ${wan(pr0)}`})()}</div>`:''}
   <details><summary>各年度身故保險金預估</summary><div class="scroll"><table><tr><th>年度</th><th>年齡</th><th>投資型</th><th>分紅</th><th>合計</th><th>貸款餘額</th></tr>${Array.from({length:Math.min(ENDY(),U0.rows.length)},(_,i)=>{const y=i+1,u=U0.rows[i].cov,d=dw(y);return `<tr><td>${y}</td><td>${S.age+y}</td><td>${n(u)}</td><td>${d!=null?n(d):'—'}</td><td>${n(u+(d||0))}</td><td>${n(bal(y))}</td></tr>`}).join('')}</table></div><p class="meta" style="text-align:left">投資型為基本保額與帳戶價值取高者（依目前淨值、不計投資報酬）；分紅含最可能紅利，非保證。實際以保單條款與建議書為準。</p></details>
   <div class="opt"><h3>維持原本的安排</h3>${HOUSE}<p>現在</p><p style="font-weight:400">${S.hasOld?`房貸餘額 ${wan(OLD())}，每月 ${ntd(oldPmt())}`:'沒有貸款的房子'}</p><div class="t">每個月</div>${CASH}<p>${S.hasOld?`繼續繳房貸 ${ntd(oldPmt())}`:'沒有額外的收入'}</p></div>
   <div class="opt us"><h3>採用這份規劃</h3>${HOUSE}<p>房子繼續住</p><p style="font-weight:400">${anyR()?(()=>{const R=LS().find(L=>L.g==='R');return R.ext==='extend'?`只繳利息到 ${S.age+lend(R)} 歲`:'前 20 年只繳利息'})():'按月繳房貸'}</p><div class="t">每個月</div>${CASH}<p>配息扣掉房貸後</p><p class="big">預估${m1>0?'多出':'自付'} ${ntd(Math.abs(m1))}</p></div>
