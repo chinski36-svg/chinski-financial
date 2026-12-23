@@ -586,10 +586,10 @@ td.neg{color:var(--red)}
 (function(){
 var $=function(id){return document.getElementById(id)};
 var DEF={who:'L',age:35,sex:'女',
- lb:{w:45800,y:30,a:65,ym:'start',cut:1},st:23,od:{on:0,y:10,w:60000,got:0},lp:{b:50,w:50000,s:0,g:2,r:3,mode:'simple',take:'lump'},g:{b:45000,y:30,a:65},f:{m:0,a:65,u:0,w:29500,y:15,la:65,s:0},ag:{y:30,amt:15000,r:10},hw:{y:30},mig11:0,mig12:0,pre:{l:0,m:0},m:{b:40000,y:20,k:'O'},
+ lb:{w:45800,y:30,a:65,ym:'start',cut:1},st:23,od:{on:0,y:10,w:60000,got:0},lp:{b:50,w:50000,s:0,g:2,r:3,mode:'simple',take:'lump',y:'5'},g:{b:45000,y:30,a:65},f:{m:0,a:65,u:0,w:29500,y:15,la:65,s:0},ag:{y:30,amt:15000,r:10},hw:{y:30},mig11:0,mig12:0,pre:{l:0,m:0,y:'5'},m:{b:40000,y:20,k:'O'},
  lvl:1,items:[18000,8000,6000,10000,8000],ret:65,end:90,inf:2,
  u:{amt:200,yp:9,f:[{k:'DSP5',nav:7.7847,div:0.06,p:40},{k:'JFP11',nav:68.93,div:0.586,p:30},{k:'FRP4',nav:9.45,div:0.067,p:30}]},
- mode:'simple',share:50,ex:0,exTo:'n',ag0:50,cs0:100,risk:{DSP5:1,JFP11:1,FRP4:0,UNDA:1},n:{ty:'auto',S:200,r:5,after:'keep',Sm:'auto',split:'min',post:'div',c0:50,cs:25},pf:{code:'PF65',pay:6,auto:1},buy:33.211,sell:33.051,yr:65,step:0,mig13:0,mig14:0};
+ mode:'simple',share:50,ex:0,exTo:'n',ag0:50,cs0:100,risk:{DSP5:1,JFP11:1,FRP4:0,UNDA:1},n:{ty:'auto',S:200,r:5,after:'keep',Sm:'auto',split:'min',post:'div',c0:50,cs:25},pf:{code:'PF65',pay:6,auto:1},buy:33.211,sell:33.051,yr:65,step:0,mig13:0,mig14:0,mig15:0};
 var S=JSON.parse(JSON.stringify(DEF));
 try{var sv=JSON.parse(localStorage.getItem('retireV10')||'null');if(sv){for(var k in DEF){if(sv[k]!=null){S[k]=(typeof DEF[k]==='object'&&!Array.isArray(DEF[k]))?Object.assign({},DEF[k],sv[k]):sv[k]}}}}catch(e){}
 S.ex=0;S.exAuto=0;
@@ -598,7 +598,7 @@ S.mode='simple';
 if(!S.mig12){['who','age','sex','st','ret','end','inf','items','lvl'].forEach(function(k){S[k]=JSON.parse(JSON.stringify(DEF[k]))});S.lb=JSON.parse(JSON.stringify(DEF.lb));S.lp=JSON.parse(JSON.stringify(DEF.lp));S.u.amt=DEF.u.amt;S.u.no=0;S.pre={l:0,m:0};S.ex=0;S.exAuto=0;S.pf.auto=1;S.yr=DEF.ret;S.step=0;S.mig12=1}
 if(!S.mig13){S.ret=65;S.yr=65;S.end=DEF.end;S.n.r=5;S.exTo='n';S.pf={code:'PF65',pay:6,auto:1};S.mig13=1}
 S.exTo='n';
-if(!S.mig14){S.u.yp=9;S.mig14=1}
+if(!S.mig15){S.lp.take='lump';S.lp.y='5';S.mig15=1}if(!S.mig14){S.u.yp=9;S.mig14=1}
 if(S.u.no==null){S.u.no=(+S.u.amt>0)?0:1;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}
 function yOf(o){var v=o&&o.y;return (v==='c'?Math.max(0,+o.yc||0):(+v||5))/100}function lpY(){return yOf(S.lp)}function preY(){return yOf(S.pre)}
 function preAt(a){var p=S.pre||{};return a>=S.ret?((+p.l||0)*1e4*preY()+(+p.m||0)*12):0}
