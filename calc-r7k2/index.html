@@ -170,7 +170,6 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
     <div class="stat dk"><small id="o_gapL"></small><strong id="o_gap"></strong></div>
     <div id="o_after"></div>
   </div>
-  <div class="stat"><small>預估第 15 年每月配息（假設淨值與配息率不變，已扣除保險成本）</small><strong id="o_div15"></strong></div>
   <div class="note"><span class="onlyB" id="o_flow">配息先支付房貸，多出的部分當月用掉；不足部分由您自付。</span>配息及淨值都會變動，配息可能來自本金，非保證收益。</div>
   <details class="adv"><summary>調整假設（匯率）</summary>
   <div class="row2">
@@ -385,7 +384,7 @@ $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來
   $('tbl').innerHTML='<tr><th>年度</th><th>預估解約金</th><th>與本金差額</th><th>累計配息</th></tr>'+Array.from({length:M},(_,i)=>{const v=cv(i+1);return`<tr><td>${i+1}</td><td>${n(v)}</td><td class="${v-pr<0?'neg':''}">${n(v-pr)}</td><td>${n(div*12*(i+1))}</td></tr>`}).join('');
  }
  const U=uos(Math.max(M,30)),u1=U.rows[0],cm=covMin();
- {const r=U.rows[14];$('o_div15').textContent=r&&U.dv0?ntd(div*r.dv/U.dv0):'—'}
+ 
  $('o_cov').textContent=wan(cm);$('o_covM').textContent=`保費的 ${mult(S.age).toFixed(2).replace(/\.?0+$/,'')} 倍（${S.age} 歲）`;$('o_coi1').textContent=ntd(u1.coi);
  $('o_uosNote').textContent=`保費費用 ${S.fee}%（一般件：200 萬以下 5%、200～500 萬 4%、500～1,000 萬 3%、1,000 萬以上 2%）＝${ntd(inv*S.fee/100)}；解約費用第 1 年 2%、第 2 年 1%、第 3 年起 0%`;
  const w=[];if(inv>0&&inv<2e5)w.push('最低保險費 20 萬元');if(inv>6e7)w.push('累計最高保險費 6,000 萬元');if(S.age>80)w.push('被保險人投保年齡限 0～80 歲');$('o_uosWarn').textContent=w.length?'投保規則：'+w.join('、'):'';
