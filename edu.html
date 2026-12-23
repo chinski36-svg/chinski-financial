@@ -322,20 +322,8 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
 <section class="card step" data-s="2">
   <div class="kick">第 3 步</div>
   <h2>總共需要多少？</h2>
-  <div class="row2">
-    <div class="big"><small>今天的錢</small><strong id="o_today"></strong></div>
-    <div class="big"><small>加上學費上漲，未來要準備</small><strong id="o_fut"></strong></div>
-  </div>
-  <div class="chartBox">
-    <h3>哪一年要用多少錢？</h3>
-    <div class="legend" id="o_leg"></div>
-    <div id="o_chart"></div>
-    <div class="peak" id="o_peak"></div>
-  </div>
-  <details class="fold">
-    <summary>每個階段的費用明細</summary>
-    <table class="tbl" id="o_stg"></table>
-  </details>
+  <div class="big"><small>孩子 18 歲時要準備好</small><strong id="o_need18"></strong><em id="o_needE"></em></div>
+  <p class="why">從明年到讀完書，全部教育費約 <b id="o_fut"></b>（用今天的物價算約 <span id="o_today"></span>）<span id="o_allNote"></span></p>
   <span class="lb">這筆教育金要支付</span>
   <div class="seg" id="scSeg"><button data-v="big">大學以後＋遊學<small>高中以前用每月收入付</small></button><button data-v="all">明年起全部<small>幼兒園到研究所</small></button></div>
   <span class="lb">想先準備幾成？</span>
@@ -346,6 +334,16 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
     <button data-v="c"><strong id="pctCus">自填</strong><span>自己輸入</span></button>
   </div>
   <div id="pctBox"><label for="pctC">準備幾 %</label><div class="unit"><input type="number" id="pctC" inputmode="numeric" data-k="pctC"><span>%</span></div></div>
+  <div class="chartBox">
+    <h3>哪一年要用多少錢？</h3>
+    <div class="legend" id="o_leg"></div>
+    <div id="o_chart"></div>
+    <div class="peak" id="o_peak"></div>
+  </div>
+  <details class="fold">
+    <summary>每個階段的費用明細</summary>
+    <table class="tbl" id="o_stg"></table>
+  </details>
   <details class="fold">
     <summary>調整假設：學費每年漲多少</summary>
     <div class="row2" style="margin-top:6px">
@@ -717,7 +715,10 @@ function update(){
  if(la&&la.P>0){lsh=S.lump==='dep'?lt:S.lump==='PFK'?(la.bad?lt:'一次繳約 <b>US$ '+fmt(la.usd)+'</b>・孩子 18 歲時約 <b>'+wan(la.mid)+'</b>（中分紅）'):S.lump==='P3'?(la.bad?lt:'每年繳約 <b>US$ '+fmt(la.usd)+'</b> × 3 年・孩子 18 歲時約 <b>'+wan(la.mid)+'</b>（中分紅）'):'每月配息約 <b>'+yuan(la.div)+'</b>（非保證）・本金 18 歲時約 <b>'+wan(la.v18)+'</b>'}
  $('lumpOut').innerHTML=lsh+(S.lump!=='dep'&&la&&!la.bad?'<details style="text-align:left;margin-top:6px"><summary style="color:var(--acc);font-weight:700">看細節</summary><div style="text-align:center;margin-top:4px">'+lt+'</div>'+(S.n>1&&so?'<div class="kres">'+so+'</div>':'')+'</details>':(S.n>1&&so?'<div class="kres" style="text-align:left">'+so+'</div>':''));
  monthly(R);tools(R);summary(R);
- var lv='';if(S.step>=1&&S.step<=4){lv='未來要準備約 <b>'+wan(NEEDV.fut)+'</b>';if(S.step>=3){if(R.T)lv+='　｜　'+(S.tool==='UNDA'?'每月約 <b>'+yuan(R.T.mon)+'</b>':'年繳約 <b>US$ '+fmt(R.T.usd)+'</b>');else lv+='　｜　每月存 <b>'+yuan(R.X)+'</b>'}}
+ var preF=0;for(var qi=0;qi<S.n;qi++){costs(qi).forEach(function(it){if(inScope(it)&&it.a<18)preF+=it.fv*pctv()/100})}
+ $('o_need18').textContent=wan(R.need);$('o_needE').innerHTML=(S.scope==='all'?'明年起全部':'大學以後＋遊學')+'・準備 '+(pctv()%10===0?pctv()/10+' 成':pctv()+'%')+(S.n>1?'・各孩子 18 歲時合計':'')+(S.scope==='all'&&preF>0?'<br>另外 18 歲前要從教育金支付約 '+wan(preF):'');
+ $('o_allNote').textContent=S.scope==='all'?'。':'。高中以前的部分用每月收入付，所以上面只算大學以後要先存起來的。';
+ var lv='';if(S.step>=1&&S.step<=4){lv='18 歲時要準備好 <b>'+wan(R.need)+'</b>';if(S.step>=3){if(R.T)lv+='　｜　'+(S.tool==='UNDA'?'每月約 <b>'+yuan(R.T.mon)+'</b>':'年繳約 <b>US$ '+fmt(R.T.usd)+'</b>');else lv+='　｜　'+(R.X>0?'每月存 <b>'+yuan(R.X)+'</b>':'<b>已有的準備已足夠</b>')}}
  $('live').innerHTML=lv;$('live').style.display=lv?'':'none';
  dots();save();
 }
@@ -767,12 +768,13 @@ function chart(years,minY,maxY){
 function monthly(R){
  if(R.T){$('o_waitB').style.display='none';$('usdBox').style.display='none';return}
  var E=num(S.mon);
- $('o_mon').textContent=yuan(R.X);
- $('o_monE').innerHTML=E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）';
+ var enough=R.X<=0;
+ $('o_mon').textContent=enough?(R.need>0?'不用另外存':'沒有要準備的費用'):yuan(R.X);
+ $('o_monE').innerHTML=enough&&R.need>0?'已有的準備到 18 歲時約 <b style="color:var(--deep)">'+wan(R.noY)+'</b>，已超過需要的 '+wan(R.need)+'，目前的準備已經夠了':E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）';
  var h='';
  for(var i=0;i<R.kids.length;i++){var k=R.kids[i];
-  h+='<div><span>'+kname(i)+' 18 歲（'+k.yr18+' 年）準備好 <b>'+wan(k.Y)+'</b></span><span>每月 '+fmt(k.C)+'</span></div>'}
- if(R.kids.length>1)h+='<p class="why" style="text-align:left">每月金額不一樣，是因為離 18 歲的時間長短不同；時間越短，每月就要多存一點。每個孩子都會準備到自己讀書要用的錢。</p>';
+  h+='<div><span>'+kname(i)+' 18 歲（'+k.yr18+' 年）準備好 <b>'+wan(k.Y)+'</b></span><span>'+(k.C>0?'每月 '+fmt(k.C):'已足夠')+'</span></div>'}
+ if(R.kids.length>1&&!enough)h+='<p class="why" style="text-align:left">每月金額不一樣，是因為離 18 歲的時間長短不同；時間越短，每月就要多存一點。每個孩子都會準備到自己讀書要用的錢。</p>';
  h+='<p class="why" style="text-align:left">自己存不含壽險：存多少，萬一發生事情，家人就拿到多少。</p>';
  $('o_kres').innerHTML=R.kids.length>1?h:'<div><span>每月存到</span><b>'+R.kids[0].yr18+' 年（孩子 18 歲）</b></div>'+h;
  // 晚開始
@@ -963,18 +965,19 @@ function summary(R){
    h+='<div class="dl"><div>'+L+'</div><i>➜</i><div>'+Rt+'</div></div>';
    if(o.tgt>0&&!o.bad&&!o.child){var dbt=o.parts.map(function(x){return '萬一'+x.who+'發生事情，'+(S.tool==='UNDA'?'家人可領約 <b>'+wan(x.z.Sv)+'</b>':'繳完後保證約 <b>'+wan(x.dbM)+'</b>、孩子 18 歲時預估約 <b>'+wan(x.db18)+'</b>')}).join('<br>');h+='<p class="tot">'+dbt+'</p>'}
    if(o.pre>0)h+='<p class="tot">18 歲前的費用另外每月約 <b>'+yuan(o.pre)+'</b></p>';
-  }else h+='<div class="dl"><div><small>現在每月存</small><strong>'+yuan(k.C)+'</strong></div><i>➜</i><div><small>'+who+'準備好</small><strong class="up">'+wan(k.Y)+'</strong></div></div>'}
- if(S.n>1)h+='<p class="why">每個孩子要存的金額不一樣，是因為離 18 歲的時間長短不同；每個孩子都會準備到自己讀書要用的錢。</p>';
+  }else h+='<div class="dl"><div>'+(k.C>0?'<small>現在每月存</small><strong>'+yuan(k.C)+'</strong>':'<small>已有的準備</small><strong>已足夠</strong>')+'</div><i>➜</i><div><small>'+who+'準備好</small><strong class="up">'+wan(k.Y)+'</strong></div></div>'}
+ if(S.n>1&&!(T?T.kids.every(function(o){return o.tgt<=0}):R.X<=0))h+='<p class="why">每個孩子要存的金額不一樣，是因為離 18 歲的時間長短不同；每個孩子都會準備到自己讀書要用的錢。</p>';
  if(T)h='<div class="key" style="margin-top:10px">同樣是幫孩子存的錢，換一個地方放，一樣有機會成長，還多了一份保障。萬一爸媽發生事情，孩子的教育金還在，能更安心地陪孩子長大。</div>'+h;
  $('o_dl').innerHTML=h;
  if(T){$('o_tot').innerHTML=S.n>1?'全家合計'+(S.tool==='UNDA'?'每月 <b>'+yuan(T.mon)+'</b>':'年繳 <b>US$ '+fmt(T.usd)+'</b>（約 '+yuan(T.nt)+'）'):''}else
  $('o_tot').innerHTML=(S.n>1?'全家合計每月 <b>'+yuan(R.X)+'</b>':'')+(E>0?(S.n>1?'，':'')+'已在存 '+yuan(E)+'，'+(R.X>E?'還要多存 <b>'+yuan(R.X-E)+'</b>':'目前已足夠'):'');
  var hasY=T?yT:R.Y,needL=pctv()<100?'目標 '+pctv()+'%':'需要',needV=T?T.kids.reduce(function(a,o){return a+o.need18},0):R.need;
+ var allOk=T?T.kids.every(function(o){return o.tgt<=0}):R.X<=0;
  var mx=Math.max(needV,hasY,R.noY,1);
  function bar(cls,lab,v){var w=Math.max(v>0?3:0,Math.min(100,v/mx*100));return '<div class="bar '+cls+'"><span class="bl">'+lab+'</span><div class="bt"><i style="width:'+w.toFixed(1)+'%"></i></div><b>'+wan(v)+'</b></div>'}
  $('o_bars').innerHTML='<div class="bh">18 歲時，大學以後的費用準備了多少？<span>'+(S.n>1?'（各自 18 歲時合計）':'')+'</span></div>'+
-  bar('n',needL,needV)+bar('a','沒準備',R.noY)+bar('b','有準備',hasY)+
-  '<p style="font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0">「沒準備」是只靠目前已有的存款與保單；「有準備」是'+(T?(S.tool==='UNDA'?'用台幣投資型保單每月存 '+yuan(T.mon)+'（假設報酬 '+uRv()+'%）':'用美金分紅保單年繳 US$ '+fmt(T.usd)+'（中分紅）')+'，皆非保證':'每月存 '+yuan(R.X))+'。'+(pctv()<100?'目標是大學以後費用的 '+pctv()+'%。':'')+'</p>';
+  bar('n',needL,needV)+bar('a','靠現有的',R.noY)+(allOk?'':bar('b','加上每月存',hasY))+
+  '<p style="font-size:13px;color:var(--mut);text-align:center;margin:8px 0 0">'+(allOk?'目前已有的存款與保單，到 18 歲時已經夠用，不用另外每月存。':'「靠現有的」是只靠目前已有的存款與保單；「加上每月存」是'+(T?(S.tool==='UNDA'?'用台幣投資型保單每月存 '+yuan(T.mon)+'（假設報酬 '+uRv()+'%）':'用美金分紅保單年繳 US$ '+fmt(T.usd)+'（中分紅）')+'，皆非保證':'每月存 '+yuan(R.X))+'。')+(pctv()<100?'目標是大學以後費用的 '+pctv()+'%。':'')+'</p>';
  $('o_assume').innerHTML='試算假設：'+(T?(S.tool==='UNDA'?'台幣投資型保單假設投資報酬率 '+uRv()+'%（非保證，可能為負）；':'美金分紅保單以中分紅（假設 5.5%）估算，紅利非保證；')+'已存的錢以定存 ':'報酬率每年 ')+rate()+'%、國內學費每年漲 '+S.gD+'%、國外 '+S.gA+'%，皆為假設值，非保證；匯率以臺灣銀行 2026/12/15 牌告換算，會變動。本試算僅供參考，實際費用依學校公告為準。';
 }
 
