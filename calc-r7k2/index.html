@@ -78,6 +78,9 @@ input[type=range]{width:100%;accent-color:var(--navy);height:36px}
 
 <section class="card step" data-s="1">
   <h2>先決定貸款的條件</h2>
+  <label>規劃目標</label>
+  <div class="chips" id="goalChips"><button type="button" data-goal="debt">降低房貸壓力</button><button type="button" data-goal="cash">增加現金流</button></div>
+  <p class="meta" id="o_goalN"></p>
   <div class="row2">
     <div><label for="age">保險年齡</label><input type="number" id="age" inputmode="numeric"></div>
     <div><label for="sex">性別</label><select id="sex"><option>女</option><option>男</option></select></div>
@@ -267,7 +270,7 @@ footer a{display:inline-block;margin-top:10px;background:var(--gold);color:#fff;
 <script>
 {
 const $=id=>document.getElementById(id);
-const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',wr:7.5,wrC:false,acc:8,accC:false,accR:5,accH:'110',grace:'0',save:false,ext:'repay',extY:30,n2:false,amt2:300,rate2:2.8,yrs2:30,grace2:'0',ext2:'repay',extY2:30,hasOld:false,oldBal:300,oldRate:2.2,oldYrs:0,oldPay:0,cvIn:'',yr:12,step:1,
+const S={mode:'A',amt:1000,age:40,sex:'女',rate:2.8,yrs:30,pct:60,dpct:60,buy:33.211,sell:33.051,fee:3,payy:'2',prod:'PFK',wr:7.5,wrC:false,acc:8,accC:false,accR:5,accH:'110',grace:'0',save:false,goal:'debt',ext:'repay',extY:30,n2:false,amt2:300,rate2:2.8,yrs2:30,grace2:'0',ext2:'repay',extY2:30,hasOld:false,oldBal:300,oldRate:2.2,oldYrs:0,oldPay:0,cvIn:'',yr:12,step:1,
  funds:[{k:'JFP11',cur:'USD',nav:68.93,div:0.586,p:30},{k:'DSP5',cur:'USD',nav:7.7847,div:0.06,p:40},{k:'FRP4',cur:'USD',nav:9.45,div:0.067,p:30}]};
 const CVB=[305094,719256,755744,842239,1056244,1190067,1242255,1295000,1349000,1407000,1465000,1524000,1587000,1650000,1715000,1782000,1851000,1922000,1995000,2070000,2147000,2227000,2310000,2396000,2485000,2577000,2672000,2770000,2872000,2977000],CVBASE=1200000;
 const NAMES=['資金來源','條件','資金配置','投資型保單','分紅保單',null,'選擇'];
@@ -352,6 +355,7 @@ function update(){{const F0=funds();DIV0=F0.reduce((a,f)=>a+f.m,0);UC=uos(45)}if
  ['',2].forEach(k=>{const g=S['grace'+k],e=S['ext'+k];$('extRow'+k).style.display=g==='R'?'':'none';$('extYBox'+k).style.visibility=e==='extend'?'visible':'hidden'});
  const lt=(L,i)=>{const g=lg(L),nm=S.n2?`第 ${i+1} 筆 ${wan(L.a)}：`:`${wan(L.a)}：`;if(L.g==='R')return nm+(L.ext==='extend'?`只繳息到第 ${lend(L)} 年，每月 <b>${ntd(lio(L))}</b>，第 ${lend(L)} 年需償還本金。`:`前 20 年每月只繳息 <b>${ntd(lio(L))}</b>，第 20 年需償還本金。`);return nm+(g?`前 ${g} 年每月只繳息 <b>${ntd(lio(L))}</b>，之後 ${L.n-g} 年每月 <b>${ntd(lpmt(L))}</b>。`:`每月 <b>${ntd(lpmt(L))}</b>（本利平均攤還，${L.n} 年）。`)};
  $('o_pmtN').innerHTML=LS().map(lt).join('<br>')+(S.n2||PH.length>1?'<br>合計：'+PH.map(x=>`${yr2(x.from,x.to)}每月 <b>${ntd(x.v)}</b>`).join('；')+'。':'')+(anyR()?'<br>回復型房貸多為浮動利率，滿 20 年能否延長依銀行審核，銀行也可能調整額度。':'')+(LS().some(L=>L.g!=='R'&&lg(L)>0)?'<br>寬限期能否申請依銀行與房貸規定。':'');
+ document.querySelectorAll('#goalChips button').forEach(b=>b.classList.toggle('on',b.dataset.goal===(S.goal||'debt')));$('o_goalN').textContent=S.goal==='cash'?'適合想每月多一筆收入的客戶（例如退休長輩）：已帶入回復型房貸、投資型保單 80%，可再自行調整':'適合想減輕每月房貸、並用解約金提早清償的客戶';
  $('o_planN').textContent=S.hasOld?`可規劃資金 ${wan(P())}＝新貸款 ${wan(LOAN())} − 償還原貸 ${wan(OLD())}`:'';
  $('o_ba').innerHTML=S.hasOld?`<div class="ba"><div><h4>規劃前</h4><p>房貸餘額</p><b>${wan(OLD())}</b><p>每月還款</p><b>${ntd(oldPmt())}</b><p>約還剩 ${oldNt()}</p></div><div class="us"><h4>規劃後</h4><p>新貸款總額</p><b>${wan(LOAN())}</b><p>第 1 年每月還款</p><b>${ntd(p1)}</b><p>還清原貸後可規劃 ${wan(P())}</p></div></div><div class="note">${LOAN()<OLD()?`<b style="color:var(--red)">新貸款 ${wan(LOAN())} 不足以還清原本房貸 ${wan(OLD())}，還差 ${wan(OLD()-LOAN())}，請提高貸款金額。</b><br>`:''}增貸 ${wan(LOAN())} 會先還清原本房貸 ${wan(OLD())}，剩下的 ${wan(P())} 才拿來規劃。第 1 年每月房貸比原本${p1>=oldPmt()?'多':'少'} ${ntd(Math.abs(p1-oldPmt()))}。</div>`:'';
 $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來準備清償；不足部分由您自付。':'配息先支付房貸，多出的部分當月用掉；不足部分由您自付。';
@@ -393,7 +397,19 @@ $('o_flow').textContent=S.save?'配息先支付房貸，多出的部分存起來
  const Y=hy||(BL.length?BL[0].y:S.yr),UY=U.rows[Math.min(Y,U.rows.length)-1],divY=U.dv0?div*UY.dv/U.dv0:div;
  const U0=(()=>{const k=S.accR;S.accR=0;const u=uos(Math.max(Y,1));S.accR=k;return u})(),UY0=U0.rows[Math.min(Y,U0.rows.length)-1],val=UY0.av-UY0.sc;
  let tot=0;for(let k=1;k<=Y;k++)tot+=12*(payAt(k)-divAt(k));
- if(S.mode==='B'){
+ if(S.goal==='cash'){
+  const YC=BL.length?BL[0].y:ENDY(),Uc=U0.rows[Math.min(YC,U0.rows.length)-1],vc=Uc.av-Uc.sc;let tc=0;for(let k=1;k<=YC;k++)tc+=12*(divAt(k)-payAt(k));
+  const m1=div-p1,pr0=bal(YC),cvY=cv(YC);
+  $('o_lead').textContent=m1>0?`每月預估多出 ${ntd(m1)}，${YC} 年合計約 ${wan(tc)}。`:`目前設定下，每月配息仍不足以支付房貸，可提高投資型保單比例。`;
+  $('o_choice').innerHTML=`<div class="stat dk"><small>每月預估${m1>0?'多出':'自付'}（配息減去房貸）</small><strong>${ntd(Math.abs(m1))}</strong></div>
+  <div class="stat"><small>${YC} 年合計${tc>0?'多出':'自付'}</small><strong>${wan(Math.abs(tc))}</strong></div>
+  <div class="stat"><small>第 ${YC} 年留下的投資型保單資產（依目前淨值、不計投資報酬）</small><strong>${wan(vc)}</strong></div>
+  <div class="stat"><small>第 ${YC} 年分紅保單預估解約金</small><strong>${wan(cvY)}</strong></div>
+  ${BL.length?`<div class="note"><b>第 ${YC} 年到期時，本金 ${wan(pr0)} 可以這樣處理（屆時兩張保單合計約 ${wan(vc+cvY)}${vc+cvY>=pr0?'，足以償還本金':''}）：</b><br>① 延長回復型房貸（依銀行審核，高齡可能有限制）<br>② 用分紅保單解約金償還，不足部分可搭配投資型保單部分提領（預估約 ${wan(cvY)}${cvY<pr0?`，還差 ${wan(pr0-cvY)}`:'，足以償還'}）<br>③ 分紅保單保單借款（利率通常較房貸高，借款加利息超過保單價值時保單可能停效）<br>④ 不提前償還，留待身故時以保險金或遺產清償，房子留給家人</div>`:''}
+  <div class="opt"><h3>維持原本的安排</h3>${HOUSE}<p>現在</p><p style="font-weight:400">${S.hasOld?`房貸餘額 ${wan(OLD())}，每月 ${ntd(oldPmt())}`:'沒有貸款的房子'}</p><div class="t">每個月</div>${CASH}<p>${S.hasOld?`繼續繳房貸 ${ntd(oldPmt())}`:'沒有額外的收入'}</p></div>
+  <div class="opt us"><h3>採用這份規劃</h3>${HOUSE}<p>房子繼續住</p><p style="font-weight:400">${anyR()?'前 20 年只繳利息':'按月繳房貸'}</p><div class="t">每個月</div>${CASH}<p>配息扣掉房貸後</p><p class="big">預估${m1>0?'多出':'自付'} ${ntd(Math.abs(m1))}</p></div>
+  <div class="note">風險提醒：配息會變動、可能來自本金，淨值與匯率也會波動；房貸無論如何都需按月繳付。65 歲以上投保投資型保單需進行高齡客戶適合度評估，建議家人一同了解規劃內容。</div>`;
+ }else if(S.mode==='B'){
   $('o_lead').textContent=hy?`預估第 ${hy} 年，用分紅保單解約金${S.save?'加上累積存款':''}清償剩餘房貸。`:(BL.length?`第 ${BL[0].y} 年需償還本金，目前試算還差 ${wan(bal(BL[0].y)-fund(BL[0].y))}。`:`在試算期間內，解約金尚不足以清償房貸。`);
   $('o_choice').innerHTML=`<div class="stat dk"><small>房貸（第 ${Y} 年）</small><strong>${hy?'可清償':'尚未清償'}</strong></div>
   <div class="stat"><small>留下的投資型保單資產（已扣除保費費用與保險成本，依目前淨值、不計投資報酬）</small><strong>${wan(val)}</strong></div>
@@ -428,6 +444,7 @@ const DEFF=S.funds.map(f=>({...f}));
 try{const sv=JSON.parse(localStorage.getItem('planV8')||'null');if(sv&&sv.funds)Object.assign(S,sv)}catch(e){}
 S.funds=DEFF.map(d=>{const o=(S.funds||[]).find(x=>x.k===d.k)||{};return{...d,p:o.p??d.p}});
 S.yrM=false;S.prodM=false;
+$('goalChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.goal=b.dataset.goal;if(S.goal==='cash'){S.grace='R';S.ext='repay';S.pct=80}else{S.grace='0';S.pct=60}['grace','ext','pct'].forEach(k=>{$(k).value=S[k]});S.yrM=false;update();try{localStorage.setItem('planV8',JSON.stringify(S))}catch(x){}});
 $('hasOld').addEventListener('change',e=>{S.hasOld=e.target.checked;S.yrM=false;update();try{localStorage.setItem('planV8',JSON.stringify(S))}catch(x){}});
 $('nChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.n2=b.dataset.n==='2';S.yrM=false;update();try{localStorage.setItem('planV8',JSON.stringify(S))}catch(x){}});
 $('wrChips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.wr==='c'){S.wrC=true;update();$('wr').focus()}else{S.wrC=false;S.wr=+b.dataset.wr;$('wr').value=S.wr;S.yrM=false;update()}try{localStorage.setItem('planV8',JSON.stringify(S))}catch(x){}});
