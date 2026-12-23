@@ -33,7 +33,7 @@ header p{margin:6px 0 0;color:var(--mut);font-size:15px}
 
 .wrap{max-width:600px;margin:0 auto;padding:0 14px 40px}
 @media (min-width:900px){.wrap{max-width:700px}}
-.dots{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:14px -6px 0}
+.dots{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:14px -6px 0}
 .dots button{border:0;background:none;cursor:pointer;color:var(--mut);font-size:12px;padding:4px 0;text-align:center;min-height:52px;line-height:1.3}
 .dots button i{display:block;width:28px;height:28px;line-height:24px;margin:0 auto 3px;border-radius:50%;background:var(--card);border:2px solid var(--line);font-style:normal;font-weight:700;font-size:12px;color:var(--mut)}
 .dots button.done i{background:var(--sand);border-color:var(--sand);color:var(--deep)}
@@ -135,6 +135,24 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .btns button{min-height:54px;border-radius:14px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
 .btns button.go{background:var(--main);color:#fff;border:0;font-size:17px}
 .step{display:none}.step.on{display:block}
+.live{position:-webkit-sticky;position:sticky;top:0;z-index:5;margin:10px -4px 0;background:var(--deep);color:#fff;border-radius:12px;padding:8px 12px;text-align:center;font-size:14px}
+.live b{color:#ffd98a}
+.fold{margin-top:14px;border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:14px;color:var(--ink)}
+.fold summary{font-size:15px;color:var(--deep)}
+.fold summary span{color:var(--mut);font-weight:500;font-size:13px}
+.kc{border:1px solid var(--line);border-radius:16px;padding:12px;margin-top:10px}
+.kc .hd{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:baseline;align-items:baseline}
+.kc .hd b{font-size:16px;color:var(--deep)}
+.kc .hd span{font-size:13px;color:var(--mut)}
+.kc .nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px;margin-top:8px}
+.kc .nums div{background:var(--soft);border-radius:12px;padding:8px;text-align:center}
+.kc .nums small{display:block;font-size:12px;color:var(--mut)}
+.kc .nums strong{display:block;font-size:19px;font-weight:900;color:var(--deep);line-height:1.25}
+.kc .nums em{display:block;font-style:normal;font-size:12px;color:var(--mut)}
+.kc .dbl{margin-top:8px;background:var(--warn);border-radius:10px;padding:7px 10px;font-size:13.5px;text-align:center}
+.kc .dbl b{color:var(--deep)}
+.kc details{margin-top:8px;font-size:13px}
+.kc details summary{color:var(--acc);font-weight:700;font-size:14px}
 
 .kres{margin-top:10px;font-size:14.5px}
 .kres div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 2px}
@@ -260,18 +278,26 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
 </header>
 <div class="wrap">
 <div class="dots" id="dots"></div>
+<div class="live" id="live"></div>
 
-<!-- 1 小孩 -->
+<!-- 1 家庭 -->
 <section class="card step" data-s="0">
   <div class="kick">第 1 步</div>
-  <h2>家裡的小孩</h2>
+  <h2>家庭成員</h2>
+  <div class="proOnly">
+    <div class="row2">
+      <div id="faW"><label for="fa">爸爸年齡</label><div class="unit"><input type="number" id="fa" inputmode="numeric" data-k="fa"><span>歲</span></div></div>
+      <div id="maW"><label for="ma">媽媽年齡</label><div class="unit"><input type="number" id="ma" inputmode="numeric" data-k="ma"><span>歲</span></div></div>
+    </div>
+    <p class="why">單親家庭只填一位就好</p>
+  </div>
   <span class="lb">幾個小孩（含準備生的）</span>
   <div class="seg" id="nSeg"><button data-v="1">1 位</button><button data-v="2">2 位</button><button data-v="3">3 位</button></div>
   <div id="kidBox"></div>
   <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
-<!-- 2 想讀到哪 -->
+<!-- 2 讀書規劃 -->
 <section class="card step" data-s="1">
   <div class="kick">第 2 步</div>
   <h2>想讓孩子讀到哪裡？</h2>
@@ -279,51 +305,61 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <div class="tabs" id="tabs"></div>
   <div id="stages"></div>
   <button class="copy" id="copyBtn"></button>
-  <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
-</section>
-
-<!-- 3 其他花費 -->
-<section class="card step" data-s="2">
-  <div class="kick">第 3 步・可不填</div>
-  <h2>其他花費</h2>
-  <p class="sub">每個小孩都算一份，金額可依家裡情況修改</p>
-  <div class="ex" id="exArt"><div class="t"><b>才藝</b><div class="seg" id="artSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
+  <details class="fold" id="exFold">
+    <summary>其他花費：才藝、補習、出國遊學<span id="exSum"></span></summary>
+    <p class="why" style="margin-top:4px">每個小孩都算一份，金額是常見價位的估計，可依實際安排修改。</p>
+    <div class="ex" id="exArt"><div class="t"><b>才藝</b><div class="seg" id="artSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
     <div class="body"><div class="row3"><div><label for="artM">每月</label><div class="unit"><input type="number" id="artM" inputmode="numeric" data-k="art.m"><span>元</span></div></div><div><label for="artA">從</label><div class="unit"><input type="number" id="artA" inputmode="numeric" data-k="art.a"><span>歲</span></div></div><div><label for="artB">到</label><div class="unit"><input type="number" id="artB" inputmode="numeric" data-k="art.b"><span>歲</span></div></div></div></div></div>
-  <div class="ex" id="exTut"><div class="t"><b>補習</b><div class="seg" id="tutSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
+    <div class="ex" id="exTut"><div class="t"><b>補習</b><div class="seg" id="tutSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
     <div class="body"><div class="row3"><div><label for="tutM">每月</label><div class="unit"><input type="number" id="tutM" inputmode="numeric" data-k="tut.m"><span>元</span></div></div><div><label for="tutA">從</label><div class="unit"><input type="number" id="tutA" inputmode="numeric" data-k="tut.a"><span>歲</span></div></div><div><label for="tutB">到</label><div class="unit"><input type="number" id="tutB" inputmode="numeric" data-k="tut.b"><span>歲</span></div></div></div></div></div>
-  <div class="ex" id="exTrip"><div class="t"><b>出國遊學</b><div class="seg" id="tripSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
+    <div class="ex" id="exTrip"><div class="t"><b>出國遊學</b><div class="seg" id="tripSeg"><button data-v="0">不用</button><button data-v="1">要</button></div></div>
     <div class="body"><div class="row2"><div><label for="tripW">一次</label><div class="unit"><input type="number" id="tripW" inputmode="decimal" data-k="trip.w"><span>萬</span></div></div><div><label for="tripA">在幾歲</label><div class="unit"><input type="number" id="tripA" inputmode="numeric" data-k="trip.a"><span>歲</span></div></div></div></div></div>
-  <div class="note">這裡的金額是常見價位的估計，不是公開統計，請依孩子的實際安排調整。</div>
+  </details>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>算出需要多少</button></div>
 </section>
 
-<!-- 4 需要多少 -->
-<section class="card step" data-s="3">
-  <div class="kick">第 4 步</div>
+<!-- 3 需要多少 -->
+<section class="card step" data-s="2">
+  <div class="kick">第 3 步</div>
   <h2>總共需要多少？</h2>
-  <span class="lb">學費每年會漲多少（假設）</span>
-  <div class="row2">
-    <div><div class="sub" style="margin:0 0 4px;font-size:13px">國內</div><div class="seg sm" id="gdSeg"><button data-v="1">1%</button><button data-v="2">2%</button><button data-v="3">3%</button></div></div>
-    <div><div class="sub" style="margin:0 0 4px;font-size:13px">國外</div><div class="seg sm" id="gaSeg"><button data-v="2">2%</button><button data-v="3">3%</button><button data-v="4">4%</button></div></div>
-  </div>
   <div class="row2">
     <div class="big"><small>今天的錢</small><strong id="o_today"></strong></div>
     <div class="big"><small>加上學費上漲，未來要準備</small><strong id="o_fut"></strong></div>
   </div>
-  <table class="tbl" id="o_stg"></table>
   <div class="chartBox">
     <h3>哪一年要用多少錢？</h3>
     <div class="legend" id="o_leg"></div>
     <div id="o_chart"></div>
     <div class="peak" id="o_peak"></div>
   </div>
-  <div class="src"><b>說明：</b>金額已扣掉今年；柱狀圖是加上學費上漲後「當年實際要付」的錢。學費上漲率為假設值；參考：美國 2025-26 學年公立四年制州內學費上漲 2.9%、私立 4.0%（College Board）；台灣 115 學年大專學雜費調幅基準 0.62%（教育部）。</div>
+  <details class="fold">
+    <summary>每個階段的費用明細</summary>
+    <table class="tbl" id="o_stg"></table>
+  </details>
+  <span class="lb">這筆教育金要支付</span>
+  <div class="seg" id="scSeg"><button data-v="big">大學以後＋遊學<small>高中以前用每月收入付</small></button><button data-v="all">明年起全部<small>幼兒園到研究所</small></button></div>
+  <span class="lb">想先準備幾成？</span>
+  <div class="pick four" id="pctPick">
+    <button data-v="50"><strong>5 成</strong><span>先打底</span></button>
+    <button data-v="70"><strong>7 成</strong><span>大部分</span></button>
+    <button data-v="100"><strong>10 成</strong><span>全部</span></button>
+    <button data-v="c"><strong id="pctCus">自填</strong><span>自己輸入</span></button>
+  </div>
+  <div id="pctBox"><label for="pctC">準備幾 %</label><div class="unit"><input type="number" id="pctC" inputmode="numeric" data-k="pctC"><span>%</span></div></div>
+  <details class="fold">
+    <summary>調整假設：學費每年漲多少</summary>
+    <div class="row2" style="margin-top:6px">
+      <div><div class="sub" style="margin:0 0 4px;font-size:13px">國內</div><div class="seg sm" id="gdSeg"><button data-v="1">1%</button><button data-v="2">2%</button><button data-v="3">3%</button></div></div>
+      <div><div class="sub" style="margin:0 0 4px;font-size:13px">國外</div><div class="seg sm" id="gaSeg"><button data-v="2">2%</button><button data-v="3">3%</button><button data-v="4">4%</button></div></div>
+    </div>
+    <div class="src"><b>說明：</b>金額已扣掉今年；柱狀圖是加上學費上漲後「當年實際要付」的錢。學費上漲率為假設值；參考：美國 2025-26 學年公立四年制州內學費上漲 2.9%、私立 4.0%（College Board）；台灣 115 學年大專學雜費調幅基準 0.62%（教育部）。</div>
+  </details>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
-<!-- 5 已準備 -->
-<section class="card step" data-s="4">
-  <div class="kick">第 5 步</div>
+<!-- 4 已經有的 -->
+<section class="card step" data-s="3">
+  <div class="kick">第 4 步</div>
   <h2>已經準備了多少？</h2>
   <p class="sub">沒有就填 0</p>
   <label for="sav">現在已存的教育金（存款、基金等）</label>
@@ -334,12 +370,6 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
     <div id="ownBox" class="row3"></div>
     <p class="why" id="ownMsg"></p>
   </div>
-  <div class="proOnly" id="lumpW">
-    <span class="lb">這筆錢怎麼放？</span>
-    <div class="seg sm" id="lumpSeg"><button data-v="dep">放定存</button><button data-v="PFK">美金分紅保單<small>一次繳清</small></button><button data-v="P3">美金分紅保單<small>3 年繳完</small></button><button data-v="UOS">月配息<small>投資型保單・單筆</small></button></div>
-    <div id="uyBox"><label for="uy">預估年化配息率（假設值，非保證）</label><div class="unit"><input type="number" id="uy" inputmode="decimal" data-k="uy"><span>%</span></div></div>
-    <div class="lumpOut" id="lumpOut"></div>
-  </div>
   <div class="kres" id="splitOut"></div>
   <label for="mon">每月已經在存（含教育保單保費）</label>
   <div class="unit"><input type="number" id="mon" inputmode="numeric" data-k="mon"><span>元</span></div>
@@ -348,20 +378,10 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
-<!-- 6 每月存多少 -->
-<section class="card step" data-s="5">
-  <div class="kick">第 6 步</div>
-  <h2>要存多少？用什麼存？</h2>
-  <span class="lb">這筆錢要支付</span>
-  <div class="seg" id="scSeg"><button data-v="big">大學以後＋遊學<small>高中以前用每月收入付</small></button><button data-v="all">明年起全部<small>幼兒園到研究所</small></button></div>
-  <span class="lb">想先準備幾成？</span>
-  <div class="pick four" id="pctPick">
-    <button data-v="50"><strong>5 成</strong><span>先打底</span></button>
-    <button data-v="70"><strong>7 成</strong><span>大部分</span></button>
-    <button data-v="100"><strong>10 成</strong><span>全部</span></button>
-    <button data-v="c"><strong id="pctCus">自填</strong><span>自己輸入</span></button>
-  </div>
-  <div id="pctBox"><label for="pctC">準備幾 %</label><div class="unit"><input type="number" id="pctC" inputmode="numeric" data-k="pctC"><span>%</span></div></div>
+<!-- 5 怎麼準備 -->
+<section class="card step" data-s="4">
+  <div class="kick">第 5 步</div>
+  <h2>怎麼準備？</h2>
   <div id="toolW">
     <div class="key">同樣是幫孩子存的錢，換一個地方放，一樣有機會成長，還多了一份保障。萬一爸媽發生事情，孩子的教育金還在，能更安心地陪孩子長大。</div>
     <span class="lb">想用什麼工具存？</span>
@@ -374,11 +394,6 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
     <div id="insBox">
       <span class="lb">被保險人</span>
       <div class="seg sm" id="insSeg"><button data-v="b">父母都保<small>建議</small></button><button data-v="f">只保爸爸</button><button data-v="m">只保媽媽</button><button data-v="c">小孩<small>父母無法投保</small></button></div>
-      <p class="why">單親家庭選「只保爸爸」或「只保媽媽」。</p>
-      <div class="row2">
-        <div id="faW"><label for="fa">爸爸年齡</label><div class="unit"><input type="number" id="fa" inputmode="numeric" data-k="fa"><span>歲</span></div></div>
-        <div id="maW"><label for="ma">媽媽年齡</label><div class="unit"><input type="number" id="ma" inputmode="numeric" data-k="ma"><span>歲</span></div></div>
-      </div>
       <div id="fsW"><label for="fs">保單買在爸爸身上的比例</label><div class="unit"><input type="number" id="fs" inputmode="numeric" data-k="fs"><span>%</span></div><p class="why" id="fsMsg"></p></div>
     </div>
     <div id="unBox">
@@ -388,6 +403,12 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
       <p class="why">假設值，非保證。選一個來算每月要存多少，下面表格會列出其他情境的結果。</p>
       <span class="lb">保額</span>
       <div class="seg sm" id="uSvSeg"><button data-v="min">最低<small>保費多存下來</small></button><button data-v="max">最高<small>保障多一點</small></button></div>
+    </div>
+    <div id="lumpW">
+      <span class="lb" id="lumpLb">已有的錢怎麼放？</span>
+    <div class="seg sm" id="lumpSeg"><button data-v="dep">放定存</button><button data-v="PFK">美金分紅保單<small>一次繳清</small></button><button data-v="P3">美金分紅保單<small>3 年繳完</small></button><button data-v="UOS">月配息<small>投資型保單・單筆</small></button></div>
+    <div id="uyBox"><label for="uy">預估年化配息率（假設值，非保證）</label><div class="unit"><input type="number" id="uy" inputmode="decimal" data-k="uy"><span>%</span></div></div>
+    <div class="lumpOut" id="lumpOut"></div>
     </div>
   </div>
   <div id="rW">
@@ -413,13 +434,13 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
     <div class="o" id="o_usd"></div>
     <p id="o_fx"></p>
   </div>
-  <div class="note">報酬率與匯率都是假設值，非保證；實際結果會隨市場變動，可能高於或低於試算。</div>
+  <div class="note" id="selfNote">報酬率與匯率都是假設值，非保證；實際結果會隨市場變動，可能高於或低於試算。</div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
 </section>
 
 <!-- 7 總結 -->
-<section class="card step" data-s="6">
-  <div class="kick">第 7 步・總結</div>
+<section class="card step" data-s="5">
+  <div class="kick">第 6 步・總結</div>
   <h2>從現在開始，一步一步準備</h2>
   <div id="o_dl"></div>
   <div class="tot" id="o_tot"></div>
@@ -502,7 +523,7 @@ function wan(v){var w=v/1e4;if(w>=100)return fmt(w)+' 萬';return (Math.round(w*
 function yuan(v){return fmt(v)+' 元'}
 function getP(p){var a=p.split('.'),o=S;for(var i=0;i<a.length;i++)o=o[a[i]];return o}
 function setP(p,v){var a=p.split('.'),o=S;for(var i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=v}
-var NAMES=['小孩','讀到哪','其他','需要','已準備','每月存','總結'];
+var NAMES=['家庭','讀書規劃','需要','已準備','怎麼準備','總結'];
 var steps=document.querySelectorAll('.step');
 function kname(i){return S.n>1?['老大','老二','老三'][i]:'孩子'}
 function a0of(K){return K.born?Math.min(17,Math.floor(num(K.age))):-Math.max(1,Math.round(num(K.wait)||1))}
@@ -668,26 +689,36 @@ function update(){
  for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i]){var v=getP(k);ins[i].value=v===''?'':v}}
  setSeg('nSeg',S.n);updKids();updStages();
  setSeg('artSeg',S.art.on);setSeg('tutSeg',S.tut.on);setSeg('tripSeg',S.trip.on);
+ var exl=[];if(S.art.on)exl.push('才藝');if(S.tut.on)exl.push('補習');if(S.trip.on)exl.push('遊學');$('exSum').textContent=exl.length?'（已選：'+exl.join('、')+'）':'（可不填）';
  $('exArt').className='ex'+(S.art.on?'':' off');$('exTut').className='ex'+(S.tut.on?'':' off');$('exTrip').className='ex'+(S.trip.on?'':' off');
  setSeg('gdSeg',S.gD);setSeg('gaSeg',S.gA);setSeg('scSeg',S.scope);setSeg('pctPick',S.pct);$('pctBox').style.display=S.pct==='c'?'':'none';$('pctCus').textContent=S.pct==='c'?pctv()+'%':'自填';
  var tl=S.pro?S.tool:'self';$('toolW').style.display=S.pro?'':'none';setSeg('toolPick',tl);
- $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('insBox').style.display=tl==='self'?'none':'';$('faW').style.display=(S.ins==='b'||S.ins==='f')?'':'none';$('maW').style.display=(S.ins==='b'||S.ins==='m')?'':'none';$('fsW').style.display=S.ins==='b'?'':'none';var fsv=S.fs===''?50:Math.max(0,Math.min(100,+S.fs||0));$('fsMsg').innerHTML='爸爸 <b>'+fsv+'%</b>、媽媽 <b>'+(100-fsv)+'%</b>';
+ $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('insBox').style.display=tl==='self'?'none':'';$('fsW').style.display=S.ins==='b'?'':'none';var fsv=S.fs===''?50:Math.max(0,Math.min(100,+S.fs||0));$('fsMsg').innerHTML='爸爸 <b>'+fsv+'%</b>、媽媽 <b>'+(100-fsv)+'%</b>';
  setSeg('termSeg',S.uT);setSeg('insSeg',S.ins);setSeg('uRSeg',S.uR);setSeg('uSvSeg',S.uSv);$('uRBox').style.display=S.uR==='c'?'':'none';
  $('toolWhy').innerHTML=tl==='self'?'':tl==='USD'?'規劃教育金，<b>父母的壽險很重要</b>：萬一父母發生事情，孩子還是有錢讀書。孩子最後沒用到的部分，還可以當父母的退休金。':'每月定期定額投資，同時有壽險保障，萬一父母發生事情，孩子還是有錢讀書；投資有賺有賠，不保本。';
  $('rW').style.display=tl==='self'?'':'none';
- $('selfOut').style.display=tl==='self'?'':'none';setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
+ $('selfOut').style.display=tl==='self'?'':'none';$('selfNote').style.display=tl==='self'?'':'none';setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
  $('rBox').style.display=S.rSel==='c'?'':'none';$('rCus').textContent=S.rSel==='c'?rate()+'%':'自填';
  need();
  var R=plan();R.T=S.pro?toolPlan(R):null;
- setSeg('lumpSeg',S.lump);$('uyBox').style.display=S.lump==='UOS'?'':'none';var lt=R.T?lumpText(R.T):'';$('lumpOut').innerHTML=lt||'填了上面的金額，這裡會算出到孩子 18 歲時的結果';
+ var ssum=0,q;for(q=0;q<S.n;q++)ssum+=num(S.sp[q]);var hasL=num(S.sav)>0||(S.split==='own'&&ssum>0);
+ setSeg('lumpSeg',S.lump);$('uyBox').style.display=S.lump==='UOS'?'':'none';$('lumpW').style.display=S.pro&&hasL?'':'none';
  var multi=S.n>1&&num(S.sav)>0;$('splitW').style.display=multi?'':'none';setSeg('splitSeg',S.split);$('ownBox').style.display=S.split==='own'?'':'none';
- for(var q=0;q<3;q++){$('spW'+q).style.display=q<S.n?'':'none';$('spL'+q).textContent=kname(q)}
- var ssum=0;for(q=0;q<S.n;q++)ssum+=num(S.sp[q]);$('ownMsg').innerHTML=S.split==='own'&&multi?('合計 <b>'+(Math.round(ssum*10)/10)+' 萬</b>'+(Math.abs(ssum-num(S.sav))>0.05?'，跟上面填的 '+num(S.sav)+' 萬不一樣，試算以這裡為準':'')):S.split==='need'&&multi?'依每個孩子還需要的金額比例分':'';
- var so='';if(num(S.sav)>0||ssum>0){for(q=0;q<R.kids.length;q++){var kq=R.kids[q],v18=R.T?R.T.kids[q].lp.v18:kq.S0*Math.pow(1+rate()/100,kq.N/12),lq=R.T?R.T.kids[q].lp:null;
-  so+='<div><span>'+kname(q)+'：<b>'+wan(kq.S0)+'</b>'+(lq&&lq.parts&&lq.parts.length&&(S.lump==='PFK'||S.lump==='P3')?'<br><small style="color:var(--mut)">'+(S.lump==='PFK'?'一次繳':'年繳')+' US$ '+fmt(lq.parts.reduce(function(a,x){return a+x.usd},0))+'</small>':'')+'</span><span>'+kq.yr18+' 年（18 歲）約 <b>'+wan(v18)+'</b></span></div>'}
-  if(S.n>1&&S.pro&&S.lump!=='dep')so+='<p class="why" style="text-align:left">每個孩子各自一份'+(S.lump==='UOS'?'':'，各一張保單')+'，到時候各自用。</p>'}
- $('splitOut').innerHTML=S.n>1?so:'';
+ for(q=0;q<3;q++){$('spW'+q).style.display=q<S.n?'':'none';$('spL'+q).textContent=kname(q)}
+ $('ownMsg').innerHTML=S.split==='own'&&multi?('合計 <b>'+(Math.round(ssum*10)/10)+' 萬</b>'+(Math.abs(ssum-num(S.sav))>0.05?'，跟上面填的 '+num(S.sav)+' 萬不一樣，試算以這裡為準':'')):S.split==='need'&&multi?'依每個孩子還需要的金額比例分':'';
+ var sp='',so='';
+ if(hasL){for(q=0;q<R.kids.length;q++){var kq=R.kids[q],lq=R.T?R.T.kids[q].lp:null,v18=lq?lq.v18:kq.S0*Math.pow(1+rate()/100,kq.N/12);
+  sp+='<div><span>'+kname(q)+'</span><b>'+wan(kq.S0)+'</b></div>';
+  so+='<div><span>'+kname(q)+' '+wan(kq.S0)+(lq&&lq.parts&&lq.parts.length&&(S.lump==='PFK'||S.lump==='P3')?'<br><small style="color:var(--mut)">'+(S.lump==='PFK'?'一次繳':'年繳')+' US$ '+fmt(lq.parts.reduce(function(a,x){return a+x.usd},0))+'</small>':'')+'</span><span>'+kq.yr18+' 年（18 歲）約 <b>'+wan(v18)+'</b></span></div>'}
+  if(S.n>1&&S.lump!=='dep')so+='<p class="why" style="text-align:left">每個孩子各自一份'+(S.lump==='UOS'?'':'，各一張保單')+'，到時候各自用。</p>'}
+ $('splitOut').innerHTML=S.n>1?sp:'';
+ $('lumpLb').textContent='已有的 '+(Math.round((S.split==='own'&&S.n>1?ssum:num(S.sav))*10)/10)+' 萬怎麼放？';
+ var lt=R.T?lumpText(R.T):'',la=R.T?lumpSum(R.T):null,lsh='';
+ if(la&&la.P>0){lsh=S.lump==='dep'?lt:S.lump==='PFK'?(la.bad?lt:'一次繳約 <b>US$ '+fmt(la.usd)+'</b>・孩子 18 歲時約 <b>'+wan(la.mid)+'</b>（中分紅）'):S.lump==='P3'?(la.bad?lt:'每年繳約 <b>US$ '+fmt(la.usd)+'</b> × 3 年・孩子 18 歲時約 <b>'+wan(la.mid)+'</b>（中分紅）'):'每月配息約 <b>'+yuan(la.div)+'</b>（非保證）・本金 18 歲時約 <b>'+wan(la.v18)+'</b>'}
+ $('lumpOut').innerHTML=lsh+(S.lump!=='dep'&&la&&!la.bad?'<details style="text-align:left;margin-top:6px"><summary style="color:var(--acc);font-weight:700">看細節</summary><div style="text-align:center;margin-top:4px">'+lt+'</div>'+(S.n>1&&so?'<div class="kres">'+so+'</div>':'')+'</details>':(S.n>1&&so?'<div class="kres" style="text-align:left">'+so+'</div>':''));
  monthly(R);tools(R);summary(R);
+ var lv='';if(S.step>=1&&S.step<=4){lv='未來要準備約 <b>'+wan(NEEDV.fut)+'</b>';if(S.step>=3){if(R.T)lv+='　｜　'+(S.tool==='UNDA'?'每月約 <b>'+yuan(R.T.mon)+'</b>':'年繳約 <b>US$ '+fmt(R.T.usd)+'</b>');else lv+='　｜　每月存 <b>'+yuan(R.X)+'</b>'}}
+ $('live').innerHTML=lv;$('live').style.display=lv?'':'none';
  dots();save();
 }
 
@@ -788,8 +819,9 @@ var TN={USD:'含壽險的美金分紅保單',UNDA:'含壽險的台幣投資型�
 function insureds(K,a0,born){
  if(S.ins==='c')return [{who:'小孩',sx:K.sx||'F',age:born?a0:0,sh:1,child:1}];
  var fa=Math.round(num(S.fa)||35),ma=Math.round(num(S.ma)||33),fs=S.fs===''?.5:cl(+S.fs||0,0,100)/100;
- if(S.ins==='f')return [{who:'爸爸',sx:'M',age:fa,sh:1}];
- if(S.ins==='m')return [{who:'媽媽',sx:'F',age:ma,sh:1}];
+ var fE=S.fa===''||S.fa==null,mE=S.ma===''||S.ma==null,ins=S.ins;if(ins==='b'&&fE&&!mE)ins='m';if(ins==='b'&&mE&&!fE)ins='f';
+ if(ins==='f')return [{who:'爸爸',sx:'M',age:fa,sh:1}];
+ if(ins==='m')return [{who:'媽媽',sx:'F',age:ma,sh:1}];
  return [{who:'爸爸',sx:'M',age:fa,sh:fs},{who:'媽媽',sx:'F',age:ma,sh:1-fs}].filter(function(x){return x.sh>0});
 }
 function uFee(P){return P<2e6?5:P<5e6?4:P<1e7?3:2}
@@ -866,56 +898,56 @@ function lumpText(T){var a=lumpSum(T);if(a.P<=0)return '';
 function tools(R){
  var T=R.T;$('toolOut').innerHTML='';if(!T)return;
  var isU=S.tool==='UNDA',ur=uRv(),h='',ls=lumpSum(T);
- if(ls.P>0){h+='<div class="lumpOut">已有的 '+wan(ls.P)+'（'+LUMPN[S.pro?S.lump:'dep']+'），孩子 18 歲時約 <b>'+wan(ls.v18)+'</b>，下面已先扣掉';
-  if(S.lump==='UOS'&&ls.div>0){var own=isU?Math.max(0,T.mon-ls.div):Math.max(0,T.nt-ls.div*12);h+='<br>每月配息約 '+yuan(ls.div)+' 拿來繳保費，自己'+(isU?'每月只要再出 <b>'+yuan(own)+'</b>':'每年只要再出 <b>'+yuan(own)+'</b>（配息一年約 '+yuan(ls.div*12)+'）')}
-  h+='</div>'}
  if(T.kids.length>1)h+='<div class="big"><small>全家合計・'+TN[S.tool]+'</small><strong>'+(isU?'每月約 '+yuan(T.mon):'年繳約 US$ '+fmt(T.usd))+'</strong><em>'+(isU?'存到每個孩子 18 歲':'約台幣 '+yuan(T.nt)+'（以美元 '+FX.USD+' 換算）')+'</em></div>';
+ if(ls.P>0){h+='<p class="why">已有的 '+wan(ls.P)+'，孩子 18 歲時約 <b>'+wan(ls.v18)+'</b>，下面已先扣掉';
+  if(S.lump==='UOS'&&ls.div>0){var own=isU?Math.max(0,T.mon-ls.div):Math.max(0,T.nt-ls.div*12);h+='<br>每月配息約 '+yuan(ls.div)+' 拿來繳保費，自己'+(isU?'每月只要再出 <b>'+yuan(own)+'</b>':'每年只要再出 <b>'+yuan(own)+'</b>')}
+  h+='</p>'}
  for(var i=0;i<T.kids.length;i++){var o=T.kids[i],pp=o.parts,two=pp.length>1;
-  h+='<div class="tk"><h3>'+(S.n>1?kname(i)+'・':'')+o.yr18+' 年 18 歲</h3>';
-  if(o.tgt<=0){h+='<p class="bigP">已有的準備已經夠了，不用另外存</p></div>';continue}
+  h+='<div class="kc"><div class="hd"><b>'+(S.n>1?kname(i):'孩子')+'</b><span>'+o.yr18+' 年 18 歲</span></div>';
+  if(o.tgt<=0){h+='<p class="why">已有的準備已經夠了，不用另外存</p></div>';continue}
   if(isU){
-   h+='<div class="bigP">每月約<strong>'+yuan(o.mon)+'</strong>年繳 '+yuan(o.P)+'・存 '+o.n+' 年</div>';
-   h+='<table class="tbl"><tr><th>被保險人</th><th>每月</th><th>保額</th></tr>';
+   h+='<div class="nums"><div><small>每月存</small><strong>'+yuan(o.mon)+'</strong><em>存 '+o.n+' 年</em></div><div><small>18 歲時預估</small><strong>'+wan(o.val)+'</strong><em>假設報酬 '+ur+'%，非保證</em></div></div>';
+   if(!o.child)h+='<div class="dbl">萬一'+pp.map(function(x){return x.who}).join('／')+'發生事情，家人可領約 <b>'+pp.map(function(x){return wan(x.z.Sv)}).join('／')+'</b></div>';
+   h+='<details><summary>看細節</summary><table class="tbl"><tr><th>被保險人</th><th>每月</th><th>保額</th></tr>';
    for(var j=0;j<pp.length;j++){var x=pp[j];h+='<tr><td>'+x.who+'（'+x.age+' 歲）<br><small style="color:var(--mut)">可設 '+wan(x.z.lo)+'～'+wan(x.z.hi)+'</small></td><td>'+fmt(x.P/12)+'</td><td>'+wan(x.z.Sv)+'</td></tr>'}
-   h+='</table>';
-   if(!o.child){h+='<div class="peak" style="text-align:center">';for(var j1=0;j1<pp.length;j1++)h+='萬一'+pp[j1].who+'發生事情，家人可領約 <b>'+wan(pp[j1].z.Sv)+'</b><br>';h+='<small>保額與帳戶價值取較高的</small></div>'}
-   h+='<table class="tbl"><tr><th>假設投資報酬率</th><th>18 歲時帳戶價值</th><th>達成目標</th></tr>';
+   h+='</table><table class="tbl"><tr><th>假設投資報酬率</th><th>18 歲時帳戶價值</th><th>達成目標</th></tr>';
    for(var k=0;k<o.sc.length;k++){var sc=o.sc[k],on=sc[0]===ur;h+='<tr'+(on?' style="font-weight:700"':'')+'><td>'+sc[0]+'%'+(on?'（用這個算）':'')+'</td><td>'+wan(sc[1])+'</td><td>'+pc(sc[1],o.tgt)+'</td></tr>'}
-   h+='</table><table class="tbl"><tr><th>'+o.n+' 年合計（已扣除）</th><th></th><th>金額</th></tr>'+
-    '<tr><td>累計繳的保費</td><td></td><td>'+wan(o.P*o.n)+'</td></tr>'+
-    '<tr><td>前置費用<br><small style="color:var(--mut)">目標保費前 5 年＋超額保費 5%</small></td><td></td><td>'+wan(o.fee)+'</td></tr>'+
-    '<tr><td>保險成本<br><small style="color:var(--mut)">壽險保障的費用</small></td><td></td><td>'+wan(o.ci)+'</td></tr>'+
-    '<tr><td>保單管理費<br><small style="color:var(--mut)">每張每月 100 元</small></td><td></td><td>'+wan(o.adm)+'</td></tr></table>';
+   h+='</table><table class="tbl"><tr><th>'+o.n+' 年合計（已扣除）</th><th>金額</th></tr>'+
+    '<tr><td>累計繳的保費</td><td>'+wan(o.P*o.n)+'</td></tr>'+
+    '<tr><td>前置費用<br><small style="color:var(--mut)">目標保費前 5 年＋超額保費 5%</small></td><td>'+wan(o.fee)+'</td></tr>'+
+    '<tr><td>保險成本<br><small style="color:var(--mut)">壽險保障的費用</small></td><td>'+wan(o.ci)+'</td></tr>'+
+    '<tr><td>保單管理費<br><small style="color:var(--mut)">每張每月 100 元</small></td><td>'+wan(o.adm)+'</td></tr></table></details>';
   }else if(o.bad){h+='<p class="warn2">這個年齡不在建議書可試算範圍（20～55 歲），請用正式建議書試算</p>'}
   else{
- h+='';
-   h+='<div class="lb" style="margin:4px 0 6px;font-size:14px">繳費年期</div><div class="seg sm" id="ktSeg'+i+'" data-kid="'+i+'" style="margin:2px 0 8px">'+[6,10,20].map(function(t){return '<button data-v="'+t+'"'+(t===o.term?' class="on"':'')+'>繳 '+t+' 年</button>'}).join('')+'</div>';
-   h+='<div class="bigP">年繳約<strong>US$ '+fmt(o.usd)+'</strong>約 '+yuan(o.nt)+'・繳 '+o.term+' 年（'+o.start+'～'+(o.start+o.term-1)+' 年）</div>';
+   h+='<div class="seg sm" id="ktSeg'+i+'" data-kid="'+i+'" style="margin-top:8px">'+[6,10,20].map(function(t){return '<button data-v="'+t+'"'+(t===o.term?' class="on"':'')+'>繳 '+t+' 年</button>'}).join('')+'</div>';
+   h+='<div class="nums"><div><small>年繳</small><strong>US$ '+fmt(o.usd)+'</strong><em>約 '+yuan(o.nt)+'・'+o.start+'～'+(o.start+o.term-1)+'</em></div><div><small>18 歲時解約預估</small><strong>'+wan(o.mid)+'</strong><em>中分紅；保證部分 '+wan(o.gua)+'</em></div></div>';
+   if(!o.child)h+='<div class="dbl">萬一'+pp.map(function(x){return x.who}).join('／')+'發生事情，繳完後保證約 <b>'+pp.map(function(x){return wan(x.dbM)}).join('／')+'</b></div>';
+   if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議改短年期</p>';
+   h+='<details><summary>看細節</summary>';
    if(two){h+='<table class="tbl"><tr><th>被保險人</th><th>年繳</th><th>保額</th></tr>';for(var j3=0;j3<pp.length;j3++){var x3=pp[j3];h+='<tr><td>'+x3.who+'（'+x3.age+' 歲）</td><td>US$ '+fmt(x3.usd)+'</td><td>US$ '+(Math.round(x3.face*10)/10)+' 萬</td></tr>'}h+='</table>'}
+   else h+='<p class="why">被保險人：'+(o.child?'小孩'+(S.kids[i].born?'':'（出生後投保）'):pp[0].who+'（'+pp[0].age+' 歲）')+'・保額約 US$ '+(Math.round(pp[0].face*10)/10)+' 萬</p>';
    h+='<table class="tbl"><tr><th>18 歲時解約可領</th><th>預估金額</th><th>達成目標</th></tr>'+
     '<tr style="font-weight:700"><td>中分紅（假設 5.5%）</td><td>'+wan(o.mid)+'</td><td>'+pc(o.mid,o.tgt)+'</td></tr>'+
     '<tr><td>較低紅利（假設 3%）</td><td>'+wan(o.low)+'</td><td>'+pc(o.low,o.tgt)+'</td></tr>'+
     '<tr><td>保證部分（紅利為 0）</td><td>'+wan(o.gua)+'</td><td>'+pc(o.gua,o.tgt)+'</td></tr>'+
     '<tr><td>累計繳的保費</td><td>'+wan(o.paid)+'</td><td></td></tr></table>';
    if(!o.child){
-    var hd='<tr><th></th>'+pp.map(function(x){return '<th>'+x.who+'</th>'}).join('')+'</tr>',
+    var hd='<tr><th>萬一發生事情</th>'+pp.map(function(x){return '<th>'+x.who+'</th>'}).join('')+'</tr>',
      row=function(lab,f){return '<tr><td>'+lab+'</td>'+pp.map(function(x){return '<td>'+f(x)+'</td>'}).join('')+'</tr>'};
-    h+='<div class="peak"><b style="display:block;text-align:center;margin-bottom:4px">萬一'+pp.map(function(x){return x.who}).join('或')+'發生事情，留給孩子的錢</b>'+
-     '<table class="tbl" style="margin-top:0">'+(two?hd:'')+row('第 1 年（保證）',function(x){return wan(x.db1)})+
-     row('繳完後（保證）',function(x){return '<b>'+wan(x.dbM)+'</b>'})+row('孩子 18 歲時（預估）',function(x){return '<b>'+wan(x.db18)+'</b>'})+
-     row('第 25 年（預估，不解約）',function(x){return '<b>'+wan(x.db25)+'</b>'})+'</table>'+
-     '<small style="display:block;text-align:center;margin-top:4px">前幾年保障較少，繳完後變大；「預估」含紅利（中分紅），非保證。教育金沒用完繼續留著，保障也會留給孩子。</small></div>';
+    h+='<table class="tbl">'+hd+row('第 1 年（保證）',function(x){return wan(x.db1)})+row('繳完後（保證）',function(x){return '<b>'+wan(x.dbM)+'</b>'})+
+     row('孩子 18 歲時（預估）',function(x){return '<b>'+wan(x.db18)+'</b>'})+row('第 25 年（預估，不解約）',function(x){return '<b>'+wan(x.db25)+'</b>'})+'</table>'+
+     '<p class="why">前幾年保障較少，繳完後變大；「預估」含紅利（中分紅），非保證。教育金沒用完繼續留著，保障也會留給孩子。</p>';
    }
-   h+='<p class="bigP" style="margin-top:6px">被保險人：'+(o.child?'小孩'+(S.kids[i].born?'':'（出生後投保）'):pp.map(function(x){return x.who+'（'+x.age+' 歲）'}).join('、'))+(two?'':'・保額約 US$ '+(Math.round(pp[0].face*10)/10)+' 萬')+'</p>';
-   if(o.term>o.nn)h+='<p class="warn2">繳費年期比距離 18 歲還長，到 18 歲時還沒繳完，建議改短年期</p>';
+   h+='</details>';
   }
-  if(o.pre>0)h+='<p class="bigP" style="margin-top:6px">18 歲前的費用（幼兒園～高中、遊學）另外每月約 <b>'+yuan(o.pre)+'</b></p>';
+  if(o.pre>0)h+='<p class="why">18 歲前的費用（幼兒園～高中、遊學）另外每月約 <b>'+yuan(o.pre)+'</b></p>';
   h+='</div>';
  }
- if(T.kids.length>1)h+='<p class="why">每個孩子各自準備；金額不一樣，是因為離 18 歲的時間長短不同，每個孩子都會準備到自己讀書要用的錢。</p>';
- h+='<div class="note">'+(isU?'投資型保單的投資報酬率為假設值，非保證，可能為負，不保本；前幾年前置費用較高，提早解約不利。帳戶價值已扣除前置費用、保險成本與管理費，依公司建議書的費用結構估算，以正式建議書為準。'
-  :'分紅保險的保單紅利非保證，可能為零；表中「保證部分」為紅利為零時的解約金與身故保障。本試算依公司建議書（試算日 115/06/30）的數字，以保額 10 萬美元的比例換算，實際保費、保額與給付以正式建議書為準。美元保單有匯率變動，台幣金額僅供參考。')+
-  ' 這是終身壽險，不會在 18 歲自動給付；用錢時可部分解約或保單借款，解約後保障會跟著減少；提前解約可能領回少於所繳保費。孩子沒用到的部分可以繼續留著，當父母的退休金。已存的錢以定存 1.5% 估。</div>';
+ if(T.kids.length>1)h+='<p class="why">每個孩子各自準備；金額不一樣，是因為離 18 歲的時間長短不同。</p>';
+ h+='<details class="fold"><summary>注意事項</summary><p style="margin:6px 0 0;font-size:13px;color:var(--mut)">'+(isU?'投資型保單的投資報酬率為假設值，非保證，可能為負，不保本；前幾年前置費用較高，提早解約不利。帳戶價值已扣除前置費用、保險成本與管理費，依公司建議書的費用結構估算，以正式建議書為準。'
+  :'分紅保險的保單紅利非保證，可能為零；「保證部分」為紅利為零時的解約金與身故保障。本試算依公司建議書（試算日 115/06/30）的數字，以保額 10 萬美元的比例換算，實際保費、保額與給付以正式建議書為準。美元保單有匯率變動，台幣金額僅供參考。')+
+  ' 這是終身壽險，不會在 18 歲自動給付；用錢時可部分解約或保單借款，解約後保障會跟著減少；提前解約可能領回少於所繳保費。孩子沒用到的部分可以繼續留著，當父母的退休金。已存的錢以定存 1.5% 估。</p></details>'+
+  '<p class="why">紅利、報酬率、匯率皆為假設值，非保證；終身壽險不會在 18 歲自動給付，提前解約可能領回少於所繳保費；以正式建議書為準。</p>';
  $('toolOut').innerHTML=h;
 }
 /* 第 7 步 */
@@ -1062,7 +1094,7 @@ document.addEventListener('click',function(e){
  }
  update();
 });
-go(S.step||0);
+go(Math.min(5,S.step||0));
 })();
 </script>
 </body>
