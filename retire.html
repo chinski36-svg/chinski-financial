@@ -161,6 +161,7 @@ td.neg{color:var(--red)}
     </div>
     <span class="lb">勞退怎麼領</span>
     <div class="seg" data-seg="lpTake"><button data-v="lump">一次領</button><button data-v="month">月領</button></div>
+    <div id="lpYB"><span class="lb">一次領的錢，放進配息的地方，年配息率</span><div class="seg" data-seg="lpY"><button data-v="3">3%</button><button data-v="5">5%</button><button data-v="7">7%</button><button data-v="c">自訂</button></div><input type="number" id="lp_yc" step="0.5" inputmode="decimal" placeholder="輸入年配息率（%）" style="display:none;margin-top:8px"><p class="meta">只領配息、本金保留；假設值，非保證</p></div>
     <p class="meta" id="o_lpCmp" style="display:none"></p>
     <div id="oldBox" style="display:none;border:2px dashed var(--acc);border-radius:14px;padding:4px 12px 12px;margin-top:14px">
       <h3 style="text-align:center;font-size:18px;margin-top:10px">勞退舊制（2005 年 7 月前的年資）</h3>
@@ -186,16 +187,17 @@ td.neg{color:var(--red)}
       <span class="lb">勞退專戶累積金額</span>
       <div class="seg" data-seg="lpMode"><button data-v="simple">幫我估算</button><button data-v="detail">我知道金額（細算）</button></div>
       <p class="meta" id="o_lpEst"></p>
+      <label for="lp_s">勞退自提（%）</label><input type="number" id="lp_s" step="0.5" inputmode="decimal" placeholder="沒有自提填 0">
+      <p class="meta">自提 0～6%，從現在到退休每月多提繳；沒有就填 0</p>
       <div id="lpDetail">
         <label for="lp_b">目前專戶累積（萬元）</label><input type="number" id="lp_b" step="0.1" inputmode="decimal">
         <p class="meta">可在勞保局 e 化服務系統或「勞動部勞工保險局」App 查詢</p>
-        <div class="row3">
-          <div><label for="lp_s">自提（%）</label><input type="number" id="lp_s" step="0.5" inputmode="decimal"></div>
+        <div class="row2">
           <div><label for="lp_g">年調薪（%）</label><input type="number" id="lp_g" step="0.5" inputmode="decimal"></div>
           <div><label for="lp_r">年報酬（%）</label><input type="number" id="lp_r" step="0.5" inputmode="decimal"></div>
         </div>
       </div>
-      <p class="meta">雇主提繳 6%，自提 0～6%；月提繳工資上限以 15 萬元估算。估算模式：勞退新制自 94 年 7 月起算、不自提、年調薪 2%、年報酬 3%。客戶多選擇一次領，試算以一次領計，實際以勞保局試算為準</p>
+      <p class="meta">雇主提繳 6%，自提 0～6%；月提繳工資上限以 15 萬元估算。估算模式：勞退新制自 94 年 7 月起算、年調薪 2%、年報酬 3%；過去的累積不含自提，自提依上方設定從現在起算。實際以勞保局試算為準</p>
     </details>
   </div>
   <div data-who-only="G">
@@ -234,6 +236,7 @@ td.neg{color:var(--red)}
       <div class="row2">
         <div class="stat dk"><small>勞保老年年金（每月）</small><strong id="o_fLb"></strong><em id="o_fLbF"></em></div>
         <div class="stat dk"><small>勞退專戶（一次領）</small><strong id="o_fLp"></strong><em id="o_fLpF"></em></div>
+        <span class="lb">一次領的錢，放進配息的地方，年配息率</span><div class="seg" data-seg="lpY"><button data-v="3">3%</button><button data-v="5">5%</button><button data-v="7">7%</button><button data-v="c">自訂</button></div><p class="meta">自訂請到「勞工」身分的設定輸入；只領配息、本金保留，假設值非保證</p>
       </div>
     </div>
     <span class="lb" style="margin-top:12px">國民年金</span>
@@ -327,6 +330,7 @@ td.neg{color:var(--red)}
     <div><label for="pre_l">退休時可領回一筆（萬元）</label><input type="number" id="pre_l" inputmode="decimal"></div>
     <div><label for="pre_m">退休後每月可領（元）</label><input type="number" id="pre_m" inputmode="numeric"></div>
   </div>
+  <div id="preYB"><span class="lb">領回的那一筆，放進配息的地方，年配息率</span><div class="seg" data-seg="preY"><button data-v="3">3%</button><button data-v="5">5%</button><button data-v="7">7%</button><button data-v="c">自訂</button></div><input type="number" id="pre_yc" step="0.5" inputmode="decimal" placeholder="輸入年配息率（%）" style="display:none;margin-top:8px"></div>
   <p class="meta" id="o_pre" style="text-align:left"></p>
   <div class="stat dk"><small id="o_preGL"></small><strong id="o_preG"></strong><em id="o_preGT"></em></div>
   <div class="btns"><button data-go="3">上一步</button><button class="go" data-go="4">看怎麼補</button></div>
@@ -596,7 +600,8 @@ if(!S.mig13){S.ret=65;S.yr=65;S.end=DEF.end;S.n.r=5;S.exTo='n';S.pf={code:'PF65'
 S.exTo='n';
 if(!S.mig14){S.u.yp=9;S.mig14=1}
 if(S.u.no==null){S.u.no=(+S.u.amt>0)?0:1;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}
-function preAt(a){var p=S.pre||{},n=S.end-S.ret+1;return a>=S.ret?((+p.l||0)*1e4/n+(+p.m||0)*12):0}
+function yOf(o){var v=o&&o.y;return (v==='c'?Math.max(0,+o.yc||0):(+v||5))/100}function lpY(){return yOf(S.lp)}function preY(){return yOf(S.pre)}
+function preAt(a){var p=S.pre||{};return a>=S.ret?((+p.l||0)*1e4*preY()+(+p.m||0)*12):0}
 function pen(r){return r.v[0]+r.v[1]+r.v[2]+(r.v[7]||0)}
 function save(){try{localStorage.setItem('retireV10',JSON.stringify(S))}catch(e){}}
 var STEPS=['身分','退休金','需求','通膨','資金','條件','怎麼領','結果','每一年','總結','已準備','總結'];
@@ -621,7 +626,7 @@ function hwN(){var y=+S.hw.y||0,w=21103,A=w*y*0.0065+4049,B=w*y*0.013;return{m:y
 function fLab(){var f=S.f,w=Math.min(+f.w||0,45800),y=+f.y||0,A=w*y*0.00775+3000,B=w*y*0.0155,adj=cl(1+0.04*((+f.la||65)-65),0.8,1.2);return{m:(f.u&&y>=15)?Math.max(A,B)*adj:0,ok:y>=15,adj:adj}}
 function fLp(){var f=S.f,A=Math.max(60,S.ret),b=0,c=Math.min(150000,+f.w||0)*cl(+f.s||0,0,6)/100*12;if(f.u)for(var a=S.age;a<A;a++){b=b*1.03+(a<S.ret?c*1.015:0)}return{A:A,bal:b,sp:b/(S.end-A+1),m:0,L:99}}
 function lifeExp(a){var t={60:23,61:22,62:21,63:21,64:20,65:19,66:18,67:18,68:17,69:16,70:16};return t[a]||Math.max(8,Math.round(16-(a-70)*0.8))}
-function laborPen(){var dt=S.lp.mode==='detail',a0=S.age,A=Math.max(60,S.ret),b=dt?S.lp.b*1e4:lpEst().b,w=S.lp.w,r=(dt?S.lp.r:3)/100,g=(dt?S.lp.g:2)/100,sp=dt?cl(S.lp.s,0,6):0;
+function laborPen(){var dt=S.lp.mode==='detail',a0=S.age,A=Math.max(60,S.ret),b=dt?S.lp.b*1e4:lpEst().b,w=S.lp.w,r=(dt?S.lp.r:3)/100,g=(dt?S.lp.g:2)/100,sp=cl(+S.lp.s||0,0,6);
  for(var a=a0;a<A;a++){var wage=Math.min(150000,w*Math.pow(1+g,a-a0)),c=wage*(0.06+sp/100)*12;if(a>=S.ret)c=0;b=b*(1+r)+c*(1+r/2)}
  var L=lifeExp(A),i=0.011473/12,n=L*12,f=(1-Math.pow(1+i,-n))/i;return{A:A,bal:b,m:b/f,L:L,sp:b/(S.end-A+1)}}
 function govPen(){var y=cl(S.g.y,0,40),rate=y<15?0:(y>=35?(0.6+Math.min(5,y-35)*0.005):0.3+(y-15)*0.015),m=S.g.b*2*rate;if(m>0)m=Math.max(m,32160);var adj=cl(1-0.04*(65-S.g.a),0.8,1);return{m:m*adj,rate:rate,adj:adj,ok:y>=15}}
@@ -707,7 +712,7 @@ function pensionAt(a){var v=[0,0,0];
  else{var m=milPen();if(a>=S.ret)v[2]=m.m*12}
  return v}
 function calc(X){X=X||0;var U=uos(),PF=pfSim(U),to=S.exTo||'n',xn=to==='n'?X*12:to==='half'?X*6:0,xp=to==='pf'?X*12:to==='half'?X*6:0,P2=xp>0?pfSim(U,xp):null,pe=S.age+S.pf.pay,xfn=function(a){return xn+(a>=pe?xp:0)};
- var lp=S.who==='L'?laborPen():(S.who==='F'&&S.f.u)?fLp():null,mo=lp&&S.lp.take==='month',sp=lp?(mo?lp.m*12:lp.sp):0;
+ var lp=S.who==='L'?laborPen():(S.who==='F'&&S.f.u)?fLp():null,mo=lp&&S.lp.take==='month',sp=lp?(mo?lp.m*12:lp.bal*lpY()):0;
  var odp=S.who==='L'?oldPen():{sp:0};
  function base(a){var p=pensionAt(a);return [p[0],(lp&&a>=lp.A&&(!mo||a<lp.A+lp.L)?sp:0)+odp.sp,p[2],U.rows[a].inc,0,PF.rows[a].inc,0,preAt(a)]}
  var gap=function(a){var b=base(a);return need(a)-b.reduce(function(x,y){return x+y},0)};
@@ -728,7 +733,7 @@ function renderStatic(){
  $('lg').innerHTML=SER.map(function(s){return '<span><i style="background:var('+s[1]+')"></i>'+s[0]+'</span>'}).join('')+'<span><i style="background:var(--red);height:3px"></i>生活費</span>';
 }
 function fill(){
- [['n_tc','n.tc'],['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['u_yp','u.yp'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
+ [['lp_yc','lp.yc'],['pre_yc','pre.yc'],['n_tc','n.tc'],['age','age'],['ret','ret'],['end','end'],['inf','inf'],['share','share'],['buy','buy'],['sell','sell'],['u_amt','u.amt'],['lb_w','lb.w'],['lb_y','lb.y'],['od_y','od.y'],['od_w','od.w'],['st','st'],['lb_a','lb.a'],['lp_b','lp.b'],['lp_w','lp.w'],['lp_s','lp.s'],['lp_g','lp.g'],['lp_r','lp.r'],['g_b','g.b'],['g_y','g.y'],['g_a','g.a'],['m_b','m.b'],['f_m','f.m'],['u_yp','u.yp'],['a_y','ag.y'],['a_amt','ag.amt'],['a_r','ag.r'],['h_y','hw.y'],['pre_l','pre.l'],['pre_m','pre.m'],['f_a','f.a'],['f_w','f.w'],['f_y','f.y'],['f_la','f.la'],['f_s','f.s'],['m_y','m.y'],['n_S','n.S'],['n_r','n.r'],['pf_code','pf.code'],['pf_code2','pf.code'],['yr','yr'],['c0','n.c0'],['cs','n.cs']].forEach(function(p){$(p[0]).value=getK(p[1]);$(p[0]).setAttribute('data-k',p[1])});
  [].forEach.call(document.querySelectorAll('[data-it]'),function(el){el.value=S.items[+el.getAttribute('data-it')]});
  [].forEach.call(document.querySelectorAll('[data-fi]'),function(el){el.value=S.u.f[+el.getAttribute('data-fi')][el.getAttribute('data-fk')]});
 }
@@ -740,14 +745,14 @@ function update(){
  $('h0').textContent='今天 '+S.age+' 歲';$('h1').textContent=S.ret+' 歲退休';$('h2').textContent=S.end+' 歲';
  [].forEach.call(document.querySelectorAll('[data-who]'),function(b){b.classList.toggle('on',b.getAttribute('data-who')===S.who)});
  [].forEach.call(document.querySelectorAll('[data-who-only]'),function(b){b.style.display=b.getAttribute('data-who-only')===S.who?'block':'none'});$('oldBtn').style.display=S.who==='L'?'':'none';
- setSeg('sex',S.sex);setSeg('lbYm',S.lb.ym);setSeg('lbCut',S.lb.cut);setSeg('lpMode',S.lp.mode);setSeg('lpTake',S.lp.take);setSeg('nR',S.n.r);[].forEach.call(document.querySelectorAll('.nrC'),function(x){if(document.activeElement!==x)x.value=([4,5,6,7,8].indexOf(+S.n.r)<0)?S.n.r:''});setSeg('nSm',S.n.Sm);S.n.post='div';setSeg('cv',S.n.c0+','+S.n.cs);setSeg('nSplit',S.n.split);setSeg('nTy',S.n.ty||'auto');setSeg('sdlSa',S.sdlSa==null?50:S.sdlSa);var Nn=R.N;$('o_nTy').innerHTML=capTxt(Nn)+(Nn.alts?'<br><br>'+Nn.alts.map(function(o){var r=o.rows[S.ret]?o.rows[S.ret].w:0;return (o===Nn?'✓ ':'')+tyName(o.ty)+'：目標保費 '+n0(o.T)+'／年，保額 '+wan(o.Sv)+'，退休第一年配息約 '+n0(r/12)+'／月'+(o.exam?'（需體檢）':'')}).join('<br>'):'')+'<br>自動選擇：在免體檢的方式裡，比較退休後領到的配息，選最多的。<br>甲型＝身故時領保額或帳戶價值較高者；乙型＝身故時領保額＋帳戶價值。乙型存錢時保額可以設低，比較省費用；退休後甲型的保險成本比較低。';$('ymKey').style.display=S.lb.ym==='key'?'block':'none';$('lpDetail').style.display=S.lp.mode==='detail'?'block':'none';setSeg('mk',S.m.k);setSeg('nAfter',S.n.after);
+ setSeg('sex',S.sex);setSeg('lbYm',S.lb.ym);setSeg('lbCut',S.lb.cut);setSeg('lpMode',S.lp.mode);setSeg('lpTake',S.lp.take);setSeg('lpY',S.lp.y||'5');setSeg('preY',(S.pre&&S.pre.y)||'5');$('lp_yc').style.display=S.lp.y==='c'?'':'none';$('pre_yc').style.display=(S.pre&&S.pre.y==='c')?'':'none';$('lpYB').style.display=(S.lp.take==='month'&&S.who==='L')?'none':'';$('preYB').style.display=(S.pre&&+S.pre.l>0)?'':'none';setSeg('nR',S.n.r);[].forEach.call(document.querySelectorAll('.nrC'),function(x){if(document.activeElement!==x)x.value=([4,5,6,7,8].indexOf(+S.n.r)<0)?S.n.r:''});setSeg('nSm',S.n.Sm);S.n.post='div';setSeg('cv',S.n.c0+','+S.n.cs);setSeg('nSplit',S.n.split);setSeg('nTy',S.n.ty||'auto');setSeg('sdlSa',S.sdlSa==null?50:S.sdlSa);var Nn=R.N;$('o_nTy').innerHTML=capTxt(Nn)+(Nn.alts?'<br><br>'+Nn.alts.map(function(o){var r=o.rows[S.ret]?o.rows[S.ret].w:0;return (o===Nn?'✓ ':'')+tyName(o.ty)+'：目標保費 '+n0(o.T)+'／年，保額 '+wan(o.Sv)+'，退休第一年配息約 '+n0(r/12)+'／月'+(o.exam?'（需體檢）':'')}).join('<br>'):'')+'<br>自動選擇：在免體檢的方式裡，比較退休後領到的配息，選最多的。<br>甲型＝身故時領保額或帳戶價值較高者；乙型＝身故時領保額＋帳戶價值。乙型存錢時保額可以設低，比較省費用；退休後甲型的保險成本比較低。';$('ymKey').style.display=S.lb.ym==='key'?'block':'none';$('lpDetail').style.display=S.lp.mode==='detail'?'block':'none';setSeg('mk',S.m.k);setSeg('nAfter',S.n.after);
  // 1
  var p1='';
  if(S.who==='L'){var li=laborIns(),lp=laborPen();$('o_p1T').textContent='勞保＋勞退';$('o_p1S').textContent='勞保年金看投保薪資與年資，勞退看個人專戶累積多少';
   $('o_lbA').textContent=S.lb.a+' 歲';$('o_lbYs').textContent='勞保年資約 '+li.y+' 年';var le=lpEst();$('o_lpEst').textContent=S.lp.mode==='simple'?('依目前月薪與 '+le.n+' 年提繳年資估算，目前約累積 '+wan(le.b)):'';$('o_lb').textContent=li.ok?ntd(li.m):'年資未滿 15 年';
   $('o_lbF').textContent=li.ok?(S.lb.a+' 歲起領'+(S.lb.cut<1?'，保守打 '+Math.round(S.lb.cut*10)+' 折':'')+(li.adj!==1?('，'+(li.adj<1?'提前':'延後')+'請領 '+(li.adj<1?'減':'增')+Math.round(Math.abs(1-li.adj)*100)+'%'):'')):'未滿 15 年只能一次請領';
   var odv=oldPen();$('oldBox').style.display=S.od.on?'block':'none';$('oldBtn').classList.toggle('on',!!S.od.on);setSeg('odGot',String(S.od.got||0));$('o_od').textContent=S.od.got?'已領，不計入':odv.ok?wan(odv.b*S.od.w):'不符請領條件';$('o_odT').textContent=S.od.got?'已經領過的舊制退休金，請算進目前存款或其他資產，不再重複計入退休收入':odv.ok?(odv.b+' 個基數 × '+ntd(S.od.w)+'；平均分到 '+S.ret+'～'+S.end+' 歲每月約 '+ntd(odv.b*S.od.w/(S.end-S.ret+1)/12)):'舊制年資須在同一公司：25 年以上，或 55 歲且 15 年，或 60 歲且 10 年';
-  var mo=S.lp.take==='month';$('o_lpCmp').textContent='月領每月約 '+ntd(lp.m)+'，領到 '+(lp.A+lp.L)+' 歲（平均餘命 '+lp.L+' 年）為止；一次領 '+wan(lp.bal)+'，平均分到 '+S.end+' 歲每月約 '+ntd(lp.sp/12)+'，'+S.end+' 歲用完';$('o_lpL').textContent=mo?('勞退月領（'+lp.A+' 歲起）'):('勞退一次領（'+lp.A+' 歲）');$('o_lp').textContent=mo?ntd(lp.m):wan(lp.bal);$('o_lpF').textContent=(mo?('領到 '+(lp.A+lp.L)+' 歲為止'):('每月約 '+ntd(lp.sp/12)))+(S.ret<60?'；勞退最早 60 歲才能請領':'');
+  var mo=S.lp.take==='month';$('o_lpCmp').textContent='月領每月約 '+ntd(lp.m)+'，領到 '+(lp.A+lp.L)+' 歲（平均餘命 '+lp.L+' 年）為止；一次領 '+wan(lp.bal)+'，放進年配息 '+(lpY()*100).toFixed(1).replace(/\.0$/,'')+'% 的地方，每月約 '+ntd(lp.bal*lpY()/12)+'，本金保留';$('o_lpL').textContent=mo?('勞退月領（'+lp.A+' 歲起）'):('勞退一次領（'+lp.A+' 歲）');$('o_lp').textContent=mo?ntd(lp.m):wan(lp.bal);$('o_lpF').textContent=(mo?('領到 '+(lp.A+lp.L)+' 歲為止'):('每月約 '+ntd(lp.bal*lpY()/12)))+(S.ret<60?'；勞退最早 60 歲才能請領':'');
   p1='勞保每月約 '+ntd(li.ok?li.m:0)+'（'+S.lb.a+' 歲起）'+(S.od.on&&odv.ok?'，舊制一次領約 '+wan(odv.amt):'')+'，勞退 '+(S.lp.take==='month'?(lp.A+' 歲起每月約 '+ntd(lp.m)):(lp.A+' 歲一次領約 '+wan(lp.bal)));}
  else if(S.who==='G'){var g=govPen();$('o_p1T').textContent='公教月退休金';$('o_p1S').textContent='依均俸、年資與所得替代率計算';$('o_gA').textContent=S.g.a+' 歲';
   $('o_g').textContent=g.ok?ntd(g.m):'年資未滿 15 年';$('o_gF').textContent=g.ok?('所得替代率 '+(g.rate*100).toFixed(1)+'%'+(g.adj<1?'，減額 '+Math.round((1-g.adj)*100)+'%':'')):'未滿 15 年只能領一次退休金';
@@ -756,7 +761,7 @@ function update(){
  else if(S.who==='H'){var hn=hwN();$('o_p1T').textContent='家管／待業';$('o_p1S').textContent='國民年金老年年金';$('o_hN').textContent=ntd(hn.m);$('o_hNF').textContent='65 歲起，以現在金額計（估計）';p1=''}
  else if(S.who==='N'){$('o_p1T').textContent='不計算政府退休金';$('o_p1S').textContent='只看自己準備的部分';p1=''}
  else if(S.who==='F'){var fu=!!S.f.u,fl=fLab(),fp2=fLp();setSeg('fU',fu?'1':'0');$('fUBox').style.display=fu?'block':'none';$('fNo').style.display=fu?'none':'block';$('o_p1T').textContent='自由業';$('o_p1S').textContent=fu?'依投保資料試算勞保與勞退':'勞保、勞退需確認投保狀況，確認後可再修改';
-  if(fu){$('o_fLb').textContent=fl.ok?ntd(fl.m):'年資未滿 15 年';$('o_fLbF').textContent=fl.ok?(S.f.la+' 歲起領'+(fl.adj!==1?'，'+(fl.adj<1?'提前減':'延後增')+Math.round(Math.abs(1-fl.adj)*100)+'%':'')):'未滿 15 年只能一次請領';$('o_fLp').textContent=wan(fp2.bal);$('o_fLpF').textContent=(+S.f.s>0)?(fp2.A+' 歲領；平均分到 '+S.end+' 歲每月約 '+ntd(fp2.sp/12)):'目前沒有自願提繳'}
+  if(fu){$('o_fLb').textContent=fl.ok?ntd(fl.m):'年資未滿 15 年';$('o_fLbF').textContent=fl.ok?(S.f.la+' 歲起領'+(fl.adj!==1?'，'+(fl.adj<1?'提前減':'延後增')+Math.round(Math.abs(1-fl.adj)*100)+'%':'')):'未滿 15 年只能一次請領';$('o_fLp').textContent=wan(fp2.bal);$('o_fLpF').textContent=(+S.f.s>0)?(fp2.A+' 歲領；放配息每月約 '+ntd(fp2.bal*lpY()/12)):'目前沒有自願提繳'}
   var fx=[];if(fu&&fl.m>0)fx.push('勞保每月約 '+ntd(fl.m)+'（'+S.f.la+' 歲起）');if(fu&&fp2.bal>0)fx.push('勞退約 '+wan(fp2.bal));if(+S.f.m>0)fx.push('國民年金每月約 '+ntd(+S.f.m)+'（'+Math.max(S.f.a,S.ret)+' 歲起）');p1=fx.length?(fx.join('、')+'（估計）'):'目前沒有任何政府年金，退休生活費全部要自己準備';}
  else{var m=milPen();$('o_p1T').textContent='軍職月退俸';$('o_p1S').textContent='服役滿 20 年，退伍後就能按月領';
   $('o_m').textContent=m.ok?ntd(m.m):'服役未滿 20 年';$('o_mF').textContent=m.ok?('俸率 '+(m.rate*100).toFixed(0)+'%'):'未滿 20 年只能領退伍金';p1='每月約 '+ntd(m.m)+'，自 '+S.ret+' 歲退伍起';}
@@ -779,7 +784,7 @@ function update(){
  $('o_hvG').innerHTML=seg2.map(function(g){return '<div style="background:rgba(255,255,255,.12);border-radius:12px;padding:10px 6px"><small>'+g[0]+'</small><strong style="font-size:26px">每月 '+ntd(g[1])+'</strong><em>約佔生活費 '+(g[2]?Math.round(g[1]/g[2]*100):0)+'%</em></div>'}).join('');
  $('o_hvL').textContent='';$('o_hv').textContent='每月 '+ntd(h0);
  $('o_hvT').textContent='約佔每月生活費 '+ntd(nd0)+' 的 '+(nd0?Math.round(h0/nd0*100):0)+'%'+(rl&&rl.a>S.ret?'；'+rl.a+' 歲勞保開始領後，每月約 '+ntd(pen(rl)/12)+'（'+Math.round(pen(rl)/rl.need*100)+'%）':'');
- var pl=+S.pre.l||0,pm=+S.pre.m||0;$('o_pre').textContent=(pl||pm)?('已計入：'+(pl?'一筆 '+wan(pl*1e4)+'，平均分到 '+S.ret+'～'+S.end+' 歲每月約 '+ntd(pl*1e4/(S.end-S.ret+1)/12):'')+(pl&&pm?'；':'')+(pm?'每月 '+ntd(pm)+'，'+S.ret+' 歲起':'')):'';var g0=r0?Math.max(0,r0.need-pen(r0)+(r0.v[7]||0))/12:0,g1=r0?Math.max(0,r0.need-pen(r0))/12:0;$('o_preGL').textContent=S.ret+' 歲退休那年，每月還差';$('o_preG').textContent=ntd(g1);$('o_preGT').textContent=(pl||pm)?('加上已準備的，比原本 '+ntd(g0)+' 少了 '+ntd(g0-g1)):'還沒填已準備的部分';
+ var pl=+S.pre.l||0,pm=+S.pre.m||0;$('o_pre').textContent=(pl||pm)?('已計入：'+(pl?'一筆 '+wan(pl*1e4)+'，放進年配息 '+(preY()*100).toFixed(1).replace(/\.0$/,'')+'% 的地方，每月約 '+ntd(pl*1e4*preY()/12)+'（本金保留）':'')+(pl&&pm?'；':'')+(pm?'每月 '+ntd(pm)+'，'+S.ret+' 歲起':'')):'';var g0=r0?Math.max(0,r0.need-pen(r0)+(r0.v[7]||0))/12:0,g1=r0?Math.max(0,r0.need-pen(r0))/12:0;$('o_preGL').textContent=S.ret+' 歲退休那年，每月還差';$('o_preG').textContent=ntd(g1);$('o_preGT').textContent=(pl||pm)?('加上已準備的，比原本 '+ntd(g0)+' 少了 '+ntd(g0-g1)):'還沒填已準備的部分';
  $('o_infM').textContent='';
  // 4
  var sum=S.u.f.reduce(function(a,f){return a+(+f.p||0)},0);S.u.f.forEach(function(f,i){var el=document.querySelector('[data-fy="'+i+'"]');el.textContent='年化 '+(f.nav>0?f.div/f.nav*1200:0).toFixed(2)+'%'});
@@ -1005,7 +1010,7 @@ document.addEventListener('click',function(e){var t=e.target.closest?e.target.cl
  if(t.id==='resetBtn'||t.id==='resetBtn2'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var keep={buy:S.buy,sell:S.sell,u:{f:S.u.f}};S=JSON.parse(JSON.stringify(DEF));S.buy=keep.buy;S.sell=keep.sell;S.u.f=keep.u.f;S.mig11=S.mig12=S.mig13=1;S.u.no=0;S.ex=0;S.exAuto=0;S.exTo='n';try{localStorage.removeItem('retireV10')}catch(e){}fill();update();go(0);window.scrollTo(0,0);return}
  if(sg==='fU'){S.f.u=+t.getAttribute('data-v');update();return}
  if(sg==='lump'){if(t.getAttribute('data-v')==='n'){S.u.no=1}else{S.u.no=0;if(!(+S.u.amt>0))S.u.amt=S.u.prev||300}$('u_amt').value=S.u.amt;S.exAuto=0;update();go(S.step);return}
- if(sg){var v=t.getAttribute('data-v');if(sg==='sex')S.sex=v;else if(sg==='mk')S.m.k=v;else if(sg==='lbYm')S.lb.ym=v;else if(sg==='lbCut')S.lb.cut=+v;else if(sg==='lpMode')S.lp.mode=v;else if(sg==='lpTake')S.lp.take=v;else if(sg==='exTo')S.exTo=v;else if(sg==='nSm')S.n.Sm=v;else if(sg==='sdlSa')S.sdlSa=+v;else if(sg==='odGot')S.od.got=+v;else if(sg==='mode'){S.mode=v;update();go(S.step);return}else if(sg==='cv'){var pp=v.split(',');S.n.c0=+pp[0];S.n.cs=+pp[1];$('c0').value=S.n.c0;$('cs').value=S.n.cs}else if(sg==='nPost')S.n.post=v;else if(sg==='nSplit')S.n.split=v;else if(sg==='nTy')S.n.ty=v;else if(sg==='nR'){S.n.r=+v;$('n_r').value=v}else if(sg==='nAfter')S.n.after=v;update();return}
+ if(sg){var v=t.getAttribute('data-v');if(sg==='sex')S.sex=v;else if(sg==='mk')S.m.k=v;else if(sg==='lbYm')S.lb.ym=v;else if(sg==='lbCut')S.lb.cut=+v;else if(sg==='lpMode')S.lp.mode=v;else if(sg==='lpY')S.lp.y=v;else if(sg==='preY')S.pre.y=v;else if(sg==='lpTake')S.lp.take=v;else if(sg==='exTo')S.exTo=v;else if(sg==='nSm')S.n.Sm=v;else if(sg==='sdlSa')S.sdlSa=+v;else if(sg==='odGot')S.od.got=+v;else if(sg==='mode'){S.mode=v;update();go(S.step);return}else if(sg==='cv'){var pp=v.split(',');S.n.c0=+pp[0];S.n.cs=+pp[1];$('c0').value=S.n.c0;$('cs').value=S.n.cs}else if(sg==='nPost')S.n.post=v;else if(sg==='nSplit')S.n.split=v;else if(sg==='nTy')S.n.ty=v;else if(sg==='nR'){S.n.r=+v;$('n_r').value=v}else if(sg==='nAfter')S.n.after=v;update();return}
  if(t.hasAttribute('data-go')){go(+t.getAttribute('data-go'));window.scrollTo(0,0)}});
 if(window.ResizeObserver){var ro=new ResizeObserver(drawChart);ro.observe($('chart'))}else window.addEventListener('resize',drawChart);
 update();go(S.step||0);
