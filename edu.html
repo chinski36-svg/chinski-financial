@@ -361,6 +361,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <h2>已經準備了多少？</h2>
   <p class="sub">沒有就填 0</p>
   <label for="sav">現在已存的教育金（存款、基金等）</label>
+  <p class="why" style="margin:0 0 6px">試算會以定存 1.5% 估算這筆錢</p>
   <div class="unit"><input type="number" id="sav" inputmode="decimal" data-k="sav"><span>萬</span></div>
   <div id="splitW">
     <span class="lb">這筆錢怎麼分給孩子？</span>
@@ -558,13 +559,14 @@ function inScope(it){return S.scope==='all'||it.a>=18||it.cat==='trip'}
 
 /* ---------- 存錢模擬 ---------- */
 function mi(){return Math.pow(1+rate()/100,1/12)-1}
+var SAVR=1.5;
 function sim(W,N,maxM,C,S0,pol,delay){
- var i=mi(),bal=S0,Y=0,ok=true;
+ var i=mi(),iS=Math.pow(1+SAVR/100,1/12)-1,sb=S0,cb=0,Y=0,ok=true;
  for(var m=0;m<=maxM;m++){
-  if(m===N){bal+=pol;Y=bal}
-  if(W[m]){bal-=W[m];if(bal<-0.5)ok=false}
-  if(m>=delay&&m<N)bal+=C;
-  bal*=1+i;
+  if(m===N){sb+=pol;Y=sb+cb}
+  if(W[m]){var w=W[m],u=Math.min(Math.max(sb,0),w);sb-=u;cb-=w-u;if(cb<-0.5)ok=false}
+  if(m>=delay&&m<N)cb+=C;
+  sb*=1+iS;cb*=1+i;
  }
  return {ok:ok,Y:Y};
 }
@@ -768,9 +770,10 @@ function chart(years,minY,maxY){
 function monthly(R){
  if(R.T){$('o_waitB').style.display='none';$('usdBox').style.display='none';return}
  var E=num(S.mon);
- var enough=R.X<=0;
+ var enough=R.X<=0,exS=0,exP=0,exV=0;R.kids.forEach(function(k){exS+=k.S0;exP+=k.pol;exV+=k.S0*Math.pow(1+SAVR/100,k.N/12)});
+ var exT=(exS>0||exP>0)?'已有的準備已先扣掉：'+(exS>0?'已存的 '+wan(exS)+'（以定存 '+SAVR+'% 估）到 18 歲約 '+wan(exV):'')+(exS>0&&exP>0?'，加上':'')+(exP>0?'保單 18 歲可領 '+wan(exP):'')+(enough?'。':'，所以每月只要再存這些。'):'';
  $('o_mon').textContent=enough?(R.need>0?'不用另外存':'沒有要準備的費用'):yuan(R.X);
- $('o_monE').innerHTML=enough&&R.need>0?'已有的準備到 18 歲時約 <b style="color:var(--deep)">'+wan(R.noY)+'</b>，已超過需要的 '+wan(R.need)+'，目前的準備已經夠了':E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）';
+ $('o_monE').innerHTML=(exT?'<span style="display:block;margin-bottom:4px">'+exT+'</span>':'')+(enough&&R.need>0?'已有的準備到 18 歲時約 <b style="color:var(--deep)">'+wan(R.noY)+'</b>，已超過需要的 '+wan(R.need)+'，目前的準備已經夠了':E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）');
  var h='';
  for(var i=0;i<R.kids.length;i++){var k=R.kids[i];
   h+='<div><span>'+kname(i)+' 18 歲（'+k.yr18+' 年）準備好 <b>'+wan(k.Y)+'</b></span><span>'+(k.C>0?'每月 '+fmt(k.C):'已足夠')+'</span></div>'}
