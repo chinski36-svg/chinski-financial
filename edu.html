@@ -200,6 +200,23 @@ html.pro .cta{display:none}
 html.team .cta,html.team .repbox{display:none!important}
 html.pro .me{display:none!important}
 html.team .me{display:none!important}
+.tm{display:none}html.team .tm{display:block}
+.tmR{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin:14px 0}.tmR svg{width:104px;height:104px;-webkit-flex:none;flex:none;margin-right:14px}.tmR p{margin:0;font-size:15px;line-height:1.65}.tmR b{font-size:17px;color:var(--deep)}
+.tmB{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;background:#fff}.tmB h3{font-size:17px;margin:2px 0 10px;text-align:center;color:var(--ink)}
+.tmL{margin:0;padding-left:22px}.tmL li{margin:9px 0;line-height:1.5}.tmL b{display:block;font-size:15.5px}.tmL span{font-size:14px;color:var(--mut)}
+.tmP{background:var(--hi);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:15px;line-height:1.6}
+.tmC{display:grid;grid-gap:8px}.tmC button,.tmQ button{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink)}
+.tmC button:before{content:'☐ ';color:var(--mut)}.tmC button.on:before{content:'☑ ';color:var(--main)}.tmC small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-left:22px}
+.tmQ{display:grid;grid-template-columns:1fr 1fr;grid-gap:8px}.tmQ button{text-align:center;font-size:14.5px}.tmQ.one{grid-template-columns:1fr}
+.tmC button.on,.tmQ button.on{border-color:var(--main);background:var(--soft);color:var(--main)}
+.tmGo{display:block;margin-top:14px;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff!important;font-weight:800;font-size:17px;text-align:center;text-decoration:none}
+.tmNote{font-size:13px;color:var(--mut);text-align:center;margin:6px 0 0}
+.ph{display:none}html.ph-on .ph{display:block}
+.phx{border-left:3px solid var(--gold);background:var(--warn);border-radius:0 12px 12px 0;padding:10px 12px;margin:12px 0;text-align:left;font-size:14px;line-height:1.8}
+.phx:before{content:'給夥伴｜';font-weight:800;color:var(--gold)}
+.phBtn{display:none;position:fixed;right:10px;bottom:10px;z-index:50;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--mut);font-size:12px;border-radius:999px;padding:6px 12px;cursor:pointer}
+html.team .phBtn{display:block}html.ph-on .phBtn{background:var(--gold);color:#fff;border-color:var(--gold)}
+@media print{.phBtn,.tm{display:none!important}}
 .repbox{display:none;margin-top:18px;border:2px dashed var(--sand);border-radius:16px;padding:6px 14px 16px}
 html.pro .repbox{display:block}
 .key{margin-top:16px;background:var(--deep);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-size:15px;font-weight:700;line-height:1.6}
@@ -453,6 +470,29 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <div class="tot" id="o_tot"></div>
   <div class="bars" id="o_bars"></div>
   <div class="msg">先從現在存得起的金額開始，之後收入增加時，我會定期跟您聯絡，一起調整。</div>
+  <div class="tm">
+  <div class="tmR" id="o_tmR"></div>
+  <div class="ph phx" id="o_tmPh1"></div>
+  <div class="tmB"><h3>今天還沒算到的三件事</h3>
+    <ol class="tmL">
+      <li><b>萬一爸媽發生事情，孩子的教育金還在嗎？</b><span>今天算的是「爸媽都平安、每月都存得下來」的情況。如果收入中斷，存錢計畫也會跟著停下來。</span></li>
+      <li><b>現有的存款和保單，放對地方了嗎？</b><span>同樣一筆錢，放在不同地方，到孩子 18 歲時可能差很多。</span></li>
+      <li><b>每月存多少最輕鬆？存在哪裡適合您家？</b><span>依您家的收入、孩子的年紀和存錢習慣，排出每個孩子自己的時間表。</span></li>
+    </ol>
+    <p class="tmP">這些要看您家的實際情況才算得準。下次約 40 分鐘，幫您整理一份<b>專屬的子女教育金規劃</b>，讓每個孩子要用錢的時候，錢都已經準備好。</p></div>
+  <div class="tmB"><h3>下次見面前，可以先準備</h3>
+    <div class="tmC" id="tmChk"><button data-tc="1">家裡現有的保單<small>拍照就可以，找不到也沒關係</small></button><button data-tc="2">孩子現在每月的學習花費<small>才藝、補習、安親，抓個大概就好</small></button><button data-tc="3">爸媽對孩子未來讀書的想法<small>國內、出國都可以，先聊聊就好</small></button></div></div>
+  <div class="tmB"><h3>您最想先了解哪個部分？</h3>
+    <div class="tmQ" id="tmTop"><button data-tt="每月存多少最輕鬆">每月存多少最輕鬆</button><button data-tt="萬一爸媽有狀況怎麼辦">萬一爸媽有狀況怎麼辦</button><button data-tt="手邊的錢怎麼放">手邊的錢怎麼放</button><button data-tt="出國讀書要準備多少">出國讀書要準備多少</button></div>
+    <h3 style="margin-top:14px">您希望什麼時候開始準備？</h3>
+    <div class="tmQ one" id="tmWhen"><button data-tw="想早點開始">想早點開始，越早越輕鬆</button><button data-tw="今年內開始">今年內開始</button><button data-tw="先多了解再決定">先多了解，再決定</button></div>
+    <h3 style="margin-top:14px">方便的時間</h3>
+    <div class="tmQ" id="tmTime"><button data-tm="平日白天">平日白天</button><button data-tm="平日晚上">平日晚上</button><button data-tm="週末白天">週末白天</button><button data-tm="週末晚上">週末晚上</button></div>
+    <a class="tmGo" id="tmGo" href="#" target="_blank" rel="noopener">把結果用 LINE 傳給我的顧問</a>
+    <p class="tmNote">傳給目前跟您一起試算的顧問，約下次見面的時間</p></div>
+  <div class="ph phx">邀約三句話：<br>①「今天算的是大方向。下次我把您家的保單、存款一起整理，幫每個孩子排出自己的時間表。」<br>②「您最想先弄清楚哪一塊？我先準備好。」<br>③「平日晚上還是週末比較方便？」<br>讓客戶自己按上面的選項，再請他按「用 LINE 傳給我的顧問」，傳到您的 LINE。收到後轉給主管，一起準備下次的面談。</div>
+  <div class="ph phx">客戶如果說「再想想」：「沒關係，今天先知道大概要多少就很好。我們約個時間，把保單帶來一起看，看完再決定要不要開始，都可以。」<br>不要當場談商品，也不要保證報酬；今天的目標是約到下一次。</div>
+  </div>
   <div class="note" id="o_assume"></div>
   <details>
     <summary>資料出處</summary>
@@ -490,6 +530,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
 
+<button id="phBtn" class="phBtn" type="button">夥伴提醒</button>
 <footer>本試算僅供參考，實際費用依學校公告為準<br>報酬率、匯率皆為假設值，非保證<span class="me"><br>Chinski 汝卿團隊</span></footer>
 </div>
 <div id="report"></div>
@@ -695,7 +736,7 @@ function stageDesc(K,cat){
 function update(){
  var ins=document.querySelectorAll('input[data-k]');
  for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i]){var v=getP(k);ins[i].value=v===''?'':v}}
- setSeg('nSeg',S.n);updKids();updStages();
+ setSeg('nSeg',S.n);document.documentElement.className=document.documentElement.className.replace(/ ?ph-on/g,'')+(S.phOn?' ph-on':'');$('phBtn').textContent=S.phOn?'夥伴提醒：開':'夥伴提醒';updKids();updStages();
  setSeg('artSeg',S.art.on);setSeg('tutSeg',S.tut.on);setSeg('tripSeg',S.trip.on);
  var exl=[];if(S.art.on)exl.push('才藝');if(S.tut.on)exl.push('補習');if(S.trip.on)exl.push('遊學');$('exSum').textContent=exl.length?'（已選：'+exl.join('、')+'）':'（可不填）';
  $('exArt').className='ex'+(S.art.on?'':' off');$('exTut').className='ex'+(S.tut.on?'':' off');$('exTrip').className='ex'+(S.trip.on?'':' off');
@@ -965,6 +1006,47 @@ function tools(R){
  $('toolOut').innerHTML=h;
 }
 /* 第 7 步 */
+
+function tmUpd(R){
+ if(!/(^| )team( |$)/.test(document.documentElement.className))return;
+ var need=R.need,has=R.noY,p=need>0?Math.max(0,Math.min(100,has/need*100)):100,r=44,c=2*Math.PI*r,i;
+ var minN=1e9,mk=0;for(i=0;i<R.kids.length;i++)if(R.kids[i].N<minN){minN=R.kids[i].N;mk=i}
+ var late=0;if(R.X>0&&minN-36>=24){var lt=0,bad=false;for(i=0;i<R.kids.length;i++){var kd=R.kids[i],cc=solve(kd.P,kd.S0,kd.pol,36);if(cc==null){bad=true;break}lt+=cc}if(!bad)late=lt}
+ var yrs=Math.max(0,Math.round(minN/12)),who=S.n>1?kname(mk):'孩子';
+ var txt=R.X<=0?who+' 18 歲時，大學以後的費用<b>已經準備好了</b>！<br>下一步要確認的是：萬一爸媽發生事情，這份準備還在嗎？'
+  :'孩子 18 歲時，大學以後的費用目前準備了約 <b>'+p.toFixed(0)+'%</b>。<br>離'+who+'上大學還有 '+yrs+' 年，'+(late>0?'現在開始每月 '+yuan(R.X)+'，晚 3 年開始要 '+yuan(late)+'。':'時間就是最好的幫手，越早開始，每月越輕鬆。');
+ $('o_tmR').innerHTML='<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#f1e2ec" stroke-width="12"/><circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#b07d2c" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 52 52)"/><text x="52" y="60" text-anchor="middle" font-size="23" font-weight="900" fill="#b07d2c">'+p.toFixed(0)+'%</text></svg><p>'+txt+'</p>';
+ $('o_tmPh1').innerHTML=R.X<=0?'客戶已經準備夠了，就從「萬一爸媽發生事情」聊起：存款不會因為人不在而變多，保障可以。':'先請客戶看圓圈：「您已經幫孩子準備了 '+p.toFixed(0)+'%，很不容易。」先肯定，再帶到下面三件事。';
+ var pick=function(id,at){return [].map.call(document.querySelectorAll('#'+id+' button.on'),function(b){return b.getAttribute(at)})};
+ var ln=[],sx={F:'女',M:'男'};
+ ln.push('【子女教育金試算結果】');
+ ln.push('👧 孩子：'+S.kids.slice(0,S.n).map(function(K,j){return kname(j)+' '+(K.born?a0of(K)+' 歲':'預計 '+(-a0of(K))+' 年後出生')+(K.born?'（'+(sx[K.sx]||'')+'）':'')}).join('、'));
+ for(i=0;i<S.n;i++){var K=S.kids[i],a0=a0of(K),st=[];
+  if(a0<15)st.push('高中 '+stageDesc(K,'h'));
+  st.push('大學 '+(K.u==='none'?'不讀':stageDesc(K,'u')));
+  if(K.u!=='none'&&K.g!=='none')st.push('研究所 '+stageDesc(K,'g'));
+  ln.push('🎓 '+(S.n>1?kname(i)+'：':'讀書規劃：')+st.join('・'))}
+ var ex=[];if(S.art.on)ex.push('才藝');if(S.tut.on)ex.push('補習');if(S.trip.on)ex.push('遊學');if(ex.length)ln.push('➕ 另外想準備：'+ex.join('、'));
+ ln.push('🎯 目標：'+(S.scope==='all'?'明年起全部費用':'大學以後＋遊學')+'・準備 '+(pctv()%10===0?pctv()/10+' 成':pctv()+'%'));
+ ln.push('　→ 18 歲時'+(S.n>1?'合計':'')+'要準備好 '+wan(need));
+ ln.push('');
+ var sv=num(S.sav),E=num(S.mon),pl=[];for(i=0;i<S.n;i++)if(num(S.pol[i])>0)pl.push(kname(i)+' '+num(S.pol[i])+' 萬');
+ ln.push('💰 已有的準備');
+ ln.push('・已存的錢：'+(sv>0?sv+' 萬（以每年 '+savr()+'% 估）':'沒有'));
+ ln.push('・每月已在存：'+(E>0?yuan(E):'沒有'));
+ ln.push('・教育保單 18 歲可領：'+(pl.length?pl.join('、'):'沒有'));
+ ln.push('📊 目前準備約 '+p.toFixed(0)+'%（靠現有的，18 歲時約 '+wan(has)+'）');
+ if(R.X>0){ln.push('❗ 每月還要存約 '+yuan(R.X)+'（假設報酬 '+rate()+'%，非保證）'+(E>0?'，扣掉已在存的，還要多存 '+yuan(Math.max(0,R.X-E)):''));if(late>0)ln.push('⏳ 晚 3 年開始，每月要 '+yuan(late))}
+ else ln.push('✅ 現有的準備已足夠，不用另外每月存');
+ var tc=[].map.call(document.querySelectorAll('#tmChk button.on'),function(b){return b.firstChild.textContent}),tp=pick('tmTop','data-tt'),tw=pick('tmWhen','data-tw'),tt=pick('tmTime','data-tm');
+ ln.push('');
+ ln.push('🙋 想先了解：'+(tp.length?tp.join('、'):'（沒選）'));
+ ln.push('🌱 希望開始準備：'+(tw.length?tw.join('、'):'（沒選）'));
+ if(tc.length)ln.push('🗂 會先準備：'+tc.join('、'));
+ ln.push('🕒 方便的時間：'+(tt.length?tt.join('、'):'（沒選）'));
+ ln.push('');ln.push('想約時間跟您好好聊聊！');
+ $('tmGo').href='https://line.me/R/share?text='+encodeURIComponent(ln.join('\n'));
+}
 function summary(R){
  var h='',E=num(S.mon);
  var T=R.T,yT=0;
@@ -980,7 +1062,7 @@ function summary(R){
   }else h+='<div class="dl"><div>'+(k.C>0?'<small>現在每月存</small><strong>'+yuan(k.C)+'</strong>':'<small>已有的準備</small><strong>已足夠</strong>')+'</div><i>➜</i><div><small>'+who+'準備好</small><strong class="up">'+wan(k.Y)+'</strong></div></div>'}
  if(S.n>1&&!(T?T.kids.every(function(o){return o.tgt<=0}):R.X<=0))h+='<p class="why">每個孩子要存的金額不一樣，是因為離 18 歲的時間長短不同；每個孩子都會準備到自己讀書要用的錢。</p>';
  if(T)h='<div class="key" style="margin-top:10px">同樣是幫孩子存的錢，換一個地方放，一樣有機會成長，還多了一份保障。萬一爸媽發生事情，孩子的教育金還在，能更安心地陪孩子長大。</div>'+h;
- $('o_dl').innerHTML=h;
+ $('o_dl').innerHTML=h;if(!T)tmUpd(R);
  if(T){$('o_tot').innerHTML=S.n>1?'全家合計'+(S.tool==='UNDA'?'每月 <b>'+yuan(T.mon)+'</b>':'年繳 <b>US$ '+fmt(T.usd)+'</b>（約 '+yuan(T.nt)+'）'):''}else
  $('o_tot').innerHTML=(S.n>1?'全家合計每月 <b>'+yuan(R.X)+'</b>':'')+(E>0?(S.n>1?'，':'')+'已在存 '+yuan(E)+'，'+(R.X>E?'還要多存 <b>'+yuan(R.X-E)+'</b>':'目前已足夠'):'');
  var hasY=T?yT:R.Y,needL=pctv()<100?'目標 '+pctv()+'%':'需要',needV=T?T.kids.reduce(function(a,o){return a+o.need18},0):R.need;
@@ -1091,7 +1173,9 @@ document.addEventListener('click',function(e){
  if(t.id==='closeOv'){$('imgOv').className='ov';return}
  if(t.id==='shareImg'){shareImg();return}
  if(t.id==='pdfBtn'){var ot=document.title;document.title=buildReport();setTimeout(function(){window.print();setTimeout(function(){document.title=ot},1500)},50);return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);[].forEach.call(document.querySelectorAll('.tm button.on'),function(b){b.className=''});try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(t.id==='phBtn'){S.phOn=S.phOn?0:1;update();return}
+ if(t.hasAttribute('data-tc')||t.hasAttribute('data-tt')||t.hasAttribute('data-tm')||t.hasAttribute('data-tw')){if(t.hasAttribute('data-tw')){[].forEach.call(t.parentNode.querySelectorAll('button'),function(b){if(b!==t)b.className=''})}t.className=t.className==='on'?'':'on';update();return}
  if(v==null)return;
  var pid=p.id;
  if(pid.indexOf('bornSeg')===0){S.kids[+p.getAttribute('data-kid')].born=+v;update();return}
