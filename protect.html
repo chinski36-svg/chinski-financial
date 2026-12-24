@@ -185,6 +185,27 @@ html.pro .cta{display:none}
 html.team .cta,html.team .repbox{display:none!important}
 html.pro .me{display:none!important}
 html.team .me{display:none!important}
+.tm{display:none}html.team .tm{display:block}
+.tmR{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin:14px 0 12px}
+.tmR svg{width:104px;height:104px;-webkit-box-flex:0;flex:none;margin-right:14px}
+.tmR p{margin:0;font-size:15px;line-height:1.6}.tmR b{font-size:17px;color:var(--deep)}
+.tmB{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
+.tmB h3{font-size:17px;margin:2px 0 10px;text-align:center}
+.tmL{margin:0;padding-left:22px}.tmL li{margin:8px 0;line-height:1.5}.tmL b{display:block;font-size:15.5px}.tmL span{font-size:14px;color:var(--mut)}
+.tmP{background:var(--hi);border-radius:12px;padding:10px 12px;margin:10px 0 0;font-size:15px;line-height:1.6}
+.tmC{display:grid;grid-gap:8px}
+.tmC button,.tmQ button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left;font-size:15px;font-weight:700;cursor:pointer;min-height:46px;color:var(--ink)}
+.tmC button:before{content:'☐ ';color:var(--mut)}.tmC button.on:before{content:'☑ ';color:var(--main)}
+.tmC small{display:block;font-weight:400;font-size:12.5px;color:var(--mut);margin-left:22px}
+.tmQ{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:8px}.tmQ button{text-align:center;font-size:14.5px}
+.tmC button.on,.tmQ button.on{border-color:var(--main);background:var(--soft);color:var(--main)}
+.tmGo{display:block;margin-top:14px;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:800;font-size:17px;text-align:center;text-decoration:none}
+.tmM{text-align:center;font-size:13px;color:var(--mut);margin:6px 0 0}
+html:not(.ph-on) .ph{display:none!important}
+.phx{border-left:3px solid var(--gold);padding:8px 10px;background:var(--warn);border-radius:8px;font-size:14px;line-height:1.8;margin-top:12px}
+.phx:before{content:'給夥伴｜';font-weight:800;color:var(--gold)}
+.phBtn{display:none;position:fixed;right:10px;bottom:10px;z-index:40;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--mut);font-size:12px;border-radius:999px;padding:6px 12px;cursor:pointer}
+html.team .phBtn{display:block}html.ph-on .phBtn{background:var(--gold);color:#fff;border-color:var(--gold)}
 html:not(.pro) [data-proonly]{display:none!important}
 </style>
 </head>
@@ -332,6 +353,28 @@ html:not(.pro) [data-proonly]{display:none!important}
   <div class="legend"><span><i style="background:var(--main)"></i>已經有</span><span><i style="background:repeating-linear-gradient(135deg,#f7e7c6,#f7e7c6 3px,#fbf1dc 3px,#fbf1dc 6px);border:1px solid #ecd9b0"></i>還不夠</span></div>
   <div class="hv" id="hv"></div>
   <div class="first" id="first"></div>
+  <div class="tm">
+  <div class="tmR" id="o_tmR"></div>
+  <div class="tmB"><h3>今天還沒算到的三件事</h3>
+    <ol class="tmL">
+      <li><b>您現有的保單，真的用得上嗎？</b><span>很多保單買了很多年，保障內容不一定跟得上現在的醫療方式</span></li>
+      <li><b>公司團保、勞保能補多少？</b><span>團保換工作就沒有了，算進來之前要先弄清楚</span></li>
+      <li><b>預算怎麼抓才不勉強？</b><span>依您的收入和家庭，先補最重要的，不用一次全部補齊</span></li>
+    </ol>
+    <p class="tmP">這些要看您實際的保單才算得準。下次約 40 分鐘，幫您把保單<b>整理成一張表</b>，哪裡夠、哪裡不夠，一看就懂。</p></div>
+  <div class="tmB"><h3>下次見面前，可以先準備</h3>
+    <div class="tmC" id="tmChk"><button data-tc="1">自己現有的保單<small>拍照就可以，找不到也沒關係</small></button><button data-tc="2">公司團保的內容<small>員工福利或人資那邊通常有</small></button><button data-tc="3">家人的保單<small>想一起看的話再帶</small></button></div>
+    <p class="tmP" style="margin-top:10px">保單<b>不用先整理</b>，見面時我們一起看就好。</p></div>
+  <div class="tmB"><h3>您最想先了解哪個部分？</h3>
+    <div class="tmQ" id="tmTop"><button data-tt="現有保單夠不夠">現有保單夠不夠</button><button data-tt="住院開刀的自費">住院開刀的自費</button><button data-tt="生病時收入怎麼辦">生病時收入怎麼辦</button><button data-tt="家人的保障">家人的保障</button></div>
+    <h3 style="margin-top:14px">方便的時間</h3>
+    <div class="tmQ" id="tmTime"><button data-tm="平日白天">平日白天</button><button data-tm="平日晚上">平日晚上</button><button data-tm="週末白天">週末白天</button><button data-tm="週末晚上">週末晚上</button></div>
+    <label for="cName2" style="margin-top:14px">怎麼稱呼您？（可不填）</label>
+    <input type="text" id="cName2" data-k="cName" placeholder="例如：王小姐">
+    <a class="tmGo" id="tmGo" href="#" target="_blank" rel="noopener">把結果用 LINE 傳給我的顧問</a>
+    <p class="tmM">傳給目前跟您一起試算的顧問，約下次見面的時間</p></div>
+  <div class="ph phx">邀約三句話：<br>①「今天算的是大方向，下次我們把您的保單一起整理成一張表，就知道哪裡真的不夠。」<br>②「您最想先弄清楚哪一塊？我先準備好。」<br>③「平日晚上還是週末比較方便？」<br>讓客戶自己按上面的選項，再按綠色按鈕用 LINE 傳出去。</div>
+  </div>
   <details>
     <summary>資料出處</summary>
     <ol>
@@ -365,6 +408,7 @@ html:not(.pro) [data-proonly]{display:none!important}
   <div class="btns"><button data-prev>上一步</button><button class="go" id="resetBtn">清除資料，換下一位</button></div>
 </section>
 
+<button class="phBtn" id="phBtn">夥伴提醒</button>
 <footer>本試算僅供說明參考，實際保障內容以保單條款為準<span class="me"><br>Chinski 汝卿團隊</span></footer>
 </div>
 <div id="report"></div>
@@ -441,6 +485,38 @@ function update(){
 }
 
 var LAST={};
+function isTeam(){return /(^| )team( |$)/.test(document.documentElement.className)}
+function picked(id,at){var b=document.querySelectorAll('#'+id+' button'),o=[];for(var i=0;i<b.length;i++){if(/(^| )on( |$)/.test(b[i].className))o.push(at?b[i].getAttribute(at):b[i].firstChild.textContent)}return o}
+function tmUpd(){
+ if(!isTeam())return;
+ var rows=LAST.rows||[],sum=0,cnt=0,i,R=LAST.R||calc();
+ for(i=0;i<rows.length;i++){if(rows[i].need>0){sum+=Math.min(1,rows[i].have/rows[i].need);cnt++}}
+ var p=cnt?Math.round(sum/cnt*100):0,r=44,c=2*Math.PI*r;
+ $('o_tmR').innerHTML='<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#f3e2e7" stroke-width="12"/>'+(p>0?'<circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#a63a5b" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 52 52)"/>':'')+'<text x="52" y="60" text-anchor="middle" font-size="24" font-weight="900" fill="#7a2743">'+p+'%</text></svg>'+
+  '<p>六大保障平均準備了約 <b>'+p+'%</b>。<br>好消息是：越早知道缺口，越容易補上。</p>';
+ var kidsTx=+S.kids>0?S.kids+' 位（最小 '+num(S.kidAge)+' 歲）':'沒有';
+ var ln=[];
+ ln.push('【保障試算結果】');
+ ln.push('👤 '+(S.cName?String(S.cName)+'・':'')+num(S.age)+' 歲・'+S.sex);
+ ln.push('💼 月收入 '+fmt(num(S.inc))+'・月家用 '+fmt(num(S.exp)));
+ ln.push('🏠 房貸還剩 '+wan(num(S.loan)*1e4)+(num(S.loanM)?'（每月 '+fmt(num(S.loanM))+'）':'')+(num(S.debt)?'・其他借款 '+wan(num(S.debt)*1e4):''));
+ ln.push('👶 小孩 '+kidsTx);
+ ln.push('');
+ ln.push('📊 建議／已有（準備率 '+p+'%）');
+ for(i=0;i<rows.length;i++){var q=rows[i];if(!(q.need>0))continue;var g=Math.max(0,q.need-q.have);
+  ln.push('・'+q.n+'：'+q.f(q.need)+'／'+q.f(q.have)+(g>0?'，差 '+q.f(g):'，已足夠'))}
+ var gl=LAST.gaps||[];
+ if(gl.length){var nn=[];for(i=0;i<Math.min(3,gl.length);i++)nn.push(gl[i].n);ln.push('❗ 最需要先補：'+nn.join('、'))}
+ ln.push('');
+ ln.push('📝 今天的設定：醫療選'+({0:'健保房',1500:'雙人房',4000:'單人房'}[S.room]||'')+(+S.car?'＋請看護':'')+'、長照選'+(S.ltc==='30000'?'外籍看護':S.ltc==='40000'?'長照機構':'自填')+'、重疾休養 '+num(S.ciYrs)+' 年');
+ var tc=picked('tmChk'),tp=picked('tmTop','data-tt'),tt=picked('tmTime','data-tm');
+ if(tc.length||tp.length||tt.length)ln.push('');
+ if(tc.length)ln.push('🗂 可以先準備：'+tc.join('、'));
+ if(tp.length)ln.push('🙋 想先了解：'+tp.join('、'));
+ if(tt.length)ln.push('🕒 方便的時間：'+tt.join('、'));
+ ln.push('');ln.push('想約時間跟您好好聊聊！');
+ $('tmGo').href='https://line.me/R/share?text='+encodeURIComponent(ln.join('\n'));
+}
 function summary(R){
  var names=[];
  var rows=[
@@ -467,7 +543,7 @@ function summary(R){
  if(!gaps.length)t='<small>目前的保障</small><strong>各項都已準備到建議的程度</strong><p>記得定期檢查就好</p>';
  else{for(var j=0;j<Math.min(2,gaps.length);j++)names.push(gaps[j].n);
   t='<small>最需要先補的是</small><strong>'+names.join('、')+'</strong><p>先從最重要的補起</p>'}
- $('first').innerHTML=t;LAST.names=gaps.length?names:[];
+ $('first').innerHTML=t;LAST.names=gaps.length?names:[];LAST.gaps=gaps;LAST.R=R;tmUpd();
 }
 
 function esc(x){return String(x==null?'':x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -579,7 +655,9 @@ document.addEventListener('click',function(e){
  if(t.id==='closeOv'){$('imgOv').className='ov';return}
  if(t.id==='shareImg'){shareImg();return}
  if(t.id==='pdfBtn'){var ot=document.title;document.title=buildReport().replace(/protection-report/,'保障規劃報告');setTimeout(function(){window.print();setTimeout(function(){document.title=ot},1500)},50);return}
- if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
+ if(t.getAttribute('data-tc')!=null||t.getAttribute('data-tt')!=null||t.getAttribute('data-tm')!=null){t.className=/(^| )on( |$)/.test(t.className)?'':'on';tmUpd();return}
+ if(t.id==='phBtn'){var h=document.documentElement,on=/ph-on/.test(h.className);h.className=on?h.className.replace(/ ?ph-on/g,''):h.className+' ph-on';t.textContent=on?'夥伴提醒':'夥伴提醒：開';return}
+ if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var tb=document.querySelectorAll('.tm button');for(var z=0;z<tb.length;z++)tb[z].className='';S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
  switch(p.id){
   case 'sexSeg':S.sex=v;break;
