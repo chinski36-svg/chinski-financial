@@ -446,6 +446,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
   </div>
   <div id="rBox"><label for="rC">每年報酬率</label><div class="unit"><input type="number" id="rC" inputmode="decimal" data-k="rC"><span>%</span></div></div>
   </div>
+  <p class="why" id="rFix" style="display:none;text-align:center;margin:4px 0 10px">以每年 3% 保守估算（假設值，非保證）</p>
   <div id="selfOut">
   <div class="big"><small>從現在起，每月要存</small><strong id="o_mon"></strong><em id="o_monE"></em></div>
   <div class="kres" id="o_kres"></div>
@@ -575,8 +576,9 @@ var NAMES=['家庭','讀書規劃','需要','已準備','怎麼準備','總結']
 var steps=document.querySelectorAll('.step');
 function kname(i){return S.n>1?['老大','老二','老三'][i]:'孩子'}
 function a0of(K){return K.born?Math.min(17,Math.floor(num(K.age))):-Math.max(1,Math.round(num(K.wait)||1))}
-function savr(){if(S.pro)return 1.5;return S.sR==='c'?Math.max(0,Math.min(15,+S.sRC||0)):+S.sR}
-function rate(){if(S.pro)return 1.5;return S.rSel==='c'?Math.max(0,Math.min(15,+S.rC||0)):+S.rSel}
+var TEAM=/(^| )team( |$)/.test(document.documentElement.className);
+function savr(){if(S.pro||TEAM)return 1.5;return S.sR==='c'?Math.max(0,Math.min(15,+S.sRC||0)):+S.sR}
+function rate(){if(S.pro)return 1.5;if(TEAM)return 3;return S.rSel==='c'?Math.max(0,Math.min(15,+S.rC||0)):+S.rSel}
 
 /* ---------- 費用 ---------- */
 function abAmt(c,tier,lev){var d=AB[c],t=d.t[tier]||d.t.std||d.t.pub;return t[lev]*FX[d.cur]}
@@ -745,9 +747,9 @@ function update(){
  $('pfBox').style.display=tl==='USD'?'':'none';$('unBox').style.display=tl==='UNDA'?'':'none';$('insBox').style.display=tl==='self'?'none':'';$('fsW').style.display=S.ins==='b'?'':'none';var fsv=S.fs===''?50:Math.max(0,Math.min(100,+S.fs||0));$('fsMsg').innerHTML='爸爸 <b>'+fsv+'%</b>、媽媽 <b>'+(100-fsv)+'%</b>';
  setSeg('termSeg',S.uT);setSeg('insSeg',S.ins);setSeg('uRSeg',S.uR);setSeg('uSvSeg',S.uSv);$('uRBox').style.display=S.uR==='c'?'':'none';
  $('toolWhy').innerHTML=tl==='self'?'':tl==='USD'?'規劃教育金，<b>父母的壽險很重要</b>：萬一父母發生事情，孩子還是有錢讀書。孩子最後沒用到的部分，還可以當父母的退休金。':'每月定期定額投資，同時有壽險保障，萬一父母發生事情，孩子還是有錢讀書；投資有賺有賠，不保本。';
- $('rW').style.display=tl==='self'?'':'none';
- $('selfOut').style.display=tl==='self'?'':'none';$('selfNote').style.display=tl==='self'?'':'none';setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
- setSeg('sRSeg',S.sR);$('sRW').style.display=S.pro?'none':'';$('sRBox').style.display=S.sR==='c'?'':'none';$('sRCus').textContent=S.sR==='c'?savr()+'%':'%';$('sRNote').style.display=S.pro?'':'none';
+ $('rW').style.display=tl==='self'&&!TEAM?'':'none';$('rFix').style.display=tl==='self'&&TEAM?'':'none';
+ $('selfOut').style.display=tl==='self'?'':'none';$('selfNote').style.display=tl==='self'?'':'none';if(TEAM)$('selfNote').textContent='報酬率是假設值，非保證；實際結果會隨市場變動，可能高於或低於試算。';setSeg('rPick',S.rSel);setSeg('usdSeg',S.usd);
+ setSeg('sRSeg',S.sR);$('sRW').style.display=S.pro||TEAM?'none':'';$('sRBox').style.display=S.sR==='c'?'':'none';$('sRCus').textContent=S.sR==='c'?savr()+'%':'%';$('sRNote').style.display=S.pro||TEAM?'':'none';$('sRNote').textContent=TEAM?'這筆錢以定存 1.5% 估算；要放哪裡比較好，下次見面一起看':'這筆錢在第 5 步可以選擇怎麼放；這裡先以定存 1.5% 估算';
  $('rBox').style.display=S.rSel==='c'?'':'none';$('rCus').textContent=S.rSel==='c'?rate()+'%':'自填';
  need();
  var R=plan();R.T=S.pro?toolPlan(R):null;
@@ -821,14 +823,14 @@ function monthly(R){
  if(R.T){$('o_waitB').style.display='none';$('usdBox').style.display='none';return}
  var E=num(S.mon);
  var enough=R.X<=0,exS=0,exP=0,exV=0;R.kids.forEach(function(k){exS+=k.S0;exP+=k.pol;exV+=k.S0*Math.pow(1+savr()/100,k.N/12)});
- var exT=(exS>0||exP>0)?'已有的準備已先扣掉：'+(exS>0?'已存的 '+wan(exS)+'（以'+(S.sR==='1.5'||S.pro?'定存 ':'每年 ')+savr()+'% 估，非保證）到 18 歲約 '+wan(exV):'')+(exS>0&&exP>0?'，加上':'')+(exP>0?'保單 18 歲可領 '+wan(exP):'')+(enough?'。':'，所以每月只要再存這些。'):'';
+ var exT=(exS>0||exP>0)?'已有的準備已先扣掉：'+(exS>0?'已存的 '+wan(exS)+'（以'+(savr()===1.5?'定存 ':'每年 ')+savr()+'% 估，非保證）到 18 歲約 '+wan(exV):'')+(exS>0&&exP>0?'，加上':'')+(exP>0?'保單 18 歲可領 '+wan(exP):'')+(enough?'。':'，所以每月只要再存這些。'):'';
  $('o_mon').textContent=enough?(R.need>0?'不用另外存':'沒有要準備的費用'):yuan(R.X);
  $('o_monE').innerHTML=(exT?'<span style="display:block;margin-bottom:4px">'+exT+'</span>':'')+(enough&&R.need>0?'已有的準備到 18 歲時約 <b style="color:var(--deep)">'+wan(R.noY)+'</b>，已超過需要的 '+wan(R.need)+'，目前的準備已經夠了':E>0?(R.X>E?'您每月已在存 '+yuan(E)+'，<b style="color:var(--deep)">還要多存 '+yuan(R.X-E)+'</b>':'您每月已在存 '+yuan(E)+'，目前的存法已經足夠'):'報酬率 '+rate()+'%（假設值，非保證）');
  var h='';
  for(var i=0;i<R.kids.length;i++){var k=R.kids[i];
   h+='<div><span>'+kname(i)+' 18 歲（'+k.yr18+' 年）準備好 <b>'+wan(k.Y)+'</b></span><span>'+(k.C>0?'每月 '+fmt(k.C):'已足夠')+'</span></div>'}
  if(R.kids.length>1&&!enough)h+='<p class="why" style="text-align:left">每月金額不一樣，是因為離 18 歲的時間長短不同；時間越短，每月就要多存一點。每個孩子都會準備到自己讀書要用的錢。</p>';
- h+='<p class="why" style="text-align:left">自己存不含壽險：存多少，萬一發生事情，家人就拿到多少。</p>';
+ h+=TEAM?'<p class="why" style="text-align:left">萬一爸媽發生事情，存錢計畫會不會停下來？下次見面一起看。</p>':'<p class="why" style="text-align:left">自己存不含壽險：存多少，萬一發生事情，家人就拿到多少。</p>';
  $('o_kres').innerHTML=R.kids.length>1?h:'<div><span>每月存到</span><b>'+R.kids[0].yr18+' 年（孩子 18 歲）</b></div>'+h;
  // 晚開始
  var minN=1e9;for(var a=0;a<R.kids.length;a++)if(R.kids[a].N<minN)minN=R.kids[a].N;
@@ -843,7 +845,7 @@ function monthly(R){
   for(var r=0;r<rows.length;r++){var w=rows[r];t+='<tr><td>'+(w[0]?'晚 '+w[0]/12+' 年（'+(Y0+w[0]/12)+' 年）':'現在開始')+'</td><td class="'+(w[0]?'late':'now')+'">'+fmt(w[1])+'</td><td>'+(w[0]?'+'+fmt(w[1]-rows[0][1])+(rows[0][1]>0?'<br><small>多 '+Math.round((w[1]/rows[0][1]-1)*100)+'%</small>':''):'—')+'</td></tr>'}
   $('o_wait').innerHTML=t}
  // 美元
- var hasAb=R.Xab>0;$('usdBox').style.display=hasAb?'':'none';
+ var hasAb=R.Xab>0;$('usdBox').style.display=hasAb&&!TEAM?'':'none';
  if(hasAb){
   var fvAb=0,curs={};
   for(var z=0;z<S.n;z++){var Lz=costs(z);for(var y=0;y<Lz.length;y++){var it=Lz[y];if(it.ab&&inScope(it)){fvAb+=it.fv;curs[it.cat==='trip'?'trip':'x']=1}}}
