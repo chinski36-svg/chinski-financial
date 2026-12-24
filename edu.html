@@ -197,7 +197,9 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:22px;line-he
 .cta p{margin:6px 0 14px;font-size:15px;color:var(--mut)}
 .cta a{display:block;min-height:54px;line-height:54px;border-radius:14px;background:#06c755;color:#fff;font-weight:700;font-size:17px;text-decoration:none}
 html.pro .cta{display:none}
+html.team .cta,html.team .repbox{display:none!important}
 html.pro .me{display:none!important}
+html.team .me{display:none!important}
 .repbox{display:none;margin-top:18px;border:2px dashed var(--sand);border-radius:16px;padding:6px 14px 16px}
 html.pro .repbox{display:block}
 .key{margin-top:16px;background:var(--deep);color:#fff;border-radius:14px;padding:12px 14px;text-align:center;font-size:15px;font-weight:700;line-height:1.6}
@@ -268,7 +270,7 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
 #report .srcs li{margin-bottom:1px;word-break:break-all;-webkit-column-break-inside:avoid;break-inside:avoid}
 #report .ft{margin-top:8px;border-top:1px solid #efdeea;padding-top:5px;font-size:8pt;color:#6b5866;display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between}
 </style>
-<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
+<script>(function(){var k='chinskiPro',q=location.search,p=false;try{if(/[?&]pro=1/.test(q))localStorage.setItem(k,'1');if(/[?&]pro=0/.test(q))localStorage.removeItem(k);p=localStorage.getItem(k)==='1'}catch(e){p=/[?&]pro=1/.test(q)}if(/[?&]team=1/.test(q)){p=false;document.documentElement.className+=' team';var B='https://chinski36-svg.github.io/chinski-financial/edu-agent-icon',Q=function(s){return document.querySelector(s)};Q('link[rel="apple-touch-icon"]').href=B+'.png?v=1';Q('link[rel="icon"]').href=B+'-192.png?v=1';Q('meta[name="apple-mobile-web-app-title"]').content='教育金 Agent版';Q('meta[name="application-name"]').content='教育金 Agent版';document.title='教育金 Agent版'}window.CHINSKI_PRO=p;if(p)document.documentElement.className+=' pro'})();</script>
 </head>
 <body>
 <header>
