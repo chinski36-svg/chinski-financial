@@ -70,6 +70,24 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .parts{margin-top:10px;font-size:14px;color:var(--mut)}
 .parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 2px}
 .parts div b{color:var(--ink)}
+.stpRow label{margin-top:18px}
+.stp{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px}
+.stp button{-webkit-box-flex:0;flex:none;width:38px;height:44px;border:0;border-radius:11px;background:var(--card);color:var(--main);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 1px 0 var(--line)}
+.stp .sv{-webkit-box-flex:1;flex:1;display:-webkit-box;display:flex;-webkit-box-align:baseline;align-items:baseline;-webkit-box-pack:center;justify-content:center}
+.stp input[type=number]{width:1.8em;text-align:right;min-height:44px;border:0;background:none;padding:0;font-size:24px;font-weight:900;color:var(--deep)}
+.stp .sv span{position:static;-webkit-transform:none;transform:none;font-size:14px;font-weight:700;color:var(--mut);margin-left:3px}
+.ciRes{margin-top:20px;border-radius:18px;padding:18px 16px 14px;background:linear-gradient(135deg,#9c3a5e,#5a1a38);color:#fff;text-align:center}
+.ciRes small{display:block;font-size:14px;color:#f3cfda;font-weight:700}
+.ciRes strong{display:block;font-size:40px;font-weight:900;line-height:1.15;margin-top:2px;color:#ffe3a3}
+.ciBar{display:-webkit-box;display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 12px;background:rgba(255,255,255,.15)}
+.ciBar i{display:block;height:100%}
+.ciBar .a{background:#f6c766}.ciBar .b{background:#f3a9bf}
+.ciLeg{text-align:left;font-size:14px}
+.ciLeg div{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;padding:5px 0;border-top:1px solid rgba(255,255,255,.14)}
+.ciLeg div:first-child{border-top:0}
+.ciLeg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;-webkit-box-flex:0;flex:none}
+.ciLeg span{-webkit-box-flex:1;flex:1;color:#f8e3ea}
+.ciLeg b{font-size:16px}
 .src{font-size:12px;color:var(--mut);margin-top:14px;line-height:1.55;background:var(--soft);border-radius:10px;padding:8px 10px}
 .src b{color:var(--deep)}
 .note{background:var(--warn);border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;font-size:14px;margin-top:14px}
@@ -264,12 +282,15 @@ html:not(.pro) [data-proonly]{display:none!important}
     <button data-v="5"><b>常見</b><strong>5 萬</strong><span>每月</span></button>
     <button data-v="10"><b>充足</b><strong>10 萬</strong><span>每月</span></button>
   </div>
-  <label for="ciTy">治療幾年</label>
-  <div class="unit"><input type="number" id="ciTy" inputmode="decimal" data-k="ciTy"><span>年</span></div>
-  <label for="ciYrs">休養幾年沒收入</label>
-  <div class="unit"><input type="number" id="ciYrs" inputmode="decimal" data-k="ciYrs"><span>年</span></div>
-  <div class="big"><small>建議的一次金</small><strong id="o_ci"></strong></div>
-  <div class="parts" id="p_ci"></div>
+  <div class="row2 stpRow">
+    <div><label for="ciTy">治療幾年</label><div class="stp"><button data-step="ciTy" data-d="-1" aria-label="減少">－</button><div class="sv"><input type="number" id="ciTy" inputmode="decimal" data-k="ciTy"><span>年</span></div><button data-step="ciTy" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><label for="ciYrs">休養幾年沒收入</label><div class="stp"><button data-step="ciYrs" data-d="-1" aria-label="減少">－</button><div class="sv"><input type="number" id="ciYrs" inputmode="decimal" data-k="ciYrs"><span>年</span></div><button data-step="ciYrs" data-d="1" aria-label="增加">＋</button></div></div>
+  </div>
+  <div class="ciRes">
+    <small>建議的一次金</small><strong id="o_ci"></strong>
+    <div class="ciBar" id="ciBar"></div>
+    <div class="ciLeg" id="p_ci"></div>
+  </div>
   <div class="src"><b>參考資料：</b>台灣癌症基金會 2026 年調查，仍在自費用藥的病友中，近 8 成每月藥費超過 3 萬元、逾半數超過 5 萬元、近 2 成超過 10 萬元。</div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
@@ -476,7 +497,10 @@ function update(){
  $('o_life').textContent=wan(R.life);
  $('p_life').innerHTML=part([['生活費（'+num(S.lifeYrs)+' 年）',R.lifeLiving],['房貸',R.lifeLoan],['孩子教育費',R.lifeEdu],['其他借款',R.lifeDebt]]);
  $('o_ci').textContent=wan(R.ci);
- $('p_ci').innerHTML=part([['自費治療（每月 '+num(S.ci)+' 萬×'+num(S.ciTy)+' 年）',R.ciTreat],['休養期收入（'+num(S.ciYrs)+' 年）',R.ciInc]]);
+ var ciA=R.ci>0?Math.round(R.ciTreat/R.ci*100):0;
+ $('ciBar').innerHTML=R.ci>0?'<i class="a" style="width:'+ciA+'%"></i><i class="b" style="width:'+(100-ciA)+'%"></i>':'';
+ $('p_ci').innerHTML='<div><i style="background:#f6c766"></i><span>自費治療　每月 '+num(S.ci)+' 萬 × '+num(S.ciTy)+' 年</span><b>'+wan(R.ciTreat)+'</b></div>'+
+  '<div><i style="background:#f3a9bf"></i><span>休養期收入　'+num(S.ciYrs)+' 年</span><b>'+wan(R.ciInc)+'</b></div>';
  $('o_dis').textContent=yuan(R.dis);
  $('o_ltc').textContent=yuan(R.ltc);
  $('o_ltcT').textContent='以平均 7.3 年估，共約 '+wan(R.ltc*12*7.3);
@@ -658,6 +682,7 @@ document.addEventListener('click',function(e){
  if(t.id==='shareImg'){shareImg();return}
  if(t.id==='pdfBtn'){var ot=document.title;document.title=buildReport().replace(/protection-report/,'保障規劃報告');setTimeout(function(){window.print();setTimeout(function(){document.title=ot},1500)},50);return}
  if(t.getAttribute('data-tc')!=null||t.getAttribute('data-tt')!=null||t.getAttribute('data-tm')!=null){t.className=/(^| )on( |$)/.test(t.className)?'':'on';tmUpd();return}
+ if(t.getAttribute('data-step')){var sk=t.getAttribute('data-step');S[sk]=Math.max(0,Math.min(30,num(S[sk])+(+t.getAttribute('data-d'))));update();return}
  if(t.id==='phBtn'){var h=document.documentElement,on=/ph-on/.test(h.className);h.className=on?h.className.replace(/ ?ph-on/g,''):h.className+' ph-on';t.textContent=on?'夥伴提醒':'夥伴提醒：開';return}
  if(t.id==='resetBtn'){if(!window.confirm('確定要清除這位客戶的資料，重新開始嗎？'))return;var tb=document.querySelectorAll('.tm button');for(var z=0;z<tb.length;z++)tb[z].className='';S=clone(DEF);try{localStorage.removeItem(KEY)}catch(e){}go(0);return}
  if(v==null)return;
