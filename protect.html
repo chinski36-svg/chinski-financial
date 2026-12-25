@@ -258,12 +258,14 @@ html:not(.pro) [data-proonly]{display:none!important}
   <div class="kick">第 3 步・重大傷病／癌症</div>
   <h2>生大病時，一次要準備多少？</h2>
   <p class="sub">治療自費 ＋ 休養期間的收入</p>
-  <span class="lb">自費治療的準備（以一年計）</span>
+  <span class="lb">每月自費治療的準備</span>
   <div class="pick" id="ciPick">
-    <button data-v="36"><b>基本</b><strong>36 萬</strong><span>每月約 3 萬</span></button>
-    <button data-v="60"><b>常見</b><strong>60 萬</strong><span>每月約 5 萬</span></button>
-    <button data-v="120"><b>充足</b><strong>120 萬</strong><span>每月約 10 萬</span></button>
+    <button data-v="3"><b>基本</b><strong>3 萬</strong><span>每月</span></button>
+    <button data-v="5"><b>常見</b><strong>5 萬</strong><span>每月</span></button>
+    <button data-v="10"><b>充足</b><strong>10 萬</strong><span>每月</span></button>
   </div>
+  <label for="ciTy">治療幾年</label>
+  <div class="unit"><input type="number" id="ciTy" inputmode="decimal" data-k="ciTy"><span>年</span></div>
   <label for="ciYrs">休養幾年沒收入</label>
   <div class="unit"><input type="number" id="ciYrs" inputmode="decimal" data-k="ciYrs"><span>年</span></div>
   <div class="big"><small>建議的一次金</small><strong id="o_ci"></strong></div>
@@ -418,12 +420,13 @@ html:not(.pro) [data-proonly]{display:none!important}
 <script>
 (function(){
 var DEF={step:0,age:35,sex:'女',inc:50000,exp:35000,loan:600,loanM:25000,kids:1,kidAge:3,
- lifeYrs:19,yrsAuto:1,edu:100,debt:0,ci:60,ciYrs:3,disNeed:60000,disAuto:1,disOther:0,
+ lifeYrs:19,yrsAuto:1,edu:100,debt:0,ci:5,ciTy:2,ciYrs:3,disNeed:60000,disAuto:1,disOther:0,
  ltc:'30000',ltcM:30000,room:1500,car:2600,sur:25,hLife:0,hCi:0,hDis:0,hLtc:0,hDay:0,hSur:0,cName:'',adv:''};
 var KEY='protectV1';
 function clone(o){return JSON.parse(JSON.stringify(o))}
 var S=clone(DEF);
 try{var sv=JSON.parse(localStorage.getItem(KEY)||'null');if(sv){for(var k in DEF){if(sv[k]!=null)S[k]=sv[k]}}}catch(e){}
+if(S.ci>=30)S.ci=Math.round(S.ci/12);
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 function $(id){return document.getElementById(id)}
 function num(v){v=+v;return isFinite(v)&&v>0?v:0}
@@ -440,7 +443,7 @@ function calc(){
  R.lifeEdu=kids*num(S.edu)*1e4;
  R.lifeDebt=num(S.debt)*1e4;
  R.life=R.lifeLiving+R.lifeLoan+R.lifeEdu+R.lifeDebt;
- R.ciTreat=num(S.ci)*1e4;R.ciInc=num(S.inc)*12*num(S.ciYrs);
+ R.ciTreat=num(S.ci)*1e4*12*num(S.ciTy);R.ciInc=num(S.inc)*12*num(S.ciYrs);
  R.ci=R.ciTreat+R.ciInc;
  R.dis=Math.max(0,num(S.disNeed)-num(S.disOther));
  R.ltc=S.ltc==='c'?num(S.ltcM):+S.ltc;
@@ -473,7 +476,7 @@ function update(){
  $('o_life').textContent=wan(R.life);
  $('p_life').innerHTML=part([['生活費（'+num(S.lifeYrs)+' 年）',R.lifeLiving],['房貸',R.lifeLoan],['孩子教育費',R.lifeEdu],['其他借款',R.lifeDebt]]);
  $('o_ci').textContent=wan(R.ci);
- $('p_ci').innerHTML=part([['自費治療',R.ciTreat],['休養期收入（'+num(S.ciYrs)+' 年）',R.ciInc]]);
+ $('p_ci').innerHTML=part([['自費治療（每月 '+num(S.ci)+' 萬×'+num(S.ciTy)+' 年）',R.ciTreat],['休養期收入（'+num(S.ciYrs)+' 年）',R.ciInc]]);
  $('o_dis').textContent=yuan(R.dis);
  $('o_ltc').textContent=yuan(R.ltc);
  $('o_ltcT').textContent='以平均 7.3 年估，共約 '+wan(R.ltc*12*7.3);
@@ -509,7 +512,7 @@ function tmUpd(){
  var gl=LAST.gaps||[];
  if(gl.length){var nn=[];for(i=0;i<Math.min(3,gl.length);i++)nn.push(gl[i].n);ln.push('❗ 最需要先補：'+nn.join('、'))}
  ln.push('');
- ln.push('📝 今天的設定：醫療選'+({0:'健保房',1500:'雙人房',4000:'單人房'}[S.room]||'')+(+S.car?'＋請看護':'')+'、長照選'+(S.ltc==='30000'?'外籍看護':S.ltc==='40000'?'長照機構':'自填')+'、重疾休養 '+num(S.ciYrs)+' 年');
+ ln.push('📝 今天的設定：醫療選'+({0:'健保房',1500:'雙人房',4000:'單人房'}[S.room]||'')+(+S.car?'＋請看護':'')+'、長照選'+(S.ltc==='30000'?'外籍看護':S.ltc==='40000'?'長照機構':'自填')+'、重疾自費每月 '+num(S.ci)+' 萬治療 '+num(S.ciTy)+' 年、休養 '+num(S.ciYrs)+' 年');
  var tc=picked('tmChk'),tp=picked('tmTop','data-tt'),tt=picked('tmTime','data-tm');
  if(tc.length||tp.length||tt.length)ln.push('');
  if(tc.length)ln.push('🗂 可以先準備：'+tc.join('、'));
@@ -587,7 +590,7 @@ function buildReport(){
  h+='<div class="att">保費與保障內容，請參考附上的保險建議書；實際以保單條款為準。</div></div></div>';
  h+='<h3><i></i>建議金額怎麼算</h3><ul class="how">'+
   '<li><b>壽險</b>　生活費 '+fmt(num(S.exp))+'×12×'+num(S.lifeYrs)+' 年'+(R.lifeLoan?'＋房貸 '+wan(R.lifeLoan):'')+(R.lifeEdu?'＋教育費 '+wan(R.lifeEdu):'')+(R.lifeDebt?'＋借款 '+wan(R.lifeDebt):'')+'</li>'+
-  '<li><b>重大傷病</b>　自費治療 '+wan(R.ciTreat)+'＋休養 '+num(S.ciYrs)+' 年收入 '+wan(R.ciInc)+'</li>'+
+  '<li><b>重大傷病</b>　自費治療每月 '+num(S.ci)+' 萬×'+num(S.ciTy)+' 年 '+wan(R.ciTreat)+'＋休養 '+num(S.ciYrs)+' 年收入 '+wan(R.ciInc)+'</li>'+
   '<li><b>失能・長照</b>　收入缺口 '+fmt(R.dis)+'＋照顧費 '+fmt(R.ltc)+'＝每月 '+fmt(R.dis+R.ltc)+' 元</li>'+
   '<li><b>住院</b>　病房差額＋看護，每天 '+fmt(R.day)+' 元</li>'+
   '<li><b>手術</b>　一次手術自費 '+wan(R.sur)+'</li>'+'</ul>';
