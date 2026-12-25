@@ -200,6 +200,7 @@ html.pro .cta{display:none}
 html.team .cta,html.team .repbox{display:none!important}
 html.pro .me{display:none!important}
 html.team .me{display:none!important}
+.natBox{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:14px 0;background:#fff}.natBox h3{font-size:17px;margin:2px 0 6px;text-align:center}#o_nat td,#o_nat th{text-align:right}#o_nat td:first-child,#o_nat th:first-child{text-align:left}
 .tm{display:none}html.team .tm{display:block}
 .tmR{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border-radius:16px;padding:12px 14px;margin:14px 0}.tmR svg{width:104px;height:104px;-webkit-flex:none;flex:none;margin-right:14px}.tmR p{margin:0;font-size:15px;line-height:1.65}.tmR b{font-size:17px;color:var(--deep)}
 .tmB{border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0;background:#fff}.tmB h3{font-size:17px;margin:2px 0 10px;text-align:center;color:var(--ink)}
@@ -358,6 +359,13 @@ input[type=text]{width:100%;min-height:50px;border:1px solid var(--line);backgro
     <div class="legend" id="o_leg"></div>
     <div id="o_chart"></div>
     <div class="peak" id="o_peak"></div>
+  </div>
+  <div class="natBox">
+    <h3>國家一起養：0～18 歲成長津貼</h3>
+    <p class="why" style="margin:0 0 8px">政府規劃每個孩子每月 5,000 元：未滿 6 歲全部發給家裡；6 歲起一半發給家裡，一半存進孩子的專戶，18 歲才能領出來。</p>
+    <table class="tbl" id="o_nat"></table>
+    <p class="why" id="o_natE" style="margin:8px 0 0"></p>
+    <p class="src" style="margin-top:6px">依行政院「臺灣人口對策新戰略：家庭支持篇」（2026/5/28 通過），目標 2027 年 1 月起發放；經費已編入 116 年度總預算，仍待立法院審議，申請方式與撥款日以政府公告為準。可與現行育兒津貼一起領。金額為本金合計，未計專戶投資收益；目前試算沒有把這筆錢扣掉。</p>
   </div>
   <details class="fold">
     <summary>每個階段的費用明細</summary>
@@ -770,7 +778,7 @@ function update(){
  $('lumpOut').innerHTML=lsh+(S.lump!=='dep'&&la&&!la.bad?'<details style="text-align:left;margin-top:6px"><summary style="color:var(--acc);font-weight:700">看細節</summary><div style="text-align:center;margin-top:4px">'+lt+'</div>'+(S.n>1&&so?'<div class="kres">'+so+'</div>':'')+'</details>':(S.n>1&&so?'<div class="kres" style="text-align:left">'+so+'</div>':''));
  monthly(R);tools(R);summary(R);
  var preF=0;for(var qi=0;qi<S.n;qi++){costs(qi).forEach(function(it){if(inScope(it)&&it.a<18)preF+=it.fv*pctv()/100})}
- $('o_need18').textContent=wan(R.need);$('o_needE').innerHTML=(S.scope==='all'?'明年起全部':'大學以後＋遊學')+'・準備 '+(pctv()%10===0?pctv()/10+' 成':pctv()+'%')+(S.n>1?'・各孩子 18 歲時合計':'')+(S.scope==='all'&&preF>0?'<br>另外 18 歲前要從教育金支付約 '+wan(preF):'');
+ lastNeed=R.need;natUpd(); $('o_need18').textContent=wan(R.need);$('o_needE').innerHTML=(S.scope==='all'?'明年起全部':'大學以後＋遊學')+'・準備 '+(pctv()%10===0?pctv()/10+' 成':pctv()+'%')+(S.n>1?'・各孩子 18 歲時合計':'')+(S.scope==='all'&&preF>0?'<br>另外 18 歲前要從教育金支付約 '+wan(preF):'');
  $('o_allNote').textContent=S.scope==='all'?'。':'。高中以前的部分用每月收入付，所以上面只算大學以後要先存起來的。';
  var lv='';if(S.step>=1&&S.step<=4){lv='18 歲時要準備好 <b>'+wan(R.need)+'</b>';if(S.step>=3){if(R.T)lv+='　｜　'+(S.tool==='UNDA'?'每月約 <b>'+yuan(R.T.mon)+'</b>':'年繳約 <b>US$ '+fmt(R.T.usd)+'</b>');else lv+='　｜　'+(R.X>0?'每月存 <b>'+yuan(R.X)+'</b>':'<b>已有的準備已足夠</b>')}}
  $('live').innerHTML=lv;$('live').style.display=lv?'':'none';
@@ -1048,6 +1056,16 @@ function tmUpd(R){
  ln.push('🕒 方便的時間：'+(tt.length?tt.join('、'):'（沒選）'));
  ln.push('');ln.push('想約時間跟您好好聊聊！');
  $('tmGo').href='https://line.me/R/share?text='+encodeURIComponent(ln.join('\n'));
+}
+
+var lastNeed=0;
+function natUpd(){
+ var h='<tr><th></th><th>發給家裡</th><th>18 歲專戶</th><th>合計</th></tr>',tc=0,ta=0,i,acc=[];
+ for(i=0;i<S.n;i++){var K=S.kids[i],a=Math.max(0,a0of(K)),y6=Math.max(0,6-a),y12=Math.max(0,18-Math.max(a,6)),c=6e4*y6+3e4*y12,ac=3e4*y12;tc+=c;ta+=ac;acc.push(ac);
+  h+='<tr><td>'+kname(i)+'<br><small style="color:var(--mut)">'+(K.born?'現在 '+a+' 歲，約 '+(18-a)+' 年':'出生起 18 年')+'</small></td><td>'+wan(c)+'</td><td>'+wan(ac)+'</td><td><b>'+wan(c+ac)+'</b></td></tr>'}
+ if(S.n>1)h+='<tr><td><b>全家</b></td><td>'+wan(tc)+'</td><td>'+wan(ta)+'</td><td><b>'+wan(tc+ta)+'</b></td></tr>';
+ $('o_nat').innerHTML=h;
+ $('o_natE').innerHTML=ta>0?'18 歲時專戶裡的錢'+(S.n>1?'（全家約 <b>'+wan(ta)+'</b>，每個孩子各自一筆）':'約 <b>'+wan(ta)+'</b>')+'，剛好是上大學那年，可以當作大學的第一筆費用；但跟 18 歲時要準備好的 <b>'+wan(lastNeed)+'</b> 比，還差一大段，還是要提早準備。':'';
 }
 function summary(R){
  var h='',E=num(S.mon);
