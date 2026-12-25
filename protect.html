@@ -44,10 +44,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .card{background:var(--card);border-radius:20px;padding:22px 18px;margin-top:12px;box-shadow:0 2px 0 var(--line)}
 @media (min-width:700px){.card{padding:28px 28px}}
 .card h2{font-size:25px;text-align:center;font-weight:900;margin-bottom:6px}
+.sic{width:54px;height:54px;margin:0 auto 8px;border-radius:50%;background:var(--hi);display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;-webkit-box-pack:center;justify-content:center;box-shadow:0 0 0 6px #fdf3f6}
+.sic svg{width:28px;height:28px;fill:var(--main)}
 .kick{text-align:center;color:var(--acc);font-weight:700;font-size:14px;margin-bottom:4px}
 .sub{text-align:center;color:var(--mut);font-size:15px;margin:0 0 10px}
 label,.lb{display:block;text-align:center;font-weight:700;font-size:15px;margin:16px 0 6px}
-input[type=number]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
+input[type=number],input[data-n]{width:100%;min-height:50px;border:1px solid var(--line);background:var(--soft);border-radius:12px;text-align:center;font-size:20px;font-weight:700;padding:6px 10px;-webkit-appearance:none;appearance:none;-moz-appearance:textfield}
 input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .unit{position:relative}.unit span{position:absolute;right:14px;top:50%;-webkit-transform:translateY(-50%);transform:translateY(-50%);color:var(--mut);font-size:14px;font-weight:700;pointer-events:none}
 .row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-gap:10px}
@@ -62,19 +64,24 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .pick button span{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .pick button.on{border-color:var(--main);background:var(--card);box-shadow:0 0 0 3px var(--sand)}
 .pick.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-.big{background:var(--hi);border-radius:16px;padding:16px 12px;text-align:center;margin-top:18px}
-.big small{display:block;color:var(--mut);font-size:14px;font-weight:700}
-.big strong{display:block;font-size:34px;font-weight:900;color:var(--deep);line-height:1.15;margin-top:2px}
+.big{background:linear-gradient(135deg,#9c3a5e,#5a1a38);color:#fff;border-radius:18px;padding:16px 12px;text-align:center;margin-top:18px}
+.big.lite{background:var(--hi);color:var(--ink)}
+.big small{display:block;color:#f3cfda;font-size:14px;font-weight:700}
+.big.lite small{color:var(--mut)}
+.big strong{display:block;font-size:34px;font-weight:900;color:#ffe3a3;line-height:1.15;margin-top:2px}
+.big.lite strong{color:var(--deep)}
 .row2 .big strong{font-size:26px}
-.big em{display:block;font-style:normal;color:var(--mut);font-size:13px;margin-top:4px}
-.parts{margin-top:10px;font-size:14px;color:var(--mut)}
-.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:5px 2px}
+.big em{display:block;font-style:normal;color:#f3cfda;font-size:13px;margin-top:4px}
+.big.lite em{color:var(--mut)}
+.parts{margin-top:10px;font-size:14px;color:var(--mut);background:var(--soft);border-radius:14px;padding:4px 12px}
+.parts div{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;border-bottom:1px dashed var(--line);padding:7px 2px}
+.parts div:last-child{border-bottom:0}
 .parts div b{color:var(--ink)}
 .stpRow label{margin-top:18px}
 .stp{display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:4px}
 .stp button{-webkit-box-flex:0;flex:none;width:38px;height:44px;border:0;border-radius:11px;background:var(--card);color:var(--main);font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 1px 0 var(--line)}
 .stp .sv{-webkit-box-flex:1;flex:1;display:-webkit-box;display:flex;-webkit-box-align:baseline;align-items:baseline;-webkit-box-pack:center;justify-content:center}
-.stp input[type=number]{width:1.8em;text-align:right;min-height:44px;border:0;background:none;padding:0;font-size:24px;font-weight:900;color:var(--deep)}
+.stp input[data-n]{width:1.8em;text-align:right;min-height:44px;border:0;background:none;padding:0;font-size:24px;font-weight:900;color:var(--deep)}
 .stp .sv span{position:static;-webkit-transform:none;transform:none;font-size:14px;font-weight:700;color:var(--mut);margin-left:3px}
 .ciRes{margin-top:20px;border-radius:18px;padding:18px 16px 14px;background:linear-gradient(135deg,#9c3a5e,#5a1a38);color:#fff;text-align:center}
 .ciRes small{display:block;font-size:14px;color:#f3cfda;font-weight:700}
@@ -101,7 +108,10 @@ input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appear
 .hv .r{padding:12px 0;border-bottom:1px solid var(--line)}
 .hv .r:last-child{border-bottom:0}
 .hv .t{display:-webkit-box;display:flex;-webkit-box-pack:justify;justify-content:space-between;-webkit-box-align:baseline;align-items:baseline}
-.hv .t b{font-size:17px}
+.hv .t b{font-size:17px;display:-webkit-box;display:flex;-webkit-box-align:center;align-items:center}
+.ri{display:inline-block;width:30px;height:30px;border-radius:9px;background:var(--hi);margin-right:8px;-webkit-box-flex:0;flex:none;text-align:center}
+.ri svg{width:18px;height:18px;margin-top:6px;fill:var(--main)}
+.hv .r{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px!important;margin-top:10px;border-bottom:1px solid var(--line)!important}
 .hv .t span{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--ok);color:#2f7a4f}
 .hv .t span.gap{background:var(--goldL);color:#8a5a10}
 .bar{position:relative;height:26px;border-radius:8px;background:repeating-linear-gradient(135deg,var(--goldL),var(--goldL) 6px,#fbf1dc 6px,#fbf1dc 12px);margin-top:8px;overflow:hidden;border:1px solid #ecd9b0}
@@ -237,42 +247,45 @@ html:not(.pro) [data-proonly]{display:none!important}
 <div class="dots" id="dots"></div>
 
 <section class="card step" data-s="0">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7 8c0-3.9 3.1-6 7-6s7 2.1 7 6z"/></svg></div>
   <div class="kick">第 1 步</div>
   <h2>先認識您</h2>
   <div class="row2">
-    <div><label for="age">年齡</label><div class="unit"><input type="number" id="age" inputmode="numeric" data-k="age"><span>歲</span></div></div>
+    <div><label for="age">年齡</label><div class="unit"><input type="text" data-n="1" id="age" inputmode="numeric" data-k="age"><span>歲</span></div></div>
     <div><span class="lb">性別</span><div class="seg" id="sexSeg"><button data-v="女">女</button><button data-v="男">男</button></div></div>
   </div>
   <label for="inc">每月收入</label>
-  <div class="unit"><input type="number" id="inc" inputmode="numeric" data-k="inc"><span>元</span></div>
+  <div class="unit"><input type="text" data-n="1" id="inc" inputmode="numeric" data-k="inc"><span>元</span></div>
   <label for="exp">每月家用（不含房貸）</label>
-  <div class="unit"><input type="number" id="exp" inputmode="numeric" data-k="exp"><span>元</span></div>
+  <div class="unit"><input type="text" data-n="1" id="exp" inputmode="numeric" data-k="exp"><span>元</span></div>
   <div class="row2">
-    <div><label for="loan">房貸還剩</label><div class="unit"><input type="number" id="loan" inputmode="decimal" data-k="loan"><span>萬</span></div></div>
-    <div><label for="loanM">房貸每月繳</label><div class="unit"><input type="number" id="loanM" inputmode="numeric" data-k="loanM"><span>元</span></div></div>
+    <div><label for="loan">房貸還剩</label><div class="unit"><input type="text" data-n="1" id="loan" inputmode="decimal" data-k="loan"><span>萬</span></div></div>
+    <div><label for="loanM">房貸每月繳</label><div class="unit"><input type="text" data-n="1" id="loanM" inputmode="numeric" data-k="loanM"><span>元</span></div></div>
   </div>
   <span class="lb">小孩</span>
   <div class="seg" id="kidSeg"><button data-v="0">沒有</button><button data-v="1">1 位</button><button data-v="2">2 位</button><button data-v="3">3 位</button></div>
-  <div id="kidAgeBox"><label for="kidAge">最小的孩子幾歲</label><div class="unit"><input type="number" id="kidAge" inputmode="numeric" data-k="kidAge"><span>歲</span></div></div>
+  <div id="kidAgeBox"><label for="kidAge">最小的孩子幾歲</label><div class="unit"><input type="text" data-n="1" id="kidAge" inputmode="numeric" data-k="kidAge"><span>歲</span></div></div>
   <div class="btns"><button disabled style="opacity:.4">上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
 <section class="card step" data-s="1">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></div>
   <div class="kick">第 2 步・壽險</div>
   <h2>家人需要多少保障？</h2>
   <p class="sub">如果我不在了，家人接下來要用的錢</p>
   <label for="lifeYrs">想照顧家人幾年的生活費</label>
-  <div class="unit"><input type="number" id="lifeYrs" inputmode="numeric" data-k="lifeYrs"><span>年</span></div>
+  <div class="unit"><input type="text" data-n="1" id="lifeYrs" inputmode="numeric" data-k="lifeYrs"><span>年</span></div>
   <button class="hint" id="yrsHint"></button>
-  <div id="eduBox"><label for="edu">每個孩子的教育費</label><div class="unit"><input type="number" id="edu" inputmode="decimal" data-k="edu"><span>萬</span></div></div>
+  <div id="eduBox"><label for="edu">每個孩子的教育費</label><div class="unit"><input type="text" data-n="1" id="edu" inputmode="decimal" data-k="edu"><span>萬</span></div></div>
   <label for="debt">其他借款（車貸、信貸…）</label>
-  <div class="unit"><input type="number" id="debt" inputmode="decimal" data-k="debt"><span>萬</span></div>
+  <div class="unit"><input type="text" data-n="1" id="debt" inputmode="decimal" data-k="debt"><span>萬</span></div>
   <div class="big"><small>家人需要的壽險保障</small><strong id="o_life"></strong></div>
   <div class="parts" id="p_life"></div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
 <section class="card step" data-s="2">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg></div>
   <div class="kick">第 3 步・重大傷病／癌症</div>
   <h2>生大病時，一次要準備多少？</h2>
   <p class="sub">治療自費 ＋ 休養期間的收入</p>
@@ -283,8 +296,8 @@ html:not(.pro) [data-proonly]{display:none!important}
     <button data-v="10"><b>充足</b><strong>10 萬</strong><span>每月</span></button>
   </div>
   <div class="row2 stpRow">
-    <div><label for="ciTy">治療幾年</label><div class="stp"><button data-step="ciTy" data-d="-1" aria-label="減少">－</button><div class="sv"><input type="number" id="ciTy" inputmode="decimal" data-k="ciTy"><span>年</span></div><button data-step="ciTy" data-d="1" aria-label="增加">＋</button></div></div>
-    <div><label for="ciYrs">休養幾年沒收入</label><div class="stp"><button data-step="ciYrs" data-d="-1" aria-label="減少">－</button><div class="sv"><input type="number" id="ciYrs" inputmode="decimal" data-k="ciYrs"><span>年</span></div><button data-step="ciYrs" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><label for="ciTy">治療幾年</label><div class="stp"><button data-step="ciTy" data-d="-1" aria-label="減少">－</button><div class="sv"><input type="text" data-n="1" id="ciTy" inputmode="decimal" data-k="ciTy"><span>年</span></div><button data-step="ciTy" data-d="1" aria-label="增加">＋</button></div></div>
+    <div><label for="ciYrs">休養幾年沒收入</label><div class="stp"><button data-step="ciYrs" data-d="-1" aria-label="減少">－</button><div class="sv"><input type="text" data-n="1" id="ciYrs" inputmode="decimal" data-k="ciYrs"><span>年</span></div><button data-step="ciYrs" data-d="1" aria-label="增加">＋</button></div></div>
   </div>
   <div class="ciRes">
     <small>建議的一次金</small><strong id="o_ci"></strong>
@@ -296,19 +309,21 @@ html:not(.pro) [data-proonly]{display:none!important}
 </section>
 
 <section class="card step" data-s="3">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6V4h6v2h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm2 0h2V5h-2z"/></svg></div>
   <div class="kick">第 4 步・失能</div>
   <h2>不能工作時，每月還要多少？</h2>
   <p class="sub">收入停了，家用和房貸還是要繳</p>
   <label for="disNeed">每月需要</label>
-  <div class="unit"><input type="number" id="disNeed" inputmode="numeric" data-k="disNeed"><span>元</span></div>
+  <div class="unit"><input type="text" data-n="1" id="disNeed" inputmode="numeric" data-k="disNeed"><span>元</span></div>
   <button class="hint" id="disHint"></button>
   <label for="disOther">其他收入（家人收入、租金…）</label>
-  <div class="unit"><input type="number" id="disOther" inputmode="numeric" data-k="disOther"><span>元</span></div>
+  <div class="unit"><input type="text" data-n="1" id="disOther" inputmode="numeric" data-k="disOther"><span>元</span></div>
   <div class="big"><small>每月收入缺口</small><strong id="o_dis"></strong><em>需要靠保險補上的每月金額</em></div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>下一步</button></div>
 </section>
 
 <section class="card step" data-s="4">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7a3 3 0 1 1 6 0 3 3 0 0 1-6 0zM3 20c0-3.6 2.7-6 7-6 1.3 0 2.4.2 3.4.6A5 5 0 0 0 12 18v2zm14.5-6c1.9 0 3.5 1.6 3.5 3.5 0 2.6-3.5 4.5-3.5 4.5S14 20.1 14 17.5c0-1.9 1.6-3.5 3.5-3.5z"/></svg></div>
   <div class="kick">第 5 步・長照</div>
   <h2>需要人照顧時，每月花多少？</h2>
   <span class="lb">選一種照顧方式</span>
@@ -317,8 +332,8 @@ html:not(.pro) [data-proonly]{display:none!important}
     <button data-v="40000"><b>住長照機構</b><strong>約 4 萬</strong><span>每月</span></button>
     <button data-v="c"><b>自己填</b><strong id="ltcCus">—</strong><span>每月</span></button>
   </div>
-  <div id="ltcBox"><label for="ltcM">每月照顧費用</label><div class="unit"><input type="number" id="ltcM" inputmode="numeric" data-k="ltcM"><span>元</span></div></div>
-  <div class="big"><small>每月需要的長照費用</small><strong id="o_ltc"></strong><em id="o_ltcT"></em></div>
+  <div id="ltcBox"><label for="ltcM">每月照顧費用</label><div class="unit"><input type="text" data-n="1" id="ltcM" inputmode="numeric" data-k="ltcM"><span>元</span></div></div>
+  <div class="big lite"><small>每月需要的長照費用</small><strong id="o_ltc"></strong><em id="o_ltcT"></em></div>
   <div class="big"><small>失能・長照每月合計</small><strong id="o_dl"></strong><em>第 4 步的收入缺口＋這一步的照顧費</em></div>
   <div class="src"><b>參考資料：</b>
     外籍看護：薪資每月不得低於 2 萬元，加上就業安定費 2,000 元、健保 1,384 元、職災保險 54 元，基本支出約 2.6 萬元，加班費另計（自由時報 2025/9/8，依就業服務法及勞動部規定整理）；勞動部 2025 年調查，外籍家庭看護平均另有加班費約 2,800 元。<br>
@@ -328,6 +343,7 @@ html:not(.pro) [data-proonly]{display:none!important}
 </section>
 
 <section class="card step" data-s="5">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/></svg></div>
   <div class="kick">第 6 步・醫療</div>
   <h2>住院、開刀，自己要付多少？</h2>
   <span class="lb">住院時想住</span>
@@ -352,25 +368,27 @@ html:not(.pro) [data-proonly]{display:none!important}
 </section>
 
 <section class="card step" data-s="6">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5zm-1.2 13.2l5.6-5.6-1.4-1.4-4.2 4.2-2-2-1.4 1.4z"/></svg></div>
   <div class="kick">第 7 步</div>
   <h2>您現在已經有的保障</h2>
   <p class="sub">看保單或保單整理表填，沒有就填 0</p>
   <div class="row2">
-    <div><label for="hLife">壽險</label><div class="unit"><input type="number" id="hLife" inputmode="decimal" data-k="hLife"><span>萬</span></div></div>
-    <div><label for="hCi">重大傷病／癌症一次金</label><div class="unit"><input type="number" id="hCi" inputmode="decimal" data-k="hCi"><span>萬</span></div></div>
+    <div><label for="hLife">壽險</label><div class="unit"><input type="text" data-n="1" id="hLife" inputmode="decimal" data-k="hLife"><span>萬</span></div></div>
+    <div><label for="hCi">重大傷病／癌症一次金</label><div class="unit"><input type="text" data-n="1" id="hCi" inputmode="decimal" data-k="hCi"><span>萬</span></div></div>
   </div>
   <div class="row2">
-    <div style="grid-column:1/-1"><label for="hLtc">長照險每月給付</label><div class="unit"><input type="number" id="hLtc" inputmode="numeric" data-k="hLtc"><span>元</span></div></div>
+    <div style="grid-column:1/-1"><label for="hLtc">長照險每月給付</label><div class="unit"><input type="text" data-n="1" id="hLtc" inputmode="numeric" data-k="hLtc"><span>元</span></div></div>
   </div>
   <div class="row2">
-    <div><label for="hDay">住院每日給付</label><div class="unit"><input type="number" id="hDay" inputmode="numeric" data-k="hDay"><span>元</span></div></div>
-    <div><label for="hSur">實支實付（手術）</label><div class="unit"><input type="number" id="hSur" inputmode="decimal" data-k="hSur"><span>萬</span></div></div>
+    <div><label for="hDay">住院每日給付</label><div class="unit"><input type="text" data-n="1" id="hDay" inputmode="numeric" data-k="hDay"><span>元</span></div></div>
+    <div><label for="hSur">實支實付（手術）</label><div class="unit"><input type="text" data-n="1" id="hSur" inputmode="decimal" data-k="hSur"><span>萬</span></div></div>
   </div>
   <div class="note">只填自己買的保單就好，公司團保、勞保不用算進來。</div>
   <div class="btns"><button data-prev>上一步</button><button class="go" data-next>看總結</button></div>
 </section>
 
 <section class="card step" data-s="7">
+  <div class="sic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10h3v10zm6.5 0V4h3v16zM17 20v-7h3v7z"/></svg></div>
   <div class="kick">第 8 步・總結</div>
   <h2>現有 vs 建議</h2>
   <div class="legend"><span><i style="background:var(--main)"></i>已經有</span><span><i style="background:repeating-linear-gradient(135deg,#f7e7c6,#f7e7c6 3px,#fbf1dc 3px,#fbf1dc 6px);border:1px solid #ecd9b0"></i>還不夠</span></div>
@@ -483,7 +501,7 @@ function update(){
  if(S.yrsAuto)S.lifeYrs=autoYrs();
  if(S.disAuto)S.disNeed=autoDis();
  var ins=document.querySelectorAll('input[data-k]');
- for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':S[k]}
+ for(var i=0;i<ins.length;i++){var k=ins[i].getAttribute('data-k');if(document.activeElement!==ins[i])ins[i].value=S[k]===''?'':(ins[i].getAttribute('data-n')&&+S[k]>=1000?fmt(S[k]):S[k])}
  setSeg('sexSeg',S.sex);setSeg('kidSeg',S.kids);setSeg('ciPick',S.ci);setSeg('ltcPick',S.ltc);
  setSeg('roomSeg',S.room);setSeg('carSeg',S.car);setSeg('surPick',S.sur);
  $('kidAgeBox').style.display=+S.kids>0?'':'none';
@@ -560,7 +578,7 @@ function summary(R){
   var pc=Math.min(1,r.have/r.need),gap=Math.max(0,r.need-r.have);
   if(gap>0)gaps.push({n:r.n.replace(/（.*）/,''),pc:pc,p:r.p});
   var w=Math.round(pc*100);
-  h+='<div class="r"><div class="t"><b>'+r.n+'</b>'+(gap>0?'<span class="gap">差 '+r.f(gap)+'</span>':'<span>已足夠</span>')+'</div>'+
+  h+='<div class="r"><div class="t"><b><i class="ri"><svg viewBox="0 0 24 24">'+ICON[r.k]+'</svg></i>'+r.n+'</b>'+(gap>0?'<span class="gap">差 '+r.f(gap)+'</span>':'<span>已足夠</span>')+'</div>'+
    '<div class="bar" role="img" aria-label="'+r.n+' 已有 '+w+'%">'+(w>0?'<i'+(w>=100?' class="full"':'')+' style="width:'+w+'%"></i>':'')+(w<100?'<em'+(w>=70?' class="in"':'')+'>'+w+'%</em>':'')+'</div>'+
    '<div class="n"><span>已有 <b>'+r.f(r.have)+'</b></span><span>建議 <b>'+r.f(r.need)+'</b></span></div></div>';
  }
@@ -663,11 +681,12 @@ function go(n){
 
 document.addEventListener('input',function(e){
  var t=e.target,k=t.getAttribute&&t.getAttribute('data-k');if(!k)return;
- S[k]=t.type==='text'?t.value:(t.value===''?'':+t.value);
+ if(t.getAttribute('data-n')){var cv=t.value.replace(/[^\d.]/g,'');S[k]=cv===''?'':+cv}else S[k]=t.value;
  if(k==='lifeYrs')S.yrsAuto=0;
  if(k==='disNeed')S.disAuto=0;
  update();
 });
+document.addEventListener('blur',function(e){if(e.target&&e.target.getAttribute&&e.target.getAttribute('data-n'))setTimeout(update,0)},true);
 document.addEventListener('click',function(e){
  var t=e.target;while(t&&t!==document&&t.tagName!=='BUTTON')t=t.parentNode;
  if(!t||t===document)return;
