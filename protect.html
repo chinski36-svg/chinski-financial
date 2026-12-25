@@ -296,6 +296,7 @@ html:not(.pro) [data-proonly]{display:none!important}
   </div>
   <div id="ltcBox"><label for="ltcM">每月照顧費用</label><div class="unit"><input type="number" id="ltcM" inputmode="numeric" data-k="ltcM"><span>元</span></div></div>
   <div class="big"><small>每月需要的長照費用</small><strong id="o_ltc"></strong><em id="o_ltcT"></em></div>
+  <div class="big"><small>失能・長照每月合計</small><strong id="o_dl"></strong><em>第 4 步的收入缺口＋這一步的照顧費</em></div>
   <div class="src"><b>參考資料：</b>
     外籍看護：薪資每月不得低於 2 萬元，加上就業安定費 2,000 元、健保 1,384 元、職災保險 54 元，基本支出約 2.6 萬元，加班費另計（自由時報 2025/9/8，依就業服務法及勞動部規定整理）；勞動部 2025 年調查，外籍家庭看護平均另有加班費約 2,800 元。<br>
     住宿機構：每月平均約 3～5 萬元（公視新聞，衛福部說明）。2026 年起中重度失能者住機構，政府每月最高補助 1.5 萬元（衛福部）。<br>
@@ -336,8 +337,7 @@ html:not(.pro) [data-proonly]{display:none!important}
     <div><label for="hCi">重大傷病／癌症一次金</label><div class="unit"><input type="number" id="hCi" inputmode="decimal" data-k="hCi"><span>萬</span></div></div>
   </div>
   <div class="row2">
-    <div><label for="hDis">失能每月給付</label><div class="unit"><input type="number" id="hDis" inputmode="numeric" data-k="hDis"><span>元</span></div></div>
-    <div><label for="hLtc">長照每月給付</label><div class="unit"><input type="number" id="hLtc" inputmode="numeric" data-k="hLtc"><span>元</span></div></div>
+    <div style="grid-column:1/-1"><label for="hLtc">長照險每月給付</label><div class="unit"><input type="number" id="hLtc" inputmode="numeric" data-k="hLtc"><span>元</span></div></div>
   </div>
   <div class="row2">
     <div><label for="hDay">住院每日給付</label><div class="unit"><input type="number" id="hDay" inputmode="numeric" data-k="hDay"><span>元</span></div></div>
@@ -477,6 +477,7 @@ function update(){
  $('o_dis').textContent=yuan(R.dis);
  $('o_ltc').textContent=yuan(R.ltc);
  $('o_ltcT').textContent='以平均 7.3 年估，共約 '+wan(R.ltc*12*7.3);
+ $('o_dl').textContent=yuan(R.dis+R.ltc);
  $('o_day').textContent=yuan(R.day);
  $('o_sur').textContent=wan(R.sur);
  summary(R);
@@ -493,7 +494,7 @@ function tmUpd(){
  for(i=0;i<rows.length;i++){if(rows[i].need>0){sum+=Math.min(1,rows[i].have/rows[i].need);cnt++}}
  var p=cnt?Math.round(sum/cnt*100):0,r=44,c=2*Math.PI*r;
  $('o_tmR').innerHTML='<svg viewBox="0 0 104 104"><circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#f3e2e7" stroke-width="12"/>'+(p>0?'<circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#a63a5b" stroke-width="12" stroke-linecap="round" stroke-dasharray="'+(c*p/100).toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 52 52)"/>':'')+'<text x="52" y="60" text-anchor="middle" font-size="24" font-weight="900" fill="#7a2743">'+p+'%</text></svg>'+
-  '<p>六大保障平均準備了約 <b>'+p+'%</b>。<br>好消息是：越早知道缺口，越容易補上。</p>';
+  '<p>各項保障平均準備了約 <b>'+p+'%</b>。<br>好消息是：越早知道缺口，越容易補上。</p>';
  var kidsTx=+S.kids>0?S.kids+' 位（最小 '+num(S.kidAge)+' 歲）':'沒有';
  var ln=[];
  ln.push('【保障試算結果】');
@@ -522,10 +523,9 @@ function summary(R){
  var rows=[
   {n:'壽險',k:'life',need:R.life,have:num(S.hLife)*1e4,f:wan,u:'',p:+S.kids>0||num(S.loan)>0?1:4},
   {n:'重大傷病／癌症',k:'ci',need:R.ci,have:num(S.hCi)*1e4,f:wan,u:'',p:2},
-  {n:'失能（每月）',k:'dis',need:R.dis,have:num(S.hDis),f:yuan,u:'',p:3},
+  {n:'失能・長照（每月）',k:'dl',need:R.dis+R.ltc,have:num(S.hLtc)+num(S.hDis),f:yuan,u:'',p:3},
   {n:'醫療・住院（每天）',k:'day',need:R.day,have:num(S.hDay),f:yuan,u:'',p:5},
-  {n:'醫療・手術',k:'sur',need:R.sur,have:num(S.hSur)*1e4,f:wan,u:'',p:6},
-  {n:'長照（每月）',k:'ltc',need:R.ltc,have:num(S.hLtc),f:yuan,u:'',p:7}
+  {n:'醫療・手術',k:'sur',need:R.sur,have:num(S.hSur)*1e4,f:wan,u:'',p:6}
  ];
  var h='',gaps=[];
  for(var i=0;i<rows.length;i++){
@@ -553,8 +553,8 @@ var ICON={
  dis:'<path d="M9 6V4h6v2h5a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm2 0h2V5h-2z"/>',
  day:'<path d="M3 18V6h2v7h6V9h7a3 3 0 0 1 3 3v6h-2v-2H5v2zm4-6a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"/>',
  sur:'<path d="M10 3h4v7h7v4h-7v7h-4v-7H3v-4h7z"/>',
- ltc:'<path d="M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-6 16c0-4 2.7-7 6-7s6 3 6 7z"/>'};
-var SUB={life:'家人的生活保障',ci:'一次給付',dis:'每月收入缺口',day:'每天自費',sur:'一次手術自費',ltc:'每月照顧費'};
+ dl:'<path d="M12 4a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-6 16c0-4 2.7-7 6-7s6 3 6 7z"/>'};
+var SUB={life:'家人的生活保障',ci:'一次給付',dl:'收入缺口＋照顧費',day:'每天自費',sur:'一次手術自費',ltc:'每月照顧費'};
 function ring(pc,sz,col,track,txt,fs){var r=(sz-8)/2,c=2*Math.PI*r,d=Math.max(0,Math.min(1,pc))*c;
  return '<svg viewBox="0 0 '+sz+' '+sz+'" width="'+sz+'" height="'+sz+'"><circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+track+'" stroke-width="7"/>'+
  (d>0?'<circle cx="'+sz/2+'" cy="'+sz/2+'" r="'+r+'" fill="none" stroke="'+col+'" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+d.toFixed(1)+' '+c.toFixed(1)+'" transform="rotate(-90 '+sz/2+' '+sz/2+')"/>':'')+
@@ -571,7 +571,7 @@ function buildReport(){
   '<div class="tt"><small>PROTECTION REPORT</small><h1>'+(nm?'<em>'+esc(nm)+'</em> 的':'')+'保障規劃報告</h1><p>製作日期 '+ds+(adv?'　｜　顧問 '+esc(adv):'')+'<span class="me">　｜　Chinski 汝卿團隊</span></p></div>'+
   '<div class="score">'+ring(avg,96,'#ffd98a','rgba(255,255,255,.18)','#fff',22)+'<b>整體準備度</b></div></div>';
  h+='<div class="basic"><span>年齡 <b>'+num(S.age)+' 歲</b></span><span>性別 <b>'+esc(S.sex)+'</b></span><span>月收入 <b>'+fmt(num(S.inc))+'</b></span><span>月家用 <b>'+fmt(num(S.exp))+'</b></span><span>房貸還剩 <b>'+wan(num(S.loan)*1e4)+'</b></span><span>小孩 <b>'+(+S.kids>0?S.kids+' 位':'沒有')+'</b></span></div>';
- h+='<h3><i></i>六大保障一次看</h3><div class="grid">';
+ h+='<h3><i></i>五大保障一次看</h3><div class="grid">';
  for(i=0;i<rows.length;i++){var r=rows[i];if(!(r.need>0))continue;
   var pc=Math.min(1,r.have/r.need),gap=Math.max(0,r.need-r.have);
   var col=pc>=1?'#2f9a5f':(pc>=.5?'#d9a43a':'#a63a5b');
@@ -588,10 +588,9 @@ function buildReport(){
  h+='<h3><i></i>建議金額怎麼算</h3><ul class="how">'+
   '<li><b>壽險</b>　生活費 '+fmt(num(S.exp))+'×12×'+num(S.lifeYrs)+' 年'+(R.lifeLoan?'＋房貸 '+wan(R.lifeLoan):'')+(R.lifeEdu?'＋教育費 '+wan(R.lifeEdu):'')+(R.lifeDebt?'＋借款 '+wan(R.lifeDebt):'')+'</li>'+
   '<li><b>重大傷病</b>　自費治療 '+wan(R.ciTreat)+'＋休養 '+num(S.ciYrs)+' 年收入 '+wan(R.ciInc)+'</li>'+
-  '<li><b>失能</b>　每月需要 '+fmt(num(S.disNeed))+(num(S.disOther)?'－其他收入 '+fmt(num(S.disOther)):'')+' 元</li>'+
+  '<li><b>失能・長照</b>　收入缺口 '+fmt(R.dis)+'＋照顧費 '+fmt(R.ltc)+'＝每月 '+fmt(R.dis+R.ltc)+' 元</li>'+
   '<li><b>住院</b>　病房差額＋看護，每天 '+fmt(R.day)+' 元</li>'+
-  '<li><b>手術</b>　一次手術自費 '+wan(R.sur)+'</li>'+
-  '<li><b>長照</b>　每月 '+fmt(R.ltc)+' 元，平均 7.3 年共約 '+wan(R.ltc*12*7.3)+'</li></ul>';
+  '<li><b>手術</b>　一次手術自費 '+wan(R.sur)+'</li>'+'</ul>';
  var src=document.querySelector('details ol');
  h+='<h3><i></i>資料出處</h3><ol class="srcs">'+(src?src.innerHTML:'')+'</ol>';
  h+='<div class="ft"><span>本報告僅供說明參考，費用為公開資料的平均或常見區間，實際依醫院、病情與個人選擇而不同。</span><span>實際以保單條款為準</span></div>';
